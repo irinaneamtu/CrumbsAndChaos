@@ -1,94 +1,45 @@
 package org.example;
 
+import java.sql.*;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Main {
-    public static void main(String[] args) {
 
 
-        Ingredient ardeiRosu = new Ingredient("Ardei rosu", "rosu");
-        Ingredient ardeiGalben = new Ingredient("Ardei galben", "rosu");
-        Ingredient cotletPorc = new Ingredient("Cotlet porc");
-        Ingredient ceapaRosie = new Ingredient("Ceapa", "rosie");
-        Ingredient ceapaGalbena = new Ingredient("Ceapa", "galbena");
-        Ingredient morcov = new Ingredient("Morvoc");
-        Ingredient usturoi = new Ingredient("Usturoi");
-        Ingredient unt = new Ingredient("Unt");
-        Ingredient zaharBrun = new Ingredient("Zahar Brun");
-        Ingredient rozmarin = new Ingredient("Rozmarin");
-        Ingredient cimbru = new Ingredient("Cimbru");
+    public static void main(String[] args) throws SQLException {
+        String user="JAVAUSER";
+        String password="vHvaYhKnRcyd6Bd";
 
-        RecipeIngredient CotletPorcCuptorArdeiRosu = new RecipeIngredient(ardeiRosu, 1.0, 2.0, 1.0);
-        RecipeIngredient CotletPorcCuptorArdeiGalben = new RecipeIngredient(ardeiGalben, 1.0, 2.0, 1.0);
-        RecipeIngredient CotletPorcCuptorCotlet = new RecipeIngredient(cotletPorc, 500.0, 1000.0, 500.0);
-        RecipeIngredient CotletPorcCuptorCeapaGalbena = new RecipeIngredient(ceapaGalbena, 1.0, 2.0, 1.0);
-        RecipeIngredient CotletPorcCuptorMorcov = new RecipeIngredient(morcov, 1.0, 2.0, 1.0);
-        RecipeIngredient CotletPorcCuptorUsturoi = new RecipeIngredient(usturoi, 3.0, 10.0, 6.0);
-        RecipeIngredient CotletPorcCuptorUnt = new RecipeIngredient(unt, 40.0, 60.0, 40.0);
-        RecipeIngredient CotletPorcCuptorZaharBrun = new RecipeIngredient(zaharBrun, 1.0, 2.0, 1.0);
-        RecipeIngredient CotletPorcCuptorRozmarin = new RecipeIngredient(rozmarin, 1.0, 2.0, 1.0);
-        RecipeIngredient CotletPorcCuptorCimbru = new RecipeIngredient(cimbru, 1.0, 2.0, 1.0);
+        String   oracleJdbcUrl = "jdbc:oracle:thin:@" +
+                "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCPS)" +
+                "(HOST=adb.uk-london-1.oraclecloud.com)(PORT=1522))" +
+                "(CONNECT_DATA=(SERVICE_NAME=gc23653da01dbbe_wc5thpiejdov5wxq_high.adb.oraclecloud.com)))";
+        String   JdbcUrl = "jdbc:oracle:thin:@//adb.uk-london-1.oraclecloud.com:1522/gc23653da01dbbe_wc5thpiejdov5wxq_high.adb.oraclecloud.com";
+String copiedURL ="(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.uk-london-1.oraclecloud.com))(connect_data=(service_name=gc23653da01dbbe_wc5thpiejdov5wxq_medium.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))";
+        //java.security.Security.setProperty("networkaddress.cache.ttl" , "1");
+      try(  Connection conn = DriverManager.getConnection(copiedURL, user, password);
+            PreparedStatement ps = conn.prepareStatement("SELECT NAME from RECIPE;");
+            ResultSet rs = ps.executeQuery())
+      {while (rs.next())
+      System.out.println(rs.getString(1));}
 
 
-        ArrayList<RecipeIngredient> ListaCotletPorc = new ArrayList<>();
-        ListaCotletPorc.add(CotletPorcCuptorArdeiRosu);
-        ListaCotletPorc.add(CotletPorcCuptorArdeiGalben);
-        ListaCotletPorc.add(CotletPorcCuptorArdeiGalben);
-        ListaCotletPorc.add(CotletPorcCuptorCotlet);
-        ListaCotletPorc.add(CotletPorcCuptorCeapaGalbena);
-        ListaCotletPorc.add(CotletPorcCuptorMorcov);
-        ListaCotletPorc.add(CotletPorcCuptorUsturoi);
-        ListaCotletPorc.add(CotletPorcCuptorUnt);
-        ListaCotletPorc.add(CotletPorcCuptorZaharBrun);
-        ListaCotletPorc.add(CotletPorcCuptorRozmarin);
-        ListaCotletPorc.add(CotletPorcCuptorCimbru);
-     //   System.out.println(ListaCotletPorc);
+//TODO https://stackoverflow.com/questions/7634196/what-is-correct-jdbc-url-syntax-if-oracle-wallets-are-used
+        
 
-        Utensil tavaCuptor = new Utensil("Tava mica cuptor");
-        Utensil tigaie30 = new Utensil("Tigaie 30cm");
+    }
+//TODO https://github.com/albertattard/connect-to-autonomous-database-from-java-application
 
-ArrayList<Utensil> UtensilCotletPorc = new ArrayList<>();
-        UtensilCotletPorc.add(tavaCuptor);
-        UtensilCotletPorc.add(tigaie30);
-    //    System.out.println(UtensilCotletPorc);
-Step step1 = new Step(1,"Pune cimbru, rozmarin si usturoi peste cotlet");
-        Step step2 = new Step(2,"Pune cimbru, rozmarin si usturoi peste cotlet");
-        ArrayList<Step>  StepsCotlet = new ArrayList<>();
-        StepsCotlet.add(step1);
-        StepsCotlet.add(step2);
- //       System.out.println(StepsCotlet);
-        Recipe cotletDePorcLegumeCaramelizate =new Recipe("Cotlet de porc cu legume caramelizate",
-                ListaCotletPorc,
-                UtensilCotletPorc, StepsCotlet,"no other", Duration.ofMinutes(10L),Duration.ofMinutes(10L),true);
-   //     System.out.println(cotletDePorcLegumeCaramelizate);
 
-System.out.println(cotletDePorcLegumeCaramelizate);
+    //TODO https://docs.oracle.com/en/database/oracle/oracle-database/23/jajdb/
+    //TODO https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html
 
-  //      System.out.println(cotletDePorcLegumeCaramelizate.ingredients);
-    //   System.out.println(cotletDePorcLegumeCaramelizate.name);
-
-      //  System.out.println(Stream.of(cotletDePorcLegumeCaramelizate.ingredients.get(1)));
-   //  System.out.println(Stream.of(cotletDePorcLegumeCaramelizate.ingredients.get(2)));
-
-       // Stream<ArrayList<RecipeIngredient>> s =Stream.of(cotletDePorcLegumeCaramelizate.ingredients);
-       // System.out.println(s);
- //      static <ArrayList<RecipeIngredient> listOfIngredientsByRecipe(List<Recipe>){
-           return;
-   //     };
-
-        /**
-         *  static String nameOfOldest(List<Person> persons) {
-         *         return persons.stream()
-         *                 .max(Comparator.comparing(Person::getAge))
-         *                 .map(Person::getName)
-         *                 .orElse("NONE");
-         *     }
-          */
 
     }
 
 
-}
+
