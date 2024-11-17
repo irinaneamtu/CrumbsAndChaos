@@ -1,20 +1,22 @@
 package org.example;
 
+import org.example.db.ingredient.IngredientDto;
+
 import java.util.HashMap;
 import java.util.Objects;
 
 public class Test {
-    HashMap<Ingredient, Double> quantities;
+    HashMap<IngredientDto, Double> quantities;
 
-    public Test(HashMap<Ingredient, Double> quantities) {
+    public Test(HashMap<IngredientDto, Double> quantities) {
         this.quantities = quantities;
     }
 
-    public HashMap<Ingredient, Double> getQuantities() {
+    public HashMap<IngredientDto, Double> getQuantities() {
         return quantities;
     }
 
-    public void setQuantities(HashMap<Ingredient, Double> quantities) {
+    public void setQuantities(HashMap<IngredientDto, Double> quantities) {
         this.quantities = quantities;
     }
 

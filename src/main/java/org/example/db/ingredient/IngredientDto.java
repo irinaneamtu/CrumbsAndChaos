@@ -1,16 +1,16 @@
-package org.example;
+package org.example.db.ingredient;
 
 import java.util.Objects;
 
-public class Ingredient {
+public class IngredientDto {
     String name;
     String color;
 
-    public Ingredient(String name, String color) {
+    public IngredientDto(String name, String color) {
         this.name = name;
         this.color = color;
     }
-    public Ingredient(String name) {
+    public IngredientDto(String name) {
         this.name = name;
         this.color = "";
     }
@@ -33,8 +33,8 @@ public class Ingredient {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Ingredient)) return false;
-        Ingredient that = (Ingredient) o;
+        if (!(o instanceof IngredientDto)) return false;
+        IngredientDto that = (IngredientDto) o;
         return Objects.equals(name, that.name) && Objects.equals(color, that.color);
     }
 

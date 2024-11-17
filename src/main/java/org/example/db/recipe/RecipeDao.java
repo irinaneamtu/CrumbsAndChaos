@@ -1,0 +1,87 @@
+package org.example.db.recipe;
+
+import org.example.DBConnection;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class RecipeDao {
+
+   String  sqlSelectAllRecipe = "Select * from RECIPE;";
+/*
+   public static List<RecipeDto> loadAll() {
+
+      String sql = "SELECT RECIPE_ID_UQ , RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION , CREATIONDATE, FIELD1 , FIELD2, FIELD3, FIELD4, FIELD5, FIELD6,FIELD7, FIELD8 FROM RECIPE";
+
+      try(Connection conn = pds.getConnection();
+          PreparedStatement ps = conn.prepareStatement("SELECT RECIPE_NAME FROM RECIPE");
+          ResultSet rs = ps.executeQuery())
+      {while (rs.next())
+         System.out.println(rs.getString(1));}
+}
+*/
+/*      try (Connection conn = ConnectionManager.getConnection();
+           PreparedStatement ps = conn.prepareStatement(sql);
+           ResultSet rs = ps.executeQuery()) {
+
+         List<RecipeDto> cltList = new ArrayList<>();
+         while (rs.next()) {
+            cltList.add(extractClient(rs));
+         }
+         return cltList;
+      } catch (SQLException e) {
+         throw new RuntimeException("Error loading clients: " + e.getMessage(), e);
+      }
+   */
+
+
+}
+/*
+create table RECIPE (
+    RECIPE_ID_UQ number(5) not null constraint recipe_pk primary key,
+    RECIPE_NAME varchar2(4000) not null,
+	RECIPE_TYPE varchar2(4000),
+	SERVINGS number,
+    ACTIVEDURATION number,
+    TOTALDURATION number,
+	OTHERINSTRUCTIONS varchar2(4000),
+	NEEDSPREPARATION varchar2(5),
+	CREATIONDATE DATE,
+	FIELD1 varchar2(4000),
+	FIELD2 varchar2(4000),
+	FIELD3 varchar2(4000),
+	FIELD4 varchar2(4000),
+	FIELD5 varchar2(4000),
+	FIELD6 number,
+	FIELD7 number,
+	FIELD8 number
+);
+
+create or replace trigger biu_recipe
+before insert or update on RECIPE
+for each row
+begin
+    if inserting then
+        if :new.RECIPE_ID_UQ is null then
+            :new.RECIPE_ID_UQ := to_number(sys_guid(), 'XXXXX');
+        end if;
+    end if;
+    if updating then
+         null;
+    end if;
+end;
+
+// TODO SQL ID not working for trigger
+insert into recipe  (RECIPE_NAME, OTHERINSTRUCTIONS, ACTIVEDURATION, TOTALDURATION)
+values ('Cotlet de porc','Over night preparation', 1, 4);
+// insert working
+insert into recipe  (RECIPE_ID_UQ,RECIPE_NAME, OTHERINSTRUCTIONS, ACTIVEDURATION, TOTALDURATION)
+values (12345,'Cotlet de porc','Over night preparation', 1, 4);
+
+insert into recipe (RECIPE_ID_UQ , RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION , CREATIONDATE )
+values (11111,'Pui la cuptor','Cina;Pranz;', 4, 30, 90, 'No instructions', 'No', (DATE '2024-11-15'));
+ */
