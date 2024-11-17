@@ -11,6 +11,7 @@ import java.util.List;
 
 public class RecipeDao {
 
+   // (RECIPE_ID_UQ,NAME, OTHERINSTRUCTIONS, ACTIVEDURATION, TOTALDURATION)
    String  sqlSelectAllRecipe = "Select * from RECIPE;";
 /*
    public static List<RecipeDto> loadAll() {

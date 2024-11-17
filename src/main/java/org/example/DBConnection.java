@@ -4,12 +4,12 @@ import oracle.ucp.jdbc.PoolDataSource;
 import oracle.ucp.jdbc.PoolDataSourceFactory;
 import oracle.jdbc.OracleDriver;
 public class DBConnection {
- String DB_USER= "ADMIN" ; //"JAVAUSER";
- String DB_PASSWORD="Hpy*Java2023";//"vHvaYhKnRcyd6Bd";
+ private static final String DB_USER= "ADMIN" ; //"JAVAUSER";
+ private static final String DB_PASSWORD="Hpy*Java2023";//"vHvaYhKnRcyd6Bd";
 
  //    String DB_URL ="jdbc:oracle:thin:@adb.uk-london-1.oraclecloud.com:1522:gc23653da01dbbe_wc5thpiejdov5wxq_high.adb.oraclecloud.com";
- final String DB_URL="jdbc:oracle:thin:@WC5THPIEJDOV5WXQ_medium?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
- final String CONN_FACTORY_CLASS_NAME="oracle.jdbc.pool.OracleDataSource";
+ private static final String DB_URL="jdbc:oracle:thin:@WC5THPIEJDOV5WXQ_medium?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
+ private static final String CONN_FACTORY_CLASS_NAME="oracle.jdbc.pool.OracleDataSource";
  // Get the PoolDataSource for UCP
  PoolDataSource pds1 = PoolDataSourceFactory.getPoolDataSource();
  PoolDataSource pds = PoolDataSourceFactory.getPoolDataSource();
@@ -36,7 +36,6 @@ public class DBConnection {
   // Default is Integer.MAX_VALUE (2147483647). Set the maximum number of
   // connections allowed on the connection pool.
   pds.setMaxPoolSize(20);
-
 
   this.pds = pds;
  }
