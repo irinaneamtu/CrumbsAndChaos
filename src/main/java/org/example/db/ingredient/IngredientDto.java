@@ -5,7 +5,7 @@ import java.util.Objects;
 public class IngredientDto {
     String name;
     String color;
-
+String quantity;
     public IngredientDto(String name, String color) {
         this.name = name;
         this.color = color;
