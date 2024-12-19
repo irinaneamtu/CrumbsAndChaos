@@ -1,7 +1,6 @@
 package org.example.db.recipe;
 
 import oracle.sql.DATE;
-import org.example.RecipeIngredient;
 import org.example.Utensil;
 
 import java.time.Duration;

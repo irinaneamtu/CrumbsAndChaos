@@ -1,4 +1,4 @@
-package org.example;
+package org.example.db.recipe;
 
 import org.example.db.ingredient.IngredientDto;
 
