@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/fontawesome/css/all.min.css">
+    <style>
+        label {
+            width: 100px;
+            display: inline-block;
+        }
+        input[type="text"], input[type="password"] {
+            width: 180px;
+            margin: 5px;
+            padding: 3px;
+        }
+        button {
+            margin-top: 15px;
+            width: 100px;
+        }
+    </style>
+</head>
+
+<body style="padding: 0; width: 100vw; height: 100vh; display: flex; justify-content: center;">
+
+<form method="post" action="/login" style="align-self: center;">
+
+    <div class="panel" style="display: flex; flex-direction: column; align-items: center;">
+
+        <div class="title" style="margin-bottom:10px;">LOGIN</div>
+
+        #if($error)
+        <div class="error" style="margin-bottom:10px;">$error</div>
+        #end
+
+        <div>
+            <label for="username"> Username: </label>
+            <input type="text" id="username" name="username" value="$!username"
+                   minlength="1" maxlength="20" required autofocus>
+        </div>
+
+        <div>
+            <label for="password"> Password: </label>
+            <input type="password" id="password" name="password" placeholder="enter same value as name"
+                   minlength="1" maxlength="20" required>
+        </div>
+
+      <button type="submit"><i class="fa-solid fa-user"></i> Login</button>
+      <button type="button"
+                 style="margin-bottom:10px;" onclick="location.href='/register'">
+ <i class="fa-solid fa-person"> </i> Register
+            </button>
+
+    </div>
+</form>
+
+</body>
+</html>

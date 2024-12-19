@@ -12,53 +12,35 @@
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <dependencies>
+    </properties>
+                <dependencies>
+            <dependency>
+                <groupId>io.javalin</groupId>
+                <artifactId>javalin</artifactId>
+                <version>6.4.0</version>
+            </dependency>
+
             <dependency>
                 <groupId>com.oracle.database.jdbc</groupId>
                 <artifactId>ojdbc11</artifactId>
                 <version>23.6.0.24.10</version>
-                <packaging>jar</packaging>
+
             </dependency>
             <dependency>
                 <groupId>com.oracle.database.jdbc</groupId>
                 <artifactId>ucp</artifactId>
+                <version>11.2.0.4</version>
             </dependency>
-            <!-- For Oracle Wallet, get the oraclepki, osdt_core and osdt_cert artifacts;
-                                 these are not needed for JKS -->
-            <dependency>
-                <groupId>com.oracle.database.security</groupId>
-                <artifactId>oraclepki</artifactId>
-            </dependency>
-
-            <dependency>
-                <groupId>com.oracle.database.security</groupId>
-                <artifactId>osdt_core</artifactId>
-            </dependency>
-
-            <dependency>
-                <groupId>com.oracle.database.security</groupId>
-                <artifactId>osdt_cert</artifactId>
-            </dependency>
-
-            <!-- ATP-D furnishes built-in high availability, you also need to get the ons and oraclepki artifacts
-                                 for the HA events notification (even if you are using Java KeyStore) -->
-            <dependency>
-                <groupId>com.oracle.database.ha</groupId>
-                <artifactId>ons</artifactId>
-            </dependency>
-            <dependency>
-                <groupId>com.oracle.database.security</groupId>
-                <artifactId>oraclepki</artifactId>
-            </dependency>
-
-            <!-- If you are not using the Oracle Java connection pool (UCP) or Weblogic Active GrigLink,
-                           you would also need to pull the simplefan artifact for the HA events APIs -->
-            <dependency>
-                <groupId>com.oracle.database.ha</groupId>
-                <artifactId>simplefan</artifactId>
-            </dependency>
+                    <dependency>
+                        <groupId>org.slf4j</groupId>
+                        <artifactId>slf4j-simple</artifactId>
+                        <version>2.0.16</version>
+                    </dependency>
         </dependencies>
 
-    </properties>
+
 
 </project>
+
+
+
