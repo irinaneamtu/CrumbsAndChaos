@@ -5,23 +5,24 @@ import org.example.db.ingredients.IngredientDto;
 import java.util.Date;
 
 public class ProductDto {
-  private  Integer productId;
+    private  Integer productId;
     private String productName;
     private IngredientDto ingredientDto;
+    private String brand;
+    private Integer packageQuantity;
+    private Integer validity;
     private String store;
     private int rating;
-  //  private Date expirationDate;
-    private Date expirationTime;
-    private Integer packageQuantity;
 
-    public ProductDto(Integer productId, String productName, IngredientDto ingredientDto, String store, int rating, Date expirationTime, Integer packageQuantity) {
+    public ProductDto(Integer productId, String productName, IngredientDto ingredientDto, String brand, Integer packageQuantity, Integer validity, String store, int rating) {
         this.productId = productId;
         this.productName = productName;
         this.ingredientDto = ingredientDto;
+        this.brand = brand;
+        this.packageQuantity = packageQuantity;
+        this.validity = validity;
         this.store = store;
         this.rating = rating;
-        this.expirationTime = expirationTime;
-        this.packageQuantity = packageQuantity;
     }
 
     public Integer getProductId() {
@@ -48,6 +49,30 @@ public class ProductDto {
         this.ingredientDto = ingredientDto;
     }
 
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public Integer getPackageQuantity() {
+        return packageQuantity;
+    }
+
+    public void setPackageQuantity(Integer packageQuantity) {
+        this.packageQuantity = packageQuantity;
+    }
+
+    public Integer getValidity() {
+        return validity;
+    }
+
+    public void setValidity(Integer validity) {
+        this.validity = validity;
+    }
+
     public String getStore() {
         return store;
     }
@@ -62,21 +87,5 @@ public class ProductDto {
 
     public void setRating(int rating) {
         this.rating = rating;
-    }
-
-    public Date getExpirationTime() {
-        return expirationTime;
-    }
-
-    public void setExpirationTime(Date expirationTime) {
-        this.expirationTime = expirationTime;
-    }
-
-    public Integer getPackageQuantity() {
-        return packageQuantity;
-    }
-
-    public void setPackageQuantity(Integer packageQuantity) {
-        this.packageQuantity = packageQuantity;
     }
 }

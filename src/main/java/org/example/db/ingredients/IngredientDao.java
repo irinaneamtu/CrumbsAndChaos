@@ -114,7 +114,7 @@ insert into INGREDIENT (INGREDIENT_NAME,PACKAGEQUANTITY)
  insert into INGREDIENT (INGREDIENT_ID_UQ,INGREDIENT_NAME,PACKAGEQUANTITY)
  values ( 'Boia de ardei dulce',500);
  insert into INGREDIENT (INGREDIENT_ID_UQ,INGREDIENT_NAME,PACKAGEQUANTITY)
- values (,'Oregano uscat',1);
+ values ('Oregano uscat',1);
  insert into INGREDIENT (INGREDIENT_ID_UQ,INGREDIENT_NAME,PACKAGEQUANTITY)
  values ( 'Ulei de masline',1);
 
