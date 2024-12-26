@@ -1,4 +1,4 @@
-package org.example.db.recipe;
+package org.example.db.recipes;
 
 import oracle.sql.DATE;
 import org.example.Utensil;

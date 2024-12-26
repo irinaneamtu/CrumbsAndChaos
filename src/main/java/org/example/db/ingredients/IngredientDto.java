@@ -1,4 +1,4 @@
-package org.example.db.ingredient;
+package org.example.db.ingredients;
 
 import java.util.Objects;
 

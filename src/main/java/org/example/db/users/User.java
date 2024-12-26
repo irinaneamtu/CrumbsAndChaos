@@ -1,6 +1,4 @@
-package org.example.db.user;
-
-import io.javalin.Javalin;
+package org.example.db.users;
 
 public class User {
     String userId;

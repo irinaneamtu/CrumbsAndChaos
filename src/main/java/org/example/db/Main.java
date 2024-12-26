@@ -14,6 +14,7 @@ public class Main {
 
         ConnectionManager.setPds();
         ConnectionManager.doSQL();
+       // ConnectionManager.SelectAllIngredients();
  // public static void addSomething(Context context){};
 
     }

@@ -1,4 +1,4 @@
-package org.example.db.recipe;
+package org.example.db.recipes;
 
 public class RecipeDao {
 
@@ -76,4 +76,7 @@ values (12345,'Cotlet de porc','Over night preparation', 1, 4);
 
 insert into recipe (RECIPE_ID_UQ , RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION , CREATIONDATE )
 values (11111,'Pui la cuptor','Cina;Pranz;', 4, 30, 90, 'No instructions', 'No', (DATE '2024-11-15'));
+
+insert into recipe (RECIPE_ID_UQ , RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION , CREATIONDATE )
+values (11112,'Cotlet de porc','Cina;Pranz;', 4, 30, 90, 'No instructions', 'No', (DATE '2024-12-20'));
  */

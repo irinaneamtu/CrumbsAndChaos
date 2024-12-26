@@ -52,7 +52,21 @@ public class ConnectionManager {
     final static void doSQL() throws SQLException {
 
 
-        PreparedStatement ps = getConnection().prepareStatement("SELECT RECIPE_NAME FROM RECIPE");
+        PreparedStatement ps = getConnection().prepareStatement("SELECT * FROM RECIPE");
+        ResultSet rs = ps.executeQuery();
+        {
+            while (rs.next()) {
+                System.out.print(rs.getString(1)+ " ");
+
+                System.out.println(rs.getString(2));
+            }
+            }
+
+    }
+    final static void SelectAllIngredients() throws SQLException {
+
+
+        PreparedStatement ps = getConnection().prepareStatement("SELECT INGREDIENT_NAME FROM INGREDIENT");
         ResultSet rs = ps.executeQuery();
         {
             while (rs.next())

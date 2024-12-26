@@ -1,9 +1,10 @@
-package org.example.web;
+package org.example.app;
 
 import io.javalin.Javalin;
 
 
-import io.javalin.rendering.*;
+
+import io.javalin.rendering.template.JavalinVelocity;
 import org.example.web.home.HomeController;
 import org.example.web.users.UsersController;
 
@@ -39,13 +40,14 @@ public class WhatDoICookWebApp {
           
             // enable the optional Velocity rendering engine (to recognize .vm files)
            // JavalinVelocity.init();
-     //    JavalinVelocity.init(null);
+      //   JavalinVelocity.init(null);
+ //       JavalinVelocity.init(null);
             //    JavalinVelocity.init();
             // configure and start web server
          Javalin.create(config -> {
 
                      config.staticFiles.add("/static"); // location of static resources (like images, .css ..), relative to '/src/main/resources' dir
-                  //   config.plugins.enableDevLogging(); // extra logging, for development/debug
+              //       config.plugins.enableDevLogging(); // extra logging, for development/debug
                      //config.plugins.enableRouteOverview("/urls"); // creates a page with summary of all defined urls (on path /urls)
                      config.showJavalinBanner = false;
                    })

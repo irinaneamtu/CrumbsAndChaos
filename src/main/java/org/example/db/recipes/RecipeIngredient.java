@@ -1,6 +1,6 @@
-package org.example.db.recipe;
+package org.example.db.recipes;
 
-import org.example.db.ingredient.IngredientDto;
+import org.example.db.ingredients.IngredientDto;
 
 import java.util.Objects;
 
@@ -72,3 +72,15 @@ public class RecipeIngredient {
                 '}';
     }
 }
+
+/**
+ insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
+ values  (11111, 21117, 500);
+ insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
+ values  (11111, 21118, 1);
+ insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
+ values  (11111, 21119, 1);
+ insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
+ values  (11111, 21110, 3);
+  SELECT * FROM INGREDIENT;
+ */
