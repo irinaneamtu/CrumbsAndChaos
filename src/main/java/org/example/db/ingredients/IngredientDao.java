@@ -1,8 +1,73 @@
 package org.example.db.ingredients;
 
-public class IngredientDao {
-    String  sqlSelectAllIngredients = "Select * from INGREDIENT;";
+import org.example.db.ConnectionManager;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class IngredientDao {
+    private static IngredientDto extractIngredient(ResultSet rs) throws SQLException {
+        return new IngredientDto(
+                rs.getLong("INGREDIENT_ID_UQ"),
+                rs.getString("INGREDIENT_NAME"));
+
+    }
+    public static List<IngredientDto> loadAll() {
+
+        String sql = "SELECT * FROM INGREDIENT"+
+                " ORDER BY INGREDIENT_NAME ASC;";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            List<IngredientDto> ingredients = new ArrayList<>();
+            while (rs.next()) {
+                ingredients.add(extractIngredient(rs));
+            }
+            return ingredients;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading transactions: " + e.getMessage(), e);
+        }
+    }
+    public static boolean isIngredientAlreadyUsed(String ingredientName) {
+        boolean checkIngredient = false;
+        String sql = "SELECT * FROM INGREDIENT WHERE INGREDIENT_NAME =?;";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, ingredientName);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                checkIngredient = true;
+            }
+            return checkIngredient;
+        } catch (SQLException e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
+    }
+
+
+    public static void insertNewIngredient(String ingredientName) {
+        String sql = "INSERT INTO INGREDIENT(INGREDIENT_NAME) VALUES (?);";
+        try (
+                Connection conn = ConnectionManager.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, ingredientName);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
+    }
 
 }
 /**

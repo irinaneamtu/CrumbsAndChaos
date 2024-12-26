@@ -3,51 +3,35 @@ package org.example.db.ingredients;
 import java.util.Objects;
 
 public class IngredientDto {
-    String name;
-    String color;
-String quantity;
-    public IngredientDto(String name, String color) {
-        this.name = name;
-        this.color = color;
-    }
-    public IngredientDto(String name) {
-        this.name = name;
-        this.color = "";
-    }
-    public String getName() {
-        return name;
+    long ingredient_id_uq;
+    String ingredient_name;
+
+    public IngredientDto(long ingredient_id_uq, String ingredient_name) {
+        this.ingredient_id_uq = ingredient_id_uq;
+        this.ingredient_name = ingredient_name;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public long getIngredient_id_uq() {
+        return ingredient_id_uq;
     }
 
-    public String getColor() {
-        return color;
+    public void setIngredient_id_uq(long ingredient_id_uq) {
+        this.ingredient_id_uq = ingredient_id_uq;
     }
 
-    public void setColor(String color) {
-        this.color = color;
+    public String getIngredient_name() {
+        return ingredient_name;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof IngredientDto)) return false;
-        IngredientDto that = (IngredientDto) o;
-        return Objects.equals(name, that.name) && Objects.equals(color, that.color);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(name, color);
+    public void setIngredient_name(String ingredient_name) {
+        this.ingredient_name = ingredient_name;
     }
 
     @Override
     public String toString() {
-        return "Ingredient{" +
-                "name='" + name + '\'' +
-                ", color='" + color + '\'' +
+        return "IngredientDto{" +
+                "ingredient_id_uq=" + ingredient_id_uq +
+                ", ingredient_name='" + ingredient_name + '\'' +
                 '}';
     }
 }
