@@ -4,13 +4,13 @@ import org.example.db.ingredients.IngredientDto;
 
 import java.util.Objects;
 
-public class RecipeIngredient {
+public class RecipeIngredientDto {
     IngredientDto ingredientDto;
     Double minQuantity;
     Double maxQuantity;
     Double optimalQuantity;
 
-    public RecipeIngredient(IngredientDto ingredientDto, Double minQuantity, Double maxQuantity, Double optimalQuantity) {
+    public RecipeIngredientDto(IngredientDto ingredientDto, Double minQuantity, Double maxQuantity, Double optimalQuantity) {
         this.ingredientDto = ingredientDto;
         this.minQuantity = minQuantity;
         this.maxQuantity = maxQuantity;
@@ -52,8 +52,8 @@ public class RecipeIngredient {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof RecipeIngredient)) return false;
-        RecipeIngredient that = (RecipeIngredient) o;
+        if (!(o instanceof RecipeIngredientDto)) return false;
+        RecipeIngredientDto that = (RecipeIngredientDto) o;
         return Objects.equals(ingredientDto, that.ingredientDto) && Objects.equals(minQuantity, that.minQuantity) && Objects.equals(maxQuantity, that.maxQuantity) && Objects.equals(optimalQuantity, that.optimalQuantity);
     }
 

@@ -1,6 +1,66 @@
 package org.example.shoppingList;
 
-public class ShoppingList {
+import org.example.db.recipes.RecipeDao;
+import org.example.db.recipes.RecipeDto;
+import org.example.db.users.UserDto;
+
+import java.sql.Date;
+import java.util.ArrayList;
+
+public class ShoppingListDao {
+    private String shoppingListId;
+    private Date creationDate;
+    private ArrayList<RecipeDto> recipe;
+    private UserDto user;
+    private ArrayList<ShoppingListLinesDto> shoppingListLines;
+
+    public ShoppingListDao(String shoppingListId, Date creationDate, ArrayList<RecipeDto> recipe, UserDto user, ArrayList<ShoppingListLinesDto> shoppingListLines) {
+        this.shoppingListId = shoppingListId;
+        this.creationDate = creationDate;
+        this.recipe = recipe;
+        this.user = user;
+        this.shoppingListLines = shoppingListLines;
+    }
+
+    public String getShoppingListId() {
+        return shoppingListId;
+    }
+
+    public void setShoppingListId(String shoppingListId) {
+        this.shoppingListId = shoppingListId;
+    }
+
+    public Date getCreationDate() {
+        return creationDate;
+    }
+
+    public void setCreationDate(Date creationDate) {
+        this.creationDate = creationDate;
+    }
+
+    public ArrayList<RecipeDto> getRecipe() {
+        return recipe;
+    }
+
+    public void setRecipe(ArrayList<RecipeDto> recipe) {
+        this.recipe = recipe;
+    }
+
+    public UserDto getUser() {
+        return user;
+    }
+
+    public void setUser(UserDto user) {
+        this.user = user;
+    }
+
+    public ArrayList<ShoppingListLinesDto> getShoppingListLines() {
+        return shoppingListLines;
+    }
+
+    public void setShoppingListLines(ArrayList<ShoppingListLinesDto> shoppingListLines) {
+        this.shoppingListLines = shoppingListLines;
+    }
 }
 
 /**

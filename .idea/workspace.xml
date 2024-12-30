@@ -5,9 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="added product class">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListLinesDao.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListLinesDto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/ingredients/IngredientDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/ingredients/IngredientDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/product/ProductDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/product/ProductDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingList.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListDao.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,6 +87,9 @@
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src" />
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\java\org\example\DB" />
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\java\org\example" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="org.example.shoppingList" />
     </key>
   </component>
   <component name="RunManager" selected="Application.org.example.db.Main">
