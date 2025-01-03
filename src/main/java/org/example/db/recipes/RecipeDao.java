@@ -1,9 +1,45 @@
 package org.example.db.recipes;
 
+import org.example.db.ConnectionManager;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+
 public class RecipeDao {
 
    // (RECIPE_ID_UQ,NAME, OTHERINSTRUCTIONS, ACTIVEDURATION, TOTALDURATION)
    String  sqlSelectAllRecipe = "Select * from RECIPE;";
+
+   public static List<RecipeDto> loadAll() {
+
+      String sql = "SELECT RECIPE_NAME FROM RECIPE";
+
+      try (Connection conn = ConnectionManager.getConnection();
+           PreparedStatement ps = conn.prepareStatement(sql);
+           ResultSet rs = ps.executeQuery()) {
+
+         List<RecipeDto> recipes = new ArrayList<>();
+         while (rs.next()) {
+            recipes.add(extractRecipes(rs));
+         }
+         return recipes;
+
+      } catch (SQLException e) {
+         throw new RuntimeException("Error loading transactions: " + e.getMessage(), e);
+      }
+   }
+
+   private static RecipeDto extractRecipes(ResultSet rs) throws SQLException {
+      return new RecipeDto(
+              rs.getString("RECIPE_NAME"));
+   }
+
+
 /*
    public static List<RecipeDto> loadAll() {
 

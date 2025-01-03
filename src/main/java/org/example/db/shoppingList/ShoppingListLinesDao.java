@@ -1,4 +1,4 @@
-package org.example.shoppingList;
+package org.example.db.shoppingList;
 
 public class ShoppingListLinesDao {
 }

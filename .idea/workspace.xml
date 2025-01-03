@@ -4,13 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="added product class">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListLinesDao.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListLinesDto.java" afterDir="false" />
+    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="added recipe and shopping classes partion">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/ws/RecipeWsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/ws/WsApp.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/WhatDoICookWebApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/WhatDoICookWebApp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingList.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/users/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/users/UserDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListLinesDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListLinesDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListLinesDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListLinesDto.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -89,23 +97,11 @@
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\java\org\example" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="org.example.db.recipes" />
       <recent name="org.example.shoppingList" />
     </key>
   </component>
   <component name="RunManager" selected="Application.org.example.db.Main">
-    <configuration name="ADBQuickStart" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="org.example.ADBQuickStart" />
-      <module name="Replacer" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.example.db.recipes.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.Main" />
       <module name="Replacer" />
@@ -119,12 +115,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="MainOld" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="org.example.MainOld" />
+    <configuration name="Replacer" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.app.Replacer" />
       <module name="Replacer" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="org.example.db.recipes.*" />
+          <option name="PATTERN" value="org.example.app.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -138,6 +134,19 @@
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="org.example.app.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="WsApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.ws.WsApp" />
+      <module name="Replacer" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.ws.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -161,10 +170,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Application.org.example.db.Main" />
+        <item itemvalue="Application.WsApp" />
+        <item itemvalue="Application.Replacer" />
         <item itemvalue="Application.WhatDoICookWebApp" />
         <item itemvalue="Application.Main" />
-        <item itemvalue="Application.ADBQuickStart" />
-        <item itemvalue="Application.MainOld" />
       </list>
     </recent_temporary>
   </component>
@@ -240,7 +249,14 @@
       <option name="project" value="LOCAL" />
       <updated>1735217817612</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="added recipe and shopping classes partion">
+      <created>1735546383458</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1735546383458</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -279,7 +295,8 @@
     <MESSAGE value="improved db names" />
     <MESSAGE value="user and ingredient- added queries" />
     <MESSAGE value="added product class" />
-    <option name="LAST_COMMIT_MESSAGE" value="added product class" />
+    <MESSAGE value="added recipe and shopping classes partion" />
+    <option name="LAST_COMMIT_MESSAGE" value="added recipe and shopping classes partion" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

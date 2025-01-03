@@ -41,10 +41,10 @@ public class WhatDoICookWebApp {
             // enable the optional Velocity rendering engine (to recognize .vm files)
            // JavalinVelocity.init();
       //   JavalinVelocity.init(null);
- //       JavalinVelocity.init(null);
+     //  JavalinVelocity.init(null);
             //    JavalinVelocity.init();
             // configure and start web server
-         Javalin.create(config -> {
+            Javalin clientWebApp =     Javalin.create(config -> {
 
                      config.staticFiles.add("/static"); // location of static resources (like images, .css ..), relative to '/src/main/resources' dir
               //       config.plugins.enableDevLogging(); // extra logging, for development/debug
@@ -80,7 +80,7 @@ public class WhatDoICookWebApp {
      //               .get(CLIENTS_PAGE_ADD_EDIT_ACTION, AddEditClientController::showAddEditPage)
  //                   .post(CLIENTS_PAGE_ADD_EDIT_ACTION, AddEditClientController::handleAddEditRequest)
 //
-                   .start(8081); // use default port (8080; could specify a custom one here, if needed)
+                   .start(8080); // use default port (8080; could specify a custom one here, if needed)
         }
     }
 

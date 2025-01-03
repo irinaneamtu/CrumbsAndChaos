@@ -1,6 +1,5 @@
-package org.example.shoppingList;
+package org.example.db.shoppingList;
 
-import org.example.db.recipes.RecipeDao;
 import org.example.db.recipes.RecipeDto;
 import org.example.db.users.UserDto;
 

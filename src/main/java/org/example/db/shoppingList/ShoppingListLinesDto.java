@@ -1,8 +1,6 @@
-package org.example.shoppingList;
+package org.example.db.shoppingList;
 
 import org.example.db.product.ProductDto;
-
-import java.util.Date;
 
 public class ShoppingListLinesDto {
     private ShoppingListDto shoppingListDto;

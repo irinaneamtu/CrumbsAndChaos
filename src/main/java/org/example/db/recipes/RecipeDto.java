@@ -31,7 +31,11 @@ public class RecipeDto {
         this.ingredients = ingredients;
         UserDto = userDto;
     }
+    public RecipeDto( String name) {
 
+        this.name = name;
+
+    }
     public String getRecipeId() {
         return recipeId;
     }

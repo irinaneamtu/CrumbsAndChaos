@@ -6,19 +6,19 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Calendar;
 //import wantsome.iCredit.db.service.ConnectionManager;
 
 public class UserDao {
     public static boolean isUserAlreadyUsed(String USER_ID_UQ) {
         boolean checkUser = false;
-        String sql = "SELECT * FROM APP_USER WHERE USER_ID_UQ =?;";
+        String sql = "SELECT * FROM APPL_USER WHERE USER_ID_UQ =?";
 
         try (Connection conn = ConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, USER_ID_UQ);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
                 checkUser = true;
             }
@@ -30,7 +30,7 @@ public class UserDao {
 
     public static boolean isUSER_ID_UQAndPassCorrect(String USER_ID_UQ, String pass) {
         boolean checkUser = false;
-        String sql = "SELECT * FROM APP_USER WHERE USER_ID_UQ =? AND password=?";
+        String sql = "SELECT * FROM APPL_USER WHERE USER_ID_UQ =? AND password=?;";
         try (
                 Connection conn = ConnectionManager.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -50,7 +50,7 @@ public class UserDao {
         }
     }
     public static void insertNewUserAndPass(String USER_ID_UQ, String pass) {
-        String sql = "INSERT INTO APP_USER(USER_ID_UQ,password) VALUES (?,?);";
+        String sql = "INSERT INTO APPL_USER(USER_ID_UQ,password) VALUES (?,?)";
         try (
                 Connection conn = ConnectionManager.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -64,12 +64,18 @@ public class UserDao {
             throw new RuntimeException(e.getMessage(), e);
         }
     }
+
+public static void checkAndCreateNewUser (String USER_ID_UQ, String pass){
+        if (isUserAlreadyUsed(USER_ID_UQ))
+            insertNewUserAndPass(USER_ID_UQ,pass);
+                    else System.out.println("Invalid user.");;
+}
 }
 
 /**
  12/23/2024, 2:59:59 PM
  -------------------------------------------------------------------------------------------
- "CREATE TABLE ADMIN.APP_USER
+ "CREATE TABLE ADMIN.APPL_USER
  (
  USER_ID_UQ   VARCHAR2 (4000)  ,
  PASSWORD     VARCHAR2 (4000)  NOT NULL ,
