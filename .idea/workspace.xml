@@ -4,21 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="added recipe and shopping classes partion">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/ws/RecipeWsController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/ws/WsApp.java" afterDir="false" />
+    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="with working webapp">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/WhatDoICookWebApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/WhatDoICookWebApp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/users/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/users/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListLinesDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListLinesDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/shoppingList/ShoppingListLinesDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListLinesDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/ws/WsApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/ws/WsApp.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,7 +91,7 @@
       <recent name="org.example.shoppingList" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.org.example.db.Main">
+  <component name="RunManager" selected="Application.WsApp">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.Main" />
       <module name="Replacer" />
@@ -169,9 +159,9 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.org.example.db.Main" />
         <item itemvalue="Application.WsApp" />
         <item itemvalue="Application.Replacer" />
+        <item itemvalue="Application.org.example.db.Main" />
         <item itemvalue="Application.WhatDoICookWebApp" />
         <item itemvalue="Application.Main" />
       </list>
@@ -256,7 +246,14 @@
       <option name="project" value="LOCAL" />
       <updated>1735546383458</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="with working webapp">
+      <created>1735922346093</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1735922346093</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -296,7 +293,8 @@
     <MESSAGE value="user and ingredient- added queries" />
     <MESSAGE value="added product class" />
     <MESSAGE value="added recipe and shopping classes partion" />
-    <option name="LAST_COMMIT_MESSAGE" value="added recipe and shopping classes partion" />
+    <MESSAGE value="with working webapp" />
+    <option name="LAST_COMMIT_MESSAGE" value="with working webapp" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
