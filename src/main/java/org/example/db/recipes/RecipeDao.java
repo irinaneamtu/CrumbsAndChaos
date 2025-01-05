@@ -1,6 +1,7 @@
 package org.example.db.recipes;
 
 import org.example.db.ConnectionManager;
+import org.example.db.users.UserDto;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -30,7 +31,7 @@ public class RecipeDao {
          return recipes;
 
       } catch (SQLException e) {
-         throw new RuntimeException("Error loading transactions: " + e.getMessage(), e);
+         throw new RuntimeException("Error loading recipes: " + e.getMessage(), e);
       }
    }
 
@@ -38,37 +39,73 @@ public class RecipeDao {
       return new RecipeDto(
               rs.getString("RECIPE_NAME"));
    }
+   public static long insert(RecipeDto recipe) {
 
+      String sql = "INSERT INTO RECIPE (RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE,USER_ID_FK)"
+               + "VALUES (?,?,?,?,?,?)";
 
-/*
-   public static List<RecipeDto> loadAll() {
+      try (Connection conn = ConnectionManager.getConnection();
+           PreparedStatement ps = conn.prepareStatement(sql)) {
 
-      String sql = "SELECT RECIPE_ID_UQ , RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION , CREATIONDATE, FIELD1 , FIELD2, FIELD3, FIELD4, FIELD5, FIELD6,FIELD7, FIELD8 FROM RECIPE";
-
-      try(Connection conn = pds.getConnection();
-          PreparedStatement ps = conn.prepareStatement("SELECT RECIPE_NAME FROM RECIPE");
-          ResultSet rs = ps.executeQuery())
-      {while (rs.next())
-         System.out.println(rs.getString(1));}
-}
-*/
-/*      try (Connection conn = ConnectionManager.getConnection();
-           PreparedStatement ps = conn.prepareStatement(sql);
-           ResultSet rs = ps.executeQuery()) {
-
-         List<RecipeDto> cltList = new ArrayList<>();
-         while (rs.next()) {
-            cltList.add(extractClient(rs));
+         ps.setString(1, recipe.getName());
+         ps.setString(2, recipe.getType());
+         ps.setDouble(3,recipe.getServings());
+         ps.setInt(4,recipe.getActiveDuration());
+         ps.setInt(5,recipe.getTotalTime());
+         ps.setString(6,recipe.getInstructions());
+         ps.setBoolean(7, recipe.isPreparationRequired());
+      //   ps.setDate(6, toSqlDate(recipe.getCreationDate()));
+         ps.setString(8, String.valueOf(recipe.getUserDto()));
+         int affectedRows = ps.executeUpdate();
+         if (affectedRows > 0) {
+            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
+               if (generatedKeys.next()) {
+                  long newId = generatedKeys.getLong(1);
+             //     LOGGER.info("New transaction saved with generated id {}: {}", newId);
+                  return newId;
+               }
+            }
          }
-         return cltList;
-      } catch (SQLException e) {
-         throw new RuntimeException("Error loading clients: " + e.getMessage(), e);
-      }
-   */
+         throw new RuntimeException("Error saving recipe: failed to get the id of the new recipe");
 
+      } catch (SQLException e) {
+         //translate some expected errors to user-friendly messages
+         String details = e.getMessage().contains("UNIQUE constraint failed: RECIPE.ID") ?
+                 "a recipe with same ID already exists" :
+                 e.getMessage();
+         throw new RuntimeException("Error saving new recipe: " + details, e);
+      }
+   }
 
 }
+
+
 /*
+
+RECIPE_ID_UQ
+RECIPE_NAME
+RECIPE_TYPE
+SERVINGS
+ACTIVEDURATION
+TOTALDURATION
+OTHERINSTRUCTIONS
+NEEDSPREPARATION
+CREATIONDATE
+FIELD2
+FIELD3
+FIELD4
+FIELD5
+FIELD6
+FIELD7
+FIELD8
+USER_ID_FK
+
+
+
+
+
+
+
 create table RECIPE (
     RECIPE_ID_UQ number(5) not null constraint recipe_pk primary key,
     RECIPE_NAME varchar2(4000) not null,

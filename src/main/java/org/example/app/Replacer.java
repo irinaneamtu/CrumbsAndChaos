@@ -13,7 +13,7 @@ public class Replacer {
                 .get("hello1", ctx -> hello1_message(ctx))
                         .get("/", ctx -> ctx.redirect(DEFAULT_PAGE)) // set default page
                 .start(8081);
-        System.out.println("Server started on default 8080");
+        System.out.println("Server started on default 8081");
     }
 
     private static void hello1_message(Context ctx){

@@ -1,8 +1,9 @@
 package org.example.db.recipes;
 
-import oracle.sql.DATE;
 import org.example.db.users.UserDto;
 
+import java.sql.Date;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class RecipeDto {
@@ -10,32 +11,46 @@ public class RecipeDto {
     private String name;
     private String type;
     private Double servings;
-    private Double activeDuration;
-    private Double totalTime;
-    private String otherInstructions;
-    private boolean needsPreparation;
-    private DATE creationDate;
+    private Integer activeDuration;
+    private Integer totalTime;
+    private String instructions;
+
+    private boolean preparationRequired;
+    private LocalDate creationDate;
     private ArrayList<RecipeIngredientDto> ingredients;
     private UserDto UserDto;
 
-    public RecipeDto(String recipeId, String name, String type, Double servings, Double activeDuration, Double totalTime, String otherInstructions, boolean needsPreparation, DATE creationDate, ArrayList<RecipeIngredientDto> ingredients, org.example.db.users.UserDto userDto) {
+    public RecipeDto(String name) {
+        this.name = name;
+    }
+
+    public RecipeDto(String recipeId, String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, LocalDate creationDate, org.example.db.users.UserDto userDto) {
         this.recipeId = recipeId;
         this.name = name;
         this.type = type;
         this.servings = servings;
         this.activeDuration = activeDuration;
         this.totalTime = totalTime;
-        this.otherInstructions = otherInstructions;
-        this.needsPreparation = needsPreparation;
+        this.instructions = instructions;
+        this.preparationRequired = preparationRequired;
+        this.creationDate = creationDate;
+        UserDto = userDto;
+    }
+
+    public RecipeDto(String recipeId, String name, String type, Double servings, Integer activeDuration, Integer totalTime, String otherInstructions, boolean preparationRequired, LocalDate creationDate, ArrayList<RecipeIngredientDto> ingredients, org.example.db.users.UserDto userDto) {
+        this.recipeId = recipeId;
+        this.name = name;
+        this.type = type;
+        this.servings = servings;
+        this.activeDuration = activeDuration;
+        this.totalTime = totalTime;
+        this.instructions = otherInstructions;
+        this.preparationRequired = preparationRequired;
         this.creationDate = creationDate;
         this.ingredients = ingredients;
         UserDto = userDto;
     }
-    public RecipeDto( String name) {
 
-        this.name = name;
-
-    }
     public String getRecipeId() {
         return recipeId;
     }
@@ -68,43 +83,43 @@ public class RecipeDto {
         this.servings = servings;
     }
 
-    public Double getActiveDuration() {
+    public Integer getActiveDuration() {
         return activeDuration;
     }
 
-    public void setActiveDuration(Double activeDuration) {
+    public void setActiveDuration(Integer activeDuration) {
         this.activeDuration = activeDuration;
     }
 
-    public Double getTotalTime() {
+    public Integer getTotalTime() {
         return totalTime;
     }
 
-    public void setTotalTime(Double totalTime) {
+    public void setTotalTime(Integer totalTime) {
         this.totalTime = totalTime;
     }
 
-    public String getOtherInstructions() {
-        return otherInstructions;
+    public String getInstructions() {
+        return instructions;
     }
 
-    public void setOtherInstructions(String otherInstructions) {
-        this.otherInstructions = otherInstructions;
+    public void setInstructions(String instructions) {
+        this.instructions = instructions;
     }
 
-    public boolean isNeedsPreparation() {
-        return needsPreparation;
+    public boolean isPreparationRequired() {
+        return preparationRequired;
     }
 
-    public void setNeedsPreparation(boolean needsPreparation) {
-        this.needsPreparation = needsPreparation;
+    public void setPreparationRequired(boolean preparationRequired) {
+        this.preparationRequired = preparationRequired;
     }
 
-    public DATE getCreationDate() {
+    public LocalDate getCreationDate() {
         return creationDate;
     }
 
-    public void setCreationDate(DATE creationDate) {
+    public void setCreationDate(LocalDate creationDate) {
         this.creationDate = creationDate;
     }
 
