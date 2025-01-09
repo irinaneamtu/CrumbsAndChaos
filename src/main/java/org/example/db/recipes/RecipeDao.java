@@ -1,7 +1,6 @@
 package org.example.db.recipes;
 
 import org.example.db.ConnectionManager;
-import org.example.db.users.UserDto;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -41,8 +40,8 @@ public class RecipeDao {
    }
    public static long insert(RecipeDto recipe) {
 
-      String sql = "INSERT INTO RECIPE (RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE,USER_ID_FK)"
-               + "VALUES (?,?,?,?,?,?)";
+      String sql = "INSERT INTO RECIPE (RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK)"
+               + "VALUES (?,?,?,?,?,?,?,?,?)";
 
       try (Connection conn = ConnectionManager.getConnection();
            PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -54,8 +53,9 @@ public class RecipeDao {
          ps.setInt(5,recipe.getTotalTime());
          ps.setString(6,recipe.getInstructions());
          ps.setBoolean(7, recipe.isPreparationRequired());
-      //   ps.setDate(6, toSqlDate(recipe.getCreationDate()));
-         ps.setString(8, String.valueOf(recipe.getUserDto()));
+         ps.setDate(8, recipe.getCreationDate());
+            ps.setString(9, recipe.getUserDto().getUSER_ID_UQ());
+
          int affectedRows = ps.executeUpdate();
          if (affectedRows > 0) {
             try (ResultSet generatedKeys = ps.getGeneratedKeys()) {

@@ -6,7 +6,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 //import wantsome.iCredit.db.service.ConnectionManager;
 
 public class UserDao {
@@ -23,6 +25,32 @@ public class UserDao {
                 checkUser = true;
             }
             return checkUser;
+        } catch (SQLException e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
+    }
+    public static List<UserDto> loadAll() {
+        String sql = "SELECT USER_ID_UQ FROM APPL_USER";
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            List<UserDto> users = new ArrayList<>();
+            while (rs.next()) {
+                users.add(extractUsers(rs));
+            }
+            return users;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading users: " + e.getMessage(), e);
+        }
+    }
+
+    private static UserDto extractUsers(ResultSet rs) {
+        try {
+            return new UserDto(
+                    rs.getString("USER_ID_UQ"));
+
         } catch (SQLException e) {
             throw new RuntimeException(e.getMessage(), e);
         }
