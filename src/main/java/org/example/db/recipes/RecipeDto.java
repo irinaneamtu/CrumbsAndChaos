@@ -1,9 +1,7 @@
 package org.example.db.recipes;
 
-import org.example.db.users.UserDto;
-
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 
 public class RecipeDto {
     private String recipeId;
@@ -15,28 +13,27 @@ public class RecipeDto {
     private String instructions;
 
     private boolean preparationRequired;
-    private Date creationDate;
+    private LocalDate creationDate;
     private ArrayList<RecipeIngredientDto> ingredients;
-    private UserDto UserDto;
+    private String userIdFk;
 
     public RecipeDto(String name) {
         this.name = name;
     }
-    public RecipeDto( String name, String type, Double servings, Integer activeDuration, Integer totalTime, String otherInstructions, boolean preparationRequired, Date creationDate, ArrayList<RecipeIngredientDto> ingredients, org.example.db.users.UserDto userDto) {
 
+    public RecipeDto(String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, LocalDate creationDate, String userIdFk) {
         this.name = name;
         this.type = type;
         this.servings = servings;
         this.activeDuration = activeDuration;
         this.totalTime = totalTime;
-        this.instructions = otherInstructions;
+        this.instructions = instructions;
         this.preparationRequired = preparationRequired;
         this.creationDate = creationDate;
-        this.ingredients = ingredients;
-        UserDto = userDto;
+        this.userIdFk = userIdFk;
     }
 
-    public RecipeDto(String recipeId, String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, Date creationDate, org.example.db.users.UserDto userDto) {
+    public RecipeDto(String recipeId, String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, LocalDate creationDate, ArrayList<RecipeIngredientDto> ingredients, String userIdFk) {
         this.recipeId = recipeId;
         this.name = name;
         this.type = type;
@@ -46,24 +43,9 @@ public class RecipeDto {
         this.instructions = instructions;
         this.preparationRequired = preparationRequired;
         this.creationDate = creationDate;
-        UserDto = userDto;
-    }
-
-    public RecipeDto(String recipeId, String name, String type, Double servings, Integer activeDuration, Integer totalTime, String otherInstructions, boolean preparationRequired, Date creationDate, ArrayList<RecipeIngredientDto> ingredients, org.example.db.users.UserDto userDto) {
-        this.recipeId = recipeId;
-        this.name = name;
-        this.type = type;
-        this.servings = servings;
-        this.activeDuration = activeDuration;
-        this.totalTime = totalTime;
-        this.instructions = otherInstructions;
-        this.preparationRequired = preparationRequired;
-        this.creationDate = creationDate;
         this.ingredients = ingredients;
-        UserDto = userDto;
+        this.userIdFk = userIdFk;
     }
-
-
 
     public String getRecipeId() {
         return recipeId;
@@ -129,11 +111,11 @@ public class RecipeDto {
         this.preparationRequired = preparationRequired;
     }
 
-    public java.sql.Date getCreationDate() {
-        return (java.sql.Date) creationDate;
+    public LocalDate getCreationDate() {
+        return creationDate;
     }
 
-    public void setCreationDate(Date creationDate) {
+    public void setCreationDate(LocalDate creationDate) {
         this.creationDate = creationDate;
     }
 
@@ -145,11 +127,11 @@ public class RecipeDto {
         this.ingredients = ingredients;
     }
 
-    public org.example.db.users.UserDto getUserDto() {
-        return UserDto;
+    public String getUserIdFk() {
+        return userIdFk;
     }
 
-    public void setUserDto(org.example.db.users.UserDto userDto) {
-        UserDto = userDto;
+    public void setUserIdFk(String userIdFk) {
+        this.userIdFk = userIdFk;
     }
 }

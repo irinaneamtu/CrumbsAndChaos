@@ -2,10 +2,7 @@ package org.example.db.recipes;
 
 import org.example.db.ConnectionManager;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -53,8 +50,8 @@ public class RecipeDao {
          ps.setInt(5,recipe.getTotalTime());
          ps.setString(6,recipe.getInstructions());
          ps.setBoolean(7, recipe.isPreparationRequired());
-         ps.setDate(8, recipe.getCreationDate());
-            ps.setString(9, recipe.getUserDto().getUSER_ID_UQ());
+         ps.setDate(8, Date.valueOf(recipe.getCreationDate()));
+            ps.setString(9, recipe.getUserIdFk());
 
          int affectedRows = ps.executeUpdate();
          if (affectedRows > 0) {
