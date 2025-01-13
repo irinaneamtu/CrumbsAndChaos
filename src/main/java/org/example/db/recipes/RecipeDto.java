@@ -134,4 +134,21 @@ public class RecipeDto {
     public void setUserIdFk(String userIdFk) {
         this.userIdFk = userIdFk;
     }
+
+    @Override
+    public String toString() {
+        return "RecipeDto{" +
+                "recipeId='" + recipeId + '\'' +
+                ", name='" + name + '\'' +
+                ", type='" + type + '\'' +
+                ", servings=" + servings +
+                ", activeDuration=" + activeDuration +
+                ", totalTime=" + totalTime +
+                ", instructions='" + instructions + '\'' +
+                ", preparationRequired=" + preparationRequired +
+                ", creationDate=" + creationDate +
+                ", ingredients=" + ingredients +
+                ", userIdFk='" + userIdFk + '\'' +
+                '}';
+    }
 }

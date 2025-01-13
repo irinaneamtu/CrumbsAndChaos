@@ -21,8 +21,9 @@ public class Main {
        ConnectionManager.setPds();
        //ConnectionManager.doSQL();
 
-        RecipeDao.insert(new RecipeDto("Piept de pui la cuptor","Fel principal",5.0, 30,60,"Steps", false, LocalDate.now(),"userId"));
-        RecipeDao.loadAll();
+ //       RecipeDao.insert(new RecipeDto("Piept de pui la cuptor","Fel principal",5.0, 30,60,"Steps", false, LocalDate.now(),"userId"));
+        System.out.println(RecipeDao.loadAll());
+
     //    isUserAlreadyUsed("userId");
      //   insertNewUserAndPass("userId", "pass");
        // ConnectionManager.SelectAllIngredients();

@@ -14,7 +14,7 @@ public class RecipeDao {
 
    public static List<RecipeDto> loadAll() {
 
-      String sql = "SELECT RECIPE_NAME FROM RECIPE";
+      String sql = "SELECT RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE";
 
       try (Connection conn = ConnectionManager.getConnection();
            PreparedStatement ps = conn.prepareStatement(sql);
@@ -33,7 +33,15 @@ public class RecipeDao {
 
    private static RecipeDto extractRecipes(ResultSet rs) throws SQLException {
       return new RecipeDto(
-              rs.getString("RECIPE_NAME"));
+              rs.getString("RECIPE_NAME"),
+      rs.getString("RECIPE_TYPE"),
+        rs.getDouble("SERVINGS"),
+        rs.getInt("ACTIVEDURATION"),
+        rs.getInt("TOTALDURATION"),
+        rs.getString("OTHERINSTRUCTIONS"),
+        rs.getBoolean("NEEDSPREPARATION"),
+        rs.getDate("CREATIONDATE").toLocalDate(),
+        rs.getString("USER_ID_FK")        );
    }
    public static long insert(RecipeDto recipe) {
 
@@ -54,7 +62,7 @@ public class RecipeDao {
             ps.setString(9, recipe.getUserIdFk());
 
          int affectedRows = ps.executeUpdate();
-         if (affectedRows > 0) {
+  /*       if (affectedRows > 0) {
             try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
                if (generatedKeys.next()) {
                   long newId = generatedKeys.getLong(1);
@@ -63,6 +71,8 @@ public class RecipeDao {
                }
             }
          }
+
+   */
          throw new RuntimeException("Error saving recipe: failed to get the id of the new recipe");
 
       } catch (SQLException e) {
@@ -123,13 +133,13 @@ create table RECIPE (
 	FIELD8 number
 );
 
-create or replace trigger biu_recipe
+create or replace trigger ADMIN.biu_recipe
 before insert or update on RECIPE
 for each row
 begin
     if inserting then
         if :new.RECIPE_ID_UQ is null then
-            :new.RECIPE_ID_UQ := to_number(sys_guid(), 'XXXXX');
+            :new.RECIPE_ID_UQ := recipe_sequence.nextval;
         end if;
     end if;
     if updating then
