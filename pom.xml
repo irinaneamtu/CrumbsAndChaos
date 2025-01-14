@@ -17,9 +17,31 @@
             <dependency>
                 <groupId>io.javalin</groupId>
                 <artifactId>javalin</artifactId>
-                <version>6.4.0</version>
+                <version>6.3.0</version>
             </dependency>
 
+                    <dependency>
+                        <groupId>io.javalin</groupId>
+                        <artifactId>javalin-rendering</artifactId>
+                        <version>5.6.2</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.velocity</groupId>
+                        <artifactId>velocity-engine-core</artifactId>
+                        <version>2.3</version>
+                    </dependency>
+                    <!-- https://mavenlibs.com/maven/dependency/org.apache.velocity/velocity-tools -->
+                    <dependency>
+                        <groupId>org.apache.velocity</groupId>
+                        <artifactId>velocity-tools</artifactId>
+                        <version>2.0</version>
+                    </dependency>
+
+                    <dependency>
+                        <groupId>org.apache.velocity</groupId>
+                        <artifactId>velocity</artifactId>
+                        <version>1.7</version>
+                    </dependency>
             <dependency>
                 <groupId>com.oracle.database.jdbc</groupId>
                 <artifactId>ojdbc11</artifactId>
@@ -35,6 +57,31 @@
                         <groupId>org.slf4j</groupId>
                         <artifactId>slf4j-simple</artifactId>
                         <version>2.0.16</version>
+                    </dependency>
+                    <dependency>
+                    <groupId>com.oracle.database.security</groupId>
+                    <artifactId>oraclepki</artifactId>
+                    <version>19.9.0.0</version>
+                </dependency>
+
+                    <!-- https://mvnrepository.com/artifact/com.oracle.database.security/osdt_core -->
+                    <dependency>
+                        <groupId>com.oracle.database.security</groupId>
+                        <artifactId>osdt_core</artifactId>
+                        <version>21.16.0.0</version>
+                    </dependency>
+                    <!-- https://mvnrepository.com/artifact/com.oracle.database.security/osdt_cert -->
+                    <dependency>
+                        <groupId>com.oracle.database.security</groupId>
+                        <artifactId>osdt_cert</artifactId>
+                        <version>21.16.0.0</version>
+                    </dependency>
+
+
+                    <dependency>
+                        <groupId>com.fasterxml.jackson.core</groupId>
+                        <artifactId>jackson-databind</artifactId>
+                        <version>2.17.2</version>
                     </dependency>
         </dependencies>
 

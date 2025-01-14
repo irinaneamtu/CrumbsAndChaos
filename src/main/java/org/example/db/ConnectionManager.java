@@ -11,7 +11,10 @@ import java.sql.SQLException;
 public class ConnectionManager {
     static final String DB_USER = "ADMIN"; //"JAVAUSER";
     static final String DB_PASSWORD = "Hpy*Java2023";//"vHvaYhKnRcyd6Bd";
-    static final String DB_URL = "jdbc:oracle:thin:@WC5THPIEJDOV5WXQ_medium?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
+
+ //    static final String DB_URL = "jdbc:oracle:thin:@wc5thpiejdov5wxq_high?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
+//
+     static final String DB_URL = "jdbc:oracle:thin:@WC5THPIEJDOV5WXQ_medium?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
     static final String CONN_FACTORY_CLASS_NAME = "oracle.jdbc.pool.OracleDataSource";
     static PoolDataSource pds = PoolDataSourceFactory.getPoolDataSource();
 
@@ -52,7 +55,21 @@ public class ConnectionManager {
     final static void doSQL() throws SQLException {
 
 
-        PreparedStatement ps = getConnection().prepareStatement("SELECT RECIPE_NAME FROM RECIPE");
+        PreparedStatement ps = getConnection().prepareStatement("SELECT * FROM RECIPE");
+        ResultSet rs = ps.executeQuery();
+        {
+            while (rs.next()) {
+                System.out.print(rs.getString(1)+ " ");
+
+                System.out.println(rs.getString(2));
+            }
+            }
+
+    }
+    final static void SelectAllIngredients() throws SQLException {
+
+
+        PreparedStatement ps = getConnection().prepareStatement("SELECT INGREDIENT_NAME FROM INGREDIENT");
         ResultSet rs = ps.executeQuery();
         {
             while (rs.next())

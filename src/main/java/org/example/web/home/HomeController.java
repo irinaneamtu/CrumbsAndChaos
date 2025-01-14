@@ -1,6 +1,7 @@
 package org.example.web.home;
 import io.javalin.http.Context;
 import org.example.web.users.UsersController;
+import org.jetbrains.annotations.NotNull;
 
 
 import java.util.HashMap;
@@ -11,5 +12,8 @@ public class HomeController {
         Map<String, Object> model = new HashMap<>();
         UsersController.addUserInfoToModel(ctx, model);
         ctx.render("secure/home.vm", model);
+    }
+
+    public static void showErrorPage(@NotNull Exception e, @NotNull Context context) {
     }
 }

@@ -1,0 +1,23 @@
+package org.example.db.product;
+
+public class ProductDao {
+}
+
+/**
+ (INGREDIENT_ID_UQ,
+ INGREDIENT_NAME,
+ PACKAGEQUANTITY,
+ EXPIRATIONDATE,
+ EXPIRATIONTIME,
+ RATING,
+ STORE,
+ FIELD1,
+ FIELD2,
+ FIELD3,
+ FIELD4,
+ FIELD5,
+ FIELD6,
+ FIELD7,
+ FIELD8)
+ *
+ */
