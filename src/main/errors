@@ -1,0 +1,17 @@
+--------------------------
+[JettyServerThreadPool-25] WARN io.javalin.Javalin - Uncaught exception
+com.fasterxml.jackson.databind.exc.InvalidDefinitionException: Java 8 date/time type `java.time.LocalDate` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: java.util.ArrayList[0]->org.example.db.recipes.RecipeDto["creationDate"])
+
+0https://stackoverflow.com/questions/76704539/not-able-to-add-module-com-fasterxml-jackson-datatypejackson-datatype-jsr310
+
+I changed to model class to add the annotation @JsonSerialize(using = DurationSerializer.class) to the Duration field which resolved this issue.
+
+public class MyDurationSerializer extends JsonSerializer<Duration> {
+
+    @Override
+    public void serialize(Duration value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+        long milliseconds = value.toMillis();
+        gen.writeNumber(milliseconds);
+    }
+}
+------------------------------

@@ -1,7 +1,10 @@
 package org.example.db.recipes;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
+
 
 public class RecipeDto {
     private String recipeId;
@@ -13,6 +16,7 @@ public class RecipeDto {
     private String instructions;
 
     private boolean preparationRequired;
+    @JsonSerialize(using = DurationSerializer.class)
     private LocalDate creationDate;
     private ArrayList<RecipeIngredientDto> ingredients;
     private String userIdFk;

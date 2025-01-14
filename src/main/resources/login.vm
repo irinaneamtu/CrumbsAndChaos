@@ -35,8 +35,8 @@
         #end
 
         <div>
-            <label for="USER_ID_UQ"> USER_ID_UQ: </label>
-            <input type="text" id="USER_ID_UQ" name="USER_ID_UQ" value="$!USER_ID_UQ"
+            <label for="username"> Username: </label>
+            <input type="text" id="username" name="username" value="$!username"
                    minlength="1" maxlength="20" required autofocus>
         </div>
 

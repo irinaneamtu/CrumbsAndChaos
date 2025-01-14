@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static org.example.db.users.UserDao.*;
-import static org.example.app.WhatDoICookWebApp.*;
+import static org.example.app.Replacer.*;
 
 
 /**
