@@ -19,19 +19,19 @@ public static final String SECURE_PREFIX = "/secure";
     public static void main(String[] args) throws SQLException {
         ConnectionManager.setPds();
         System.out.println(RecipeDao.loadAll());
-
-        Javalin app = Javalin.create(javalinConfig -> {
+        JavalinVelocity.init(null);
+        Javalin.create(javalinConfig -> {
             javalinConfig.showJavalinBanner = true;
-            JavalinVelocity.init();
-        }).start(8082);
+        })
 
-        app.before(UsersController::checkUserIsLoggedIn) // check, run before all requests
+
+            .before(UsersController::checkUserIsLoggedIn) // check, run before all requests
                 .exception(Exception.class, HomeController::showErrorPage) // generic error handling
                 .get("hello1", Main::hello1_message)
                 .get("/", ctx -> ctx.redirect(DEFAULT_PAGE)) // set default page
                 .get(HOME_PAGE, HomeController::showHomePage)
-                .get(LOGIN_PAGE, UsersController::showLoginPage);
-
+                .get(LOGIN_PAGE, UsersController::showLoginPage)
+        .start(8082);
         System.out.println("Server started on default 8082");
     }
 

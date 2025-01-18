@@ -5,14 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="db recipe trigger corrected; working insert and load().">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/oldPOM.xml" beforeDir="false" afterPath="$PROJECT_DIR$/oldPOM.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/errors" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/errors" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/Main.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/web/users/UsersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/web/users/UsersController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,7 +106,7 @@
     "jdk.selected.JAVA_MODULE": "openjdk-23",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/irina/IdeaProjects/Replacer/src/main/resources/static",
-    "project.structure.last.edited": "Modules",
+    "project.structure.last.edited": "Libraries",
     "project.structure.proportion": "0.17",
     "project.structure.side.proportion": "0.2",
     "run.code.analysis.last.selected.profile": "pProject Default",
@@ -210,7 +205,6 @@
       <list>
         <item itemvalue="Application.Main" />
         <item itemvalue="Application.Replacer" />
-        <item itemvalue="Application.org.example.db.Main" />
         <item itemvalue="Application.WhatDoICookWebApp" />
         <item itemvalue="Application.WsApp" />
       </list>
@@ -372,7 +366,15 @@
       <option name="project" value="LOCAL" />
       <updated>1736844642373</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="db recipe trigger corrected; working insert and load().">
+      <option name="closed" value="true" />
+      <created>1737187690617</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1737187690617</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
