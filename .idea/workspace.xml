@@ -5,24 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="db recipe trigger corrected; working insert and load().">
-      <change afterPath="$PROJECT_DIR$/src/main/errors" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/DurationSerializer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/DurationSerializerCopied.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/to implement.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/add_edit.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/common.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/fontawesome/css/all.min.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/fontawesome/webfonts/fa-solid-900.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/fontawesome/webfonts/fa-solid-900.woff2" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/table.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/oldPOM.xml" beforeDir="false" afterPath="$PROJECT_DIR$/oldPOM.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/errors" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/errors" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/WhatDoICookWebApp.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/web/home/HomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/web/home/HomeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/Main.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/web/users/UsersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/web/users/UsersController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/login.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/login.vm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/secure/home.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/secure/home.vm" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,6 +24,7 @@
       <list>
         <option value="Class" />
         <option value="Interface" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -71,6 +62,16 @@
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/irinaneamtu/WhatDoICook.git&quot;,
     &quot;accountId&quot;: &quot;2b0a201b-a296-4366-be26-7dd82052c1f0&quot;
+  },
+  &quot;recentNewPullRequestHead&quot;: {
+    &quot;server&quot;: {
+      &quot;useHttp&quot;: false,
+      &quot;host&quot;: &quot;github.com&quot;,
+      &quot;port&quot;: null,
+      &quot;suffix&quot;: null
+    },
+    &quot;owner&quot;: &quot;irinaneamtu&quot;,
+    &quot;repository&quot;: &quot;WhatDoICook&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -92,10 +93,12 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.Main.executor": "Run",
     "Application.Replacer.executor": "Run",
     "Application.WhatDoICookWebApp.executor": "Run",
     "Application.WsApp.executor": "Run",
     "Application.org.example.db.Main.executor": "Run",
+    "DefaultHtmlFileTemplate": "HTML File",
     "Downloaded.Files.Path.Enabled": "true",
     "Repository.Attach.Annotations": "false",
     "Repository.Attach.JavaDocs": "false",
@@ -137,13 +140,26 @@
       <recent name="org.example.shoppingList" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Replacer">
+  <component name="RunManager" selected="Application.Main">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="org.example.Main" />
+      <option name="MAIN_CLASS_NAME" value="org.example.app.Main" />
       <module name="Replacer" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="org.example.db.recipes.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.app.Main" />
+      <module name="Replacer" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.db.users.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -190,26 +206,13 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="org.example.db.Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="org.example.db.Main" />
-      <module name="Replacer" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.example.db.users.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.Main" />
         <item itemvalue="Application.Replacer" />
+        <item itemvalue="Application.org.example.db.Main" />
         <item itemvalue="Application.WhatDoICookWebApp" />
         <item itemvalue="Application.WsApp" />
-        <item itemvalue="Application.org.example.db.Main" />
-        <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
   </component>
@@ -337,7 +340,39 @@
       <option name="project" value="LOCAL" />
       <updated>1736754476899</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="db recipe trigger corrected; working insert and load().">
+      <option name="closed" value="true" />
+      <created>1736843926647</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1736843926648</updated>
+    </task>
+    <task id="LOCAL-00018" summary="db recipe trigger corrected; working insert and load().">
+      <option name="closed" value="true" />
+      <created>1736844537518</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1736844537518</updated>
+    </task>
+    <task id="LOCAL-00019" summary="db recipe trigger corrected; working insert and load().">
+      <option name="closed" value="true" />
+      <created>1736844558513</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1736844558513</updated>
+    </task>
+    <task id="LOCAL-00020" summary="db recipe trigger corrected; working insert and load().">
+      <option name="closed" value="true" />
+      <created>1736844642373</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1736844642373</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -380,6 +415,7 @@
     <MESSAGE value="with working webapp" />
     <MESSAGE value="db not working" />
     <MESSAGE value="db  working" />
+    <MESSAGE value="removed html files" />
     <MESSAGE value="db recipe trigger corrected; working insert and load()." />
     <option name="LAST_COMMIT_MESSAGE" value="db recipe trigger corrected; working insert and load()." />
   </component>
@@ -387,14 +423,18 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/org/example/db/Main.java</url>
-          <line>20</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java</url>
-          <line>7</line>
+          <line>17</line>
           <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java</url>
+          <line>25</line>
+          <properties class="org.example.app.Replacer">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="3" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
@@ -402,5 +442,10 @@
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
     <select />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/Replacer$Replacer.ic" NAME="Replacer Coverage Results" MODIFIED="1737185450714" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>org.example.app.*</FILTER>
+    </SUITE>
   </component>
 </project>
