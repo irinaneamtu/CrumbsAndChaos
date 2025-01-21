@@ -1,22 +1,16 @@
 package org.example.app;
 
 import io.javalin.Javalin;
-import io.javalin.http.Context;
-import io.javalin.*;
 
 import io.javalin.rendering.template.JavalinVelocity;
 import org.example.db.ConnectionManager;
 import org.example.db.recipes.RecipeDao;
 import org.example.db.recipes.RecipeDto;
-import org.example.web.home.HomeController;
-import org.example.web.users.UsersController;
 
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static io.javalin.rendering.template.JavalinVelocity.*;
 
 public class Main {
     public static final String HOME_PAGE = "/secure/home";
