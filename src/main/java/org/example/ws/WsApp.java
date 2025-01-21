@@ -15,8 +15,8 @@ public class WsApp {
       //  UserDao.loadAll();
         RecipeDao.loadAll();
         Javalin.create(javalinConfig -> {
-            javalinConfig.bundledPlugins.enableDevLogging();
-            javalinConfig.bundledPlugins.enableRouteOverview("/");  //creates a default page with summary of all defined urls
+   //         javalinConfig.bundledPlugins.enableDevLogging();
+      //      javalinConfig.bundledPlugins.enableRouteOverview("/");  //creates a default page with summary of all defined urls
             javalinConfig.showJavalinBanner =true;})
                 .get("ws/recipes",RecipeWsController::getAllRecipes)
                 .get("ws/users",UserWsController::getAllUsers)

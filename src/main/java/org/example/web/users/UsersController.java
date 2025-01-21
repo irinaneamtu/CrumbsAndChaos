@@ -6,8 +6,9 @@ import io.javalin.http.Context;
 import java.util.HashMap;
 import java.util.Map;
 
+import static org.example.app.Main.*;
 import static org.example.db.users.UserDao.*;
-import static org.example.app.Replacer.*;
+//import static org.example.app.Replacer.*;
 
 
 /**

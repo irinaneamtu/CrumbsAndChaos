@@ -15,3 +15,39 @@ public class MyDurationSerializer extends JsonSerializer<Duration> {
     }
 }
 ------------------------------
+Linux
+
+To check the Java installation directory in Linux, you can use the readlink command along with which to find the path of the Java executable. Here is the command:
+readlink -f $(which java)
+
+This command will output the full path to the Java executable. To find the directory where Java is installed, you can use the following command:
+dirname $(readlink -f $(which java))
+
+git remote set-url origin https://irinaneamtu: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@github.com/irinaneamtu/WhatDoICook.git
+
+
+to create a file:
+touch /opt/WhatDoICook/pom.xml
+
+to add to a file:
+echo "content" > /opt/WhatDoICook/POM.xml
+Using cat with redirection:
+cat >> /path/to/your/file
+After running this command, type the content you want to add and press Ctrl+D to save and exit.
+
+
+[INFO] Building jar: /opt/WhatDoICook/target/Replacer-1.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- maven-install-plugin:2.4:install (default-install) @ Replacer ---
+[INFO] Installing /opt/WhatDoICook/target/Replacer-1.0-SNAPSHOT.jar to /home/ec2-user/.m2/repository/org/example/Replacer/1.0-SNAPSHOT/Replacer-1.0-SNAPSHOT.jar
+[INFO] Installing /opt/WhatDoICook/pom.xml to /home/ec2-user/.m2/repository/org/example/Replacer/1.0-SNAPSHOT/Replacer-1.0-SNAPSHOT.pom
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.860 s
+[INFO] Finished at: 2025-01-17T08:33:08Z
+
+
+TODO Linux
+/opt/WhatDoICook
+mvn clean install
