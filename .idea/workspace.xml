@@ -4,14 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="db recipe trigger corrected; working insert and load().">
-      <change afterPath="$PROJECT_DIR$/src/main/resources/public/style.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/home.vm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/ws/WsApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/ws/WsApp.java" afterDir="false" />
+    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="changed the name of the main class">
+      <change beforePath="$PROJECT_DIR$/src/main/errors" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/errors" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -386,7 +380,23 @@
       <option name="project" value="LOCAL" />
       <updated>1737188620601</updated>
     </task>
-    <option name="localTasksCounter" value="23" />
+    <task id="LOCAL-00023" summary="with velocity finally working and displaying resuls for recipes">
+      <option name="closed" value="true" />
+      <created>1737447218098</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1737447218099</updated>
+    </task>
+    <task id="LOCAL-00024" summary="changed the name of the main class">
+      <option name="closed" value="true" />
+      <created>1737449106137</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1737449106137</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -431,7 +441,20 @@
     <MESSAGE value="db  working" />
     <MESSAGE value="removed html files" />
     <MESSAGE value="db recipe trigger corrected; working insert and load()." />
-    <option name="LAST_COMMIT_MESSAGE" value="db recipe trigger corrected; working insert and load()." />
+    <MESSAGE value="with velocity finally working and displaying resuls for recipes" />
+    <MESSAGE value="changed the name of the main class" />
+    <option name="LAST_COMMIT_MESSAGE" value="changed the name of the main class" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/org/example/app/Replacer.java</url>
+          <line>38</line>
+          <option name="timeStamp" value="6" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
