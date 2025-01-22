@@ -51,3 +51,25 @@ After running this command, type the content you want to add and press Ctrl+D to
 TODO Linux
 /opt/WhatDoICook
 mvn clean install
+
+
+[INFO] --- maven-install-plugin:2.4:install (default-install) @ Replacer ---
+[INFO] Installing /opt/WhatDoICook/target/Replacer-1.0-SNAPSHOT.jar to /home/ec2-user/.m2/repository/org/example/Replacer/1.0-SNAPSHOT/Replacer-1.0-SNAPSHOT.jar
+[INFO] Installing /opt/WhatDoICook/pom.xml to /home/ec2-user/.m2/repository/org/example/Replacer/1.0-SNAPSHOT/Replacer-1.0-SNAPSHOT.pom
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.680 s
+[INFO] Finished at: 2025-01-21T08:52:33Z
+[INFO] ------------------------------------------------------------------------
+[ec2-user@ip-172-31-40-237 WhatDoICook]$ java -jar target/Replacer-1.0-SNAPSHOT.jar
+Error: Could not find or load main class org.example.app.Replacer
+Caused by: java.lang.ClassNotFoundException: org.example.app.Replacer
+[ec2-user@ip-172-31-40-237 WhatDoICook]$ java -jar /home/ec2-user/.m2/repository/org/example/Replacer/1.0-SNAPSHOT/Replacer-1.0-SNAPSHOT.jar
+Error: Could not find or load main class org.example.app.Replacer
+Caused by: java.lang.ClassNotFoundException: org.example.app.Replacer
+[ec2-user@ip-172-31-40-237 WhatDoICook]$
+
+If the main class still cannot be found after checking everything, you can try the following steps:
+Verify the Package Structure: Ensure that the package structure in your source code matches the package declaration in your Main class. For example, if your Main class is in the org.example.app package, the directory structure should be src/main/java/org/example/app/Main.java.
+Check the JAR Contents: Verify that the Main class is included in the JAR file and is in the correct directory. You can inspect the contents of the JAR file using the jar command:
