@@ -73,3 +73,18 @@ Caused by: java.lang.ClassNotFoundException: org.example.app.Replacer
 If the main class still cannot be found after checking everything, you can try the following steps:
 Verify the Package Structure: Ensure that the package structure in your source code matches the package declaration in your Main class. For example, if your Main class is in the org.example.app package, the directory structure should be src/main/java/org/example/app/Main.java.
 Check the JAR Contents: Verify that the Main class is included in the JAR file and is in the correct directory. You can inspect the contents of the JAR file using the jar command:
+
+
+
+
+$ cd /opt/WhatDoICook/src/main/resources
+$ cd /opt/WhatDoICook/src/main/resources
+cp -r /opt/WhatDoICook/src/main/resources/Wallet_WC5THPIEJDOV5WXQ /opt/WhatDoICook/Wallet_WC5THPIEJDOV5WXQ
+
+git fetch
+git reset --hard origin/main
+git pull origin withLogin
+
+mvn clean install
+
+java -jar target/Replacer-1.0-SNAPSHOT.jar
