@@ -20,7 +20,7 @@ public class WsApp {
             javalinConfig.showJavalinBanner =true;})
                 .get("ws/recipes",RecipeWsController::getAllRecipes)
                 .get("ws/users",UserWsController::getAllUsers)
-                        .start(8081);
+                        .start(8083);
 
 
         System.out.println("WS started");
