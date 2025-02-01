@@ -88,3 +88,26 @@ git pull origin withLogin
 mvn clean install
 
 java -jar target/Replacer-1.0-SNAPSHOT.jar
+
+
+[ec2-user@ip-172-31-40-237 ~]$ ps aux |grep "java"
+ec2-user    2593  2.0 12.8 2555960 125320 pts/1  Sl+  15:30   0:05 java -jar target/Replacer-1.0-SNAPSHOT.jar
+ec2-user    2841  0.0  0.2 222316  2056 pts/0    S+   15:34   0:00 grep --color=auto java
+
+
+[ec2-user@ip-172-31-40-237 ~]$ sudo netstat -tuln | grep 8080
+tcp6       0      0 :::8080                 :::*                    LISTEN
+[ec2-user@ip-172-31-40-237 ~]$
+
+The command hostname -I displays the IP address of your EC2 instance, which in this case is 172.31.40.237. This IP address can be used to access services running on your instance, such as the application listening on port 8080.
+
+It appears that ufw is not available in the default repositories for your system. Instead, you can use firewalld, which is commonly available on Amazon Linux and other RHEL-based distributions. Here are the steps to install and configure firewalld:
+Install firewalld:
+sudo yum install firewalld
+Start and enable firewalld:
+sudo systemctl start firewalld
+sudo systemctl enable firewalld
+Open port 8080:
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --reload
+These commands will install firewalld, start the service, and open port 8080 for incoming traffic.

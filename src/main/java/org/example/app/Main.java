@@ -26,7 +26,7 @@ System.out.println(recipes);
 
             Javalin app = Javalin.create(config -> {
                 config.staticFiles.add("/public");
-            }).start(8080);
+            }).start(8081);
 
             JavalinVelocity.init(null);
 
