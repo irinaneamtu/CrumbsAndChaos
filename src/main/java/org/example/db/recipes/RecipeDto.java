@@ -155,4 +155,8 @@ public class RecipeDto {
                 ", userIdFk='" + userIdFk + '\'' +
                 '}';
     }
+
+    public String getId() {
+        return recipeId;
+    }
 }

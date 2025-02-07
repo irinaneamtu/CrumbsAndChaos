@@ -1,23 +1,19 @@
 package org.example.db.product;
 
-import org.example.db.ingredients.IngredientDto;
-
-import java.util.Date;
-
 public class ProductDto {
     private  Integer productId;
     private String productName;
-    private IngredientDto ingredientDto;
+    private long ingredient_id_uq;
     private String brand;
     private Integer packageQuantity;
     private Integer validity;
     private String store;
     private int rating;
 
-    public ProductDto(Integer productId, String productName, IngredientDto ingredientDto, String brand, Integer packageQuantity, Integer validity, String store, int rating) {
+    public ProductDto(Integer productId, String productName, long ingredient_id_uq, String brand, Integer packageQuantity, Integer validity, String store, int rating) {
         this.productId = productId;
         this.productName = productName;
-        this.ingredientDto = ingredientDto;
+        this.ingredient_id_uq = ingredient_id_uq;
         this.brand = brand;
         this.packageQuantity = packageQuantity;
         this.validity = validity;
@@ -41,12 +37,12 @@ public class ProductDto {
         this.productName = productName;
     }
 
-    public IngredientDto getIngredientDto() {
-        return ingredientDto;
+    public long getIngredient_id_uq() {
+        return ingredient_id_uq;
     }
 
-    public void setIngredientDto(IngredientDto ingredientDto) {
-        this.ingredientDto = ingredientDto;
+    public void setIngredient_id_uq(long ingredient_id_uq) {
+        this.ingredient_id_uq = ingredient_id_uq;
     }
 
     public String getBrand() {
@@ -87,5 +83,9 @@ public class ProductDto {
 
     public void setRating(int rating) {
         this.rating = rating;
+    }
+
+    public long getIngredientId() {
+                            return ingredient_id_uq;
     }
 }

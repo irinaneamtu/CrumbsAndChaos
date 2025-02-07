@@ -3,75 +3,95 @@ package org.example.db.recipes;
 import org.example.db.ingredients.IngredientDto;
 
 import java.util.Objects;
+import org.example.db.ConnectionManager;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RecipeIngredientDao {
-    IngredientDto ingredientDto;
-    Double minQuantity;
-    Double maxQuantity;
-    Double optimalQuantity;
-
-    public RecipeIngredientDao(IngredientDto ingredientDto, Double minQuantity, Double maxQuantity, Double optimalQuantity) {
-        this.ingredientDto = ingredientDto;
-        this.minQuantity = minQuantity;
-        this.maxQuantity = maxQuantity;
-        this.optimalQuantity = optimalQuantity;
+   // Method to fetch all RecipeIngredients
+    public void insertRecipeIngredient(Long recipeId, Long ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity) {
+        String sql = "INSERT INTO RECIPE_INGREDIENTS (RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY) VALUES (?, ?, ?, ?, ?)";
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, recipeId);
+            ps.setLong(2, ingredientId);
+            ps.setDouble(3, optimalQuantity);
+            ps.setDouble(4, minQuantity);
+            ps.setDouble(5, maxQuantity);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error inserting recipe ingredient: " + e.getMessage(), e);
+        }
     }
 
-    public IngredientDto getIngredient() {
-        return ingredientDto;
+    // Method to update an existing RecipeIngredient
+    public void updateRecipeIngredient(Long recipeId, Long ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity) {
+        String sql = "UPDATE RECIPE_INGREDIENTS SET OPTIMAL_QUANTITY = ?, MINIMUM_QUANTITY = ?, MAXIMUM_QUANTITY = ? WHERE RECIPE_ID_FK = ? AND INGREDIENT_ID_FK = ?";
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setDouble(1, optimalQuantity);
+            ps.setDouble(2, minQuantity);
+            ps.setDouble(3, maxQuantity);
+            ps.setLong(4, recipeId);
+            ps.setLong(5, ingredientId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error updating recipe ingredient: " + e.getMessage(), e);
+        }
     }
 
-    public void setIngredient(IngredientDto ingredientDto) {
-        this.ingredientDto = ingredientDto;
+    // Method to delete a RecipeIngredient
+    public void deleteRecipeIngredient(Long recipeId, Long ingredientId) {
+        String sql = "DELETE FROM RECIPE_INGREDIENTS WHERE RECIPE_ID_FK = ? AND INGREDIENT_ID_FK = ?";
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, recipeId);
+            ps.setLong(2, ingredientId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error deleting recipe ingredient: " + e.getMessage(), e);
+        }
     }
 
-    public Double getMinQuantity() {
-        return minQuantity;
+    // Method to fetch a RecipeIngredient
+    public RecipeIngredientDto getRecipeIngredient(Long recipeId, Long ingredientId) {
+        String sql = "SELECT RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY FROM RECIPE_INGREDIENTS WHERE RECIPE_ID_FK = ? AND INGREDIENT_ID_FK = ?";
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, recipeId);
+            ps.setLong(2, ingredientId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new RecipeIngredientDto(
+                        rs.getLong("INGREDIENT_ID_FK"),
+                        rs.getDouble("MINIMUM_QUANTITY"),
+                        rs.getDouble("MAXIMUM_QUANTITY"),
+                        rs.getDouble("OPTIMAL_QUANTITY")
+                    );
+                } else {
+                    return null;
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error fetching recipe ingredient: " + e.getMessage(), e);
+        }
     }
 
-    public void setMinQuantity(Double minQuantity) {
-        this.minQuantity = minQuantity;
-    }
-
-    public Double getMaxQuantity() {
-        return maxQuantity;
-    }
-
-    public void setMaxQuantity(Double maxQuantity) {
-        this.maxQuantity = maxQuantity;
-    }
-
-    public Double getOptimalQuantity() {
-        return optimalQuantity;
-    }
-
-    public void setOptimalQuantity(Double optimalQuantity) {
-        this.optimalQuantity = optimalQuantity;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof RecipeIngredientDao)) return false;
-        RecipeIngredientDao that = (RecipeIngredientDao) o;
-        return Objects.equals(ingredientDto, that.ingredientDto) && Objects.equals(minQuantity, that.minQuantity) && Objects.equals(maxQuantity, that.maxQuantity) && Objects.equals(optimalQuantity, that.optimalQuantity);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(ingredientDto, minQuantity, maxQuantity, optimalQuantity);
-    }
-
-    @Override
-    public String toString() {
-        return "RecipeIngredient{" +
-                "ingredient=" + ingredientDto +
-                ", minQuantity=" + minQuantity +
-                ", maxQuantity=" + maxQuantity +
-                ", optimalQuantity=" + optimalQuantity +
-                '}';
-    }
 }
+
+
+ /**
+ RECIPE_ID_FK	NUMBER
+ INGREDIENT_ID_FK	NUMBER
+ OPTIMAL_QUANTITY	NUMBER
+ MINIMUM_QUANTITY	NUMBER
+ MAXIMUM_QUANTITY	NUMBER
+
+ */
+
+
 
 /**
  insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)

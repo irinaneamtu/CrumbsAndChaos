@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="changed port to 8080">
+    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="progress with queries.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/errors" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/errors" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/ConnectionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/ConnectionManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/shoppingList/ShoppingListDto.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,7 +105,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "withLogin",
+    "git-widget-placeholder": "#25 on withLogin",
     "jdk.selected.JAVA_MODULE": "openjdk-23",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/irina/Downloads/javalin-rendering-5.0.1.jar",
@@ -109,7 +113,7 @@
     "project.structure.proportion": "0.17",
     "project.structure.side.proportion": "0.2",
     "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "build.tools"
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -134,7 +138,7 @@
       <recent name="org.example.shoppingList" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Main">
+  <component name="RunManager" selected="Application.WsApp">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.app.Main" />
       <module name="Replacer" />
@@ -202,10 +206,10 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.WsApp" />
         <item itemvalue="Application.Main" />
         <item itemvalue="Application.Replacer" />
         <item itemvalue="Application.WhatDoICookWebApp" />
-        <item itemvalue="Application.WsApp" />
       </list>
     </recent_temporary>
   </component>
@@ -421,7 +425,15 @@
       <option name="project" value="LOCAL" />
       <updated>1738223629317</updated>
     </task>
-    <option name="localTasksCounter" value="28" />
+    <task id="LOCAL-00028" summary="progress with queries.">
+      <option name="closed" value="true" />
+      <created>1738940521764</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1738940521764</updated>
+    </task>
+    <option name="localTasksCounter" value="29" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -470,7 +482,8 @@
     <MESSAGE value="changed the name of the main class" />
     <MESSAGE value="added TNS_ADMIN path for linux" />
     <MESSAGE value="changed port to 8080" />
-    <option name="LAST_COMMIT_MESSAGE" value="changed port to 8080" />
+    <MESSAGE value="progress with queries." />
+    <option name="LAST_COMMIT_MESSAGE" value="progress with queries." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

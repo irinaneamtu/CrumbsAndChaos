@@ -9,9 +9,25 @@ import java.util.List;
 
 public class RecipeDao {
 
-   // (RECIPE_ID_UQ,NAME, OTHERINSTRUCTIONS, ACTIVEDURATION, TOTALDURATION)
-   String  sqlSelectAllRecipe = "Select * from RECIPE;";
+    public static RecipeDto loadById(String id) {
 
+        String sql = "SELECT RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE WHERE RECIPE_ID_UQ = ?";
+
+        try (Connection conn = ConnectionManager.getConnection();
+              PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                return extractRecipes(rs);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading recipe with id: " + id, e);
+        }
+        return null;
+    }
    public static List<RecipeDto> loadAll() {
 
       String sql = "SELECT RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE";
@@ -62,17 +78,11 @@ public class RecipeDao {
             ps.setString(9, recipe.getUserIdFk());
 
          int affectedRows = ps.executeUpdate();
-  /*       if (affectedRows > 0) {
-            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
-               if (generatedKeys.next()) {
-                  long newId = generatedKeys.getLong(1);
-             //     LOGGER.info("New transaction saved with generated id {}: {}", newId);
-                  return newId;
-               }
+            if (affectedRows == 0) {
+                throw new RuntimeException("Error saving recipe: no rows affected");
+            }  else if (affectedRows > 1) {
+                throw new RuntimeException("Error saving recipe: more than one row affected");
             }
-         }
-
-   */
          throw new RuntimeException("Error saving recipe: failed to get the id of the new recipe");
 
       } catch (SQLException e) {
@@ -84,32 +94,80 @@ public class RecipeDao {
       }
    }
 
+   //create update method
+    public static void update(RecipeDto recipe) {
+        String sql = "UPDATE RECIPE SET RECIPE_NAME = ?, RECIPE_TYPE = ?, SERVINGS = ?, ACTIVEDURATION = ?, TOTALDURATION = ?, OTHERINSTRUCTIONS = ?, NEEDSPREPARATION = ?, CREATIONDATE = ?, USER_ID_FK = ? WHERE RECIPE_ID_UQ = ?";
+
+        try (Connection conn = ConnectionManager.getConnection();
+              PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, recipe.getName());
+            ps.setString(2, recipe.getType());
+            ps.setDouble(3,recipe.getServings());
+            ps.setInt(4,recipe.getActiveDuration());
+            ps.setInt(5,recipe.getTotalTime());
+            ps.setString(6,recipe.getInstructions());
+            ps.setBoolean(7, recipe.isPreparationRequired());
+            ps.setDate(8, Date.valueOf(recipe.getCreationDate()));
+            ps.setString(9, recipe.getUserIdFk());
+            ps.setString(10, recipe.getId());
+
+            int affectedRows = ps.executeUpdate();
+            if (affectedRows == 0) {
+                throw new RuntimeException("Error updating recipe: no rows affected");
+            } else if (affectedRows > 1) {
+                throw new RuntimeException("Error updating recipe: more than one row affected");
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error updating recipe: " + e.getMessage(), e);
+        }
+    }
+    //create delete method
+    public static void delete(String id) {
+        String sql = "DELETE FROM RECIPE WHERE RECIPE_ID_UQ = ?";
+
+        try (Connection conn = ConnectionManager.getConnection();
+              PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, id);
+
+            int affectedRows = ps.executeUpdate();
+            if (affectedRows == 0) {
+                throw new RuntimeException("Error deleting recipe: no rows affected");
+            } else if (affectedRows > 1) {
+                throw new RuntimeException("Error deleting recipe: more than one row affected");
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error deleting recipe: " + e.getMessage(), e);
+        }
+    }
+
+
+
+
 }
 
 
 /*
-
-RECIPE_ID_UQ
-RECIPE_NAME
-RECIPE_TYPE
-SERVINGS
-ACTIVEDURATION
-TOTALDURATION
-OTHERINSTRUCTIONS
-NEEDSPREPARATION
-CREATIONDATE
-FIELD2
-FIELD3
-FIELD4
-FIELD5
-FIELD6
-FIELD7
-FIELD8
-USER_ID_FK
-
-
-
-
+RECIPE_ID_UQ	NUMBER(5,0)
+RECIPE_NAME	VARCHAR2(4000 BYTE)
+RECIPE_TYPE	VARCHAR2(4000 BYTE)
+SERVINGS	NUMBER
+ACTIVEDURATION	NUMBER
+TOTALDURATION	NUMBER
+OTHERINSTRUCTIONS	VARCHAR2(4000 BYTE)
+NEEDSPREPARATION	VARCHAR2(5 BYTE)
+CREATIONDATE	DATE
+FIELD2	VARCHAR2(4000 BYTE)
+FIELD3	VARCHAR2(4000 BYTE)
+FIELD4	VARCHAR2(4000 BYTE)
+FIELD5	VARCHAR2(4000 BYTE)
+FIELD6	NUMBER
+FIELD7	NUMBER
+FIELD8	NUMBER
+USER_ID_FK	VARCHAR2(20 BYTE)
 
 
 

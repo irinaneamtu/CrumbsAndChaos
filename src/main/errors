@@ -111,3 +111,35 @@ Open port 8080:
 sudo firewall-cmd --permanent --add-port=8080/tcp
 sudo firewall-cmd --reload
 These commands will install firewalld, start the service, and open port 8080 for incoming traffic.
+
+
+[ec2-user@ip-172-31-40-237 ~]$ ^C
+[ec2-user@ip-172-31-40-237 ~]$ wget https://downloads.apache.org/tomcat/tomcat-9/v9.0.98/bin/apache-tomcat-9.0.98-deployer.tar.gz
+--2025-02-01 16:18:42--  https://downloads.apache.org/tomcat/tomcat-9/v9.0.98/bin/apache-tomcat-9.0.98-deployer.tar.gz
+Resolving downloads.apache.org (downloads.apache.org)... 88.99.208.237, 135.181.214.104, 2a01:4f8:10a:39da::2, ...
+Connecting to downloads.apache.org (downloads.apache.org)|88.99.208.237|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 2934304 (2.8M) [application/x-gzip]
+Saving to: ‘apache-tomcat-9.0.98-deployer.tar.gz’
+
+apache-tomcat-9.0.98-deployer.tar.gz      100%[=====================================================================================>]   2.80M  --.-KB/s    in 0.08s
+
+2025-02-01 16:18:43 (36.9 MB/s) - ‘apache-tomcat-9.0.98-deployer.tar.gz’ saved [2934304/2934304]
+
+[ec2-user@ip-172-31-40-237 ~]$ ^C
+[ec2-user@ip-172-31-40-237 ~]$
+[ec2-user@ip-172-31-40-237 ~]$ tar -xvf apache-tomcat-9.0.98-deployer.tar.gz
+
+
+[ec2-user@ip-172-31-40-237 tomcat]$ /opt/tomcat/apache-tomcat-9.0.98/bin/startup.sh
+Using CATALINA_BASE:   /opt/tomcat/apache-tomcat-9.0.98
+Using CATALINA_HOME:   /opt/tomcat/apache-tomcat-9.0.98
+Using CATALINA_TMPDIR: /opt/tomcat/apache-tomcat-9.0.98/temp
+Using JRE_HOME:        /usr
+Using CLASSPATH:       /opt/tomcat/apache-tomcat-9.0.98/bin/bootstrap.jar:/opt/tomcat/apache-tomcat-9.0.98/bin/tomcat-juli.jar
+Using CATALINA_OPTS:
+Tomcat started.
+[ec2-user@ip-172-31-40-237 tomcat]$
+
+
+

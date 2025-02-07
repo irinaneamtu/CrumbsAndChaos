@@ -1,28 +1,26 @@
 package org.example.db.recipes;
 
-import org.example.db.ingredients.IngredientDto;
-
 import java.util.Objects;
 
 public class RecipeIngredientDto {
-    IngredientDto ingredientDto;
+    Long ingredientId;
     Double minQuantity;
     Double maxQuantity;
     Double optimalQuantity;
 
-    public RecipeIngredientDto(IngredientDto ingredientDto, Double minQuantity, Double maxQuantity, Double optimalQuantity) {
-        this.ingredientDto = ingredientDto;
+    public RecipeIngredientDto(Long ingredientId, Double minQuantity, Double maxQuantity, Double optimalQuantity) {
+        this.ingredientId = ingredientId;
         this.minQuantity = minQuantity;
         this.maxQuantity = maxQuantity;
         this.optimalQuantity = optimalQuantity;
     }
 
-    public IngredientDto getIngredient() {
-        return ingredientDto;
+    public Long getIngredient() {
+        return ingredientId;
     }
 
-    public void setIngredient(IngredientDto ingredientDto) {
-        this.ingredientDto = ingredientDto;
+    public void setIngredient(Long ingredientDto) {
+        this.ingredientId = ingredientDto;
     }
 
     public Double getMinQuantity() {
@@ -54,18 +52,18 @@ public class RecipeIngredientDto {
         if (this == o) return true;
         if (!(o instanceof RecipeIngredientDto)) return false;
         RecipeIngredientDto that = (RecipeIngredientDto) o;
-        return Objects.equals(ingredientDto, that.ingredientDto) && Objects.equals(minQuantity, that.minQuantity) && Objects.equals(maxQuantity, that.maxQuantity) && Objects.equals(optimalQuantity, that.optimalQuantity);
+        return Objects.equals(ingredientId, that.ingredientId) && Objects.equals(minQuantity, that.minQuantity) && Objects.equals(maxQuantity, that.maxQuantity) && Objects.equals(optimalQuantity, that.optimalQuantity);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(ingredientDto, minQuantity, maxQuantity, optimalQuantity);
+        return Objects.hash(ingredientId, minQuantity, maxQuantity, optimalQuantity);
     }
 
     @Override
     public String toString() {
         return "RecipeIngredient{" +
-                "ingredient=" + ingredientDto +
+                "ingredient=" + ingredientId +
                 ", minQuantity=" + minQuantity +
                 ", maxQuantity=" + maxQuantity +
                 ", optimalQuantity=" + optimalQuantity +
