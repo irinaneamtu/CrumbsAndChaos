@@ -7,6 +7,11 @@
     <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="changed port to 8080">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/errors" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/errors" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/ConnectionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/ConnectionManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/product/ProductDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/product/ProductDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/product/ProductDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/product/ProductDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -109,7 +114,7 @@
     "project.structure.proportion": "0.17",
     "project.structure.side.proportion": "0.2",
     "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "build.tools"
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -134,7 +139,7 @@
       <recent name="org.example.shoppingList" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Main">
+  <component name="RunManager" selected="Application.WsApp">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.app.Main" />
       <module name="Replacer" />
@@ -202,10 +207,10 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.WsApp" />
         <item itemvalue="Application.Main" />
         <item itemvalue="Application.Replacer" />
         <item itemvalue="Application.WhatDoICookWebApp" />
-        <item itemvalue="Application.WsApp" />
       </list>
     </recent_temporary>
   </component>
