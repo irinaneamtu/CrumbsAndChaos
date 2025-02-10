@@ -6,6 +6,9 @@ public class IngredientDto {
     long ingredient_id_uq;
     String ingredient_name;
 
+    public IngredientDto(String ingredient_name) {
+        this.ingredient_name = ingredient_name;
+    }
     public IngredientDto(long ingredient_id_uq, String ingredient_name) {
         this.ingredient_id_uq = ingredient_id_uq;
         this.ingredient_name = ingredient_name;

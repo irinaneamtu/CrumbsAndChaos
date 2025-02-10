@@ -11,12 +11,12 @@ import java.util.List;
 
 public class RecipeIngredientDao {
    // Method to fetch all RecipeIngredients
-    public void insertRecipeIngredient(Long recipeId, Long ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity) {
+    public static void insertRecipeIngredient(int recipeId, int ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity) {
         String sql = "INSERT INTO RECIPE_INGREDIENTS (RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY) VALUES (?, ?, ?, ?, ?)";
         try (Connection conn = ConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setLong(1, recipeId);
-            ps.setLong(2, ingredientId);
+            ps.setInt(1, recipeId);
+            ps.setInt(2, ingredientId);
             ps.setDouble(3, optimalQuantity);
             ps.setDouble(4, minQuantity);
             ps.setDouble(5, maxQuantity);
@@ -27,15 +27,15 @@ public class RecipeIngredientDao {
     }
 
     // Method to update an existing RecipeIngredient
-    public void updateRecipeIngredient(Long recipeId, Long ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity) {
+    public static void updateRecipeIngredient(int recipeId, int ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity) {
         String sql = "UPDATE RECIPE_INGREDIENTS SET OPTIMAL_QUANTITY = ?, MINIMUM_QUANTITY = ?, MAXIMUM_QUANTITY = ? WHERE RECIPE_ID_FK = ? AND INGREDIENT_ID_FK = ?";
         try (Connection conn = ConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setDouble(1, optimalQuantity);
             ps.setDouble(2, minQuantity);
             ps.setDouble(3, maxQuantity);
-            ps.setLong(4, recipeId);
-            ps.setLong(5, ingredientId);
+            ps.setInt(4, recipeId);
+            ps.setInt(5, ingredientId);
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Error updating recipe ingredient: " + e.getMessage(), e);
@@ -43,7 +43,7 @@ public class RecipeIngredientDao {
     }
 
     // Method to delete a RecipeIngredient
-    public void deleteRecipeIngredient(Long recipeId, Long ingredientId) {
+    public static void deleteRecipeIngredient(Long recipeId, Long ingredientId) {
         String sql = "DELETE FROM RECIPE_INGREDIENTS WHERE RECIPE_ID_FK = ? AND INGREDIENT_ID_FK = ?";
         try (Connection conn = ConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -56,16 +56,17 @@ public class RecipeIngredientDao {
     }
 
     // Method to fetch a RecipeIngredient
-    public RecipeIngredientDto getRecipeIngredient(Long recipeId, Long ingredientId) {
+    public static RecipeIngredientDto getRecipeIngredient(int recipeId, int ingredientId) {
         String sql = "SELECT RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY FROM RECIPE_INGREDIENTS WHERE RECIPE_ID_FK = ? AND INGREDIENT_ID_FK = ?";
         try (Connection conn = ConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setLong(1, recipeId);
-            ps.setLong(2, ingredientId);
+            ps.setInt(1, recipeId);
+            ps.setInt(2, ingredientId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return new RecipeIngredientDto(
-                        rs.getLong("INGREDIENT_ID_FK"),
+                            rs.getInt("RECIPE_ID_FK"),
+                        rs.getInt("INGREDIENT_ID_FK"),
                         rs.getDouble("MINIMUM_QUANTITY"),
                         rs.getDouble("MAXIMUM_QUANTITY"),
                         rs.getDouble("OPTIMAL_QUANTITY")
@@ -78,7 +79,80 @@ public class RecipeIngredientDao {
             throw new RuntimeException("Error fetching recipe ingredient: " + e.getMessage(), e);
         }
     }
+    public static RecipeIngredientDto getRecipeIngredientByRecipeId(int recipeId) {
+        String sql = "SELECT RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY FROM RECIPE_INGREDIENTS WHERE RECIPE_ID_FK = ?";
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, recipeId);
 
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new RecipeIngredientDto(
+                            rs.getInt("RECIPE_ID_FK"),
+                            rs.getInt("INGREDIENT_ID_FK"),
+                            rs.getDouble("MINIMUM_QUANTITY"),
+                            rs.getDouble("MAXIMUM_QUANTITY"),
+                            rs.getDouble("OPTIMAL_QUANTITY")
+                    );
+                } else {
+                    return null;
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error fetching recipe ingredient: " + e.getMessage(), e);
+        }
+    }
+    public static RecipeIngredientDto getRecipeIngredientByIngredientId( int ingredientId) {
+        String sql = "SELECT RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY FROM RECIPE_INGREDIENTS WHERE INGREDIENT_ID_FK = ?";
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+                  ps.setInt(1, ingredientId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new RecipeIngredientDto(
+                            rs.getInt("INGREDIENT_ID_FK"),
+                            rs.getInt("INGREDIENT_ID_FK"),
+                            rs.getDouble("MINIMUM_QUANTITY"),
+                            rs.getDouble("MAXIMUM_QUANTITY"),
+                            rs.getDouble("OPTIMAL_QUANTITY")
+                    );
+                } else {
+                    return null;
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error fetching recipe ingredient: " + e.getMessage(), e);
+        }
+    }
+
+    public static List<RecipeIngredientDto> loadAll() { // Method to fetch all RecipeIngredients
+        String sql = "SELECT RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY FROM RECIPE_INGREDIENTS";
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            List<RecipeIngredientDto> recipeIngredients = new ArrayList<>();
+            while (rs.next()) {
+                recipeIngredients.add(extractRecipeIngredient(rs));
+            }
+            return recipeIngredients;
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading recipe ingredients: " + e.getMessage(), e);
+        }
+    }
+
+    private static RecipeIngredientDto extractRecipeIngredient(ResultSet rs) {
+        try {
+            return new RecipeIngredientDto(
+                    rs.getInt("RECIPE_ID_FK"),
+                    rs.getInt("INGREDIENT_ID_FK"),
+                    rs.getDouble("MINIMUM_QUANTITY"),
+                    rs.getDouble("MAXIMUM_QUANTITY"),
+                    rs.getDouble("OPTIMAL_QUANTITY")
+            );
+        } catch (SQLException e) {
+            throw new RuntimeException("Error extracting recipe ingredient: " + e.getMessage(), e);
+        }
+    }
 }
 
 

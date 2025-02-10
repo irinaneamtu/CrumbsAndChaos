@@ -74,7 +74,7 @@ public class UsersController {
         Map<String, Object> model = new HashMap<>();
         model.put("USER_ID_UQ", USER_ID_UQ);
         model.put("error", error);
-        ctx.render("login.vm", model);
+        ctx.render("templates/login.vm", model);
     }
 
     private static void renderRegisterPage(Context ctx, String USER_ID_UQ, String error) {
