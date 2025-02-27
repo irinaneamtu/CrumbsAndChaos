@@ -12,6 +12,7 @@ import org.example.db.recipes.RecipeIngredientDto;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,21 +34,25 @@ public static final String SECURE_PREFIX = "/secure";
        // IngredientDao.insertNewIngredient("Rosii");
        // IngredientDao.insertNewIngredient("Usturoi");
        // IngredientDao.deleteIngredient(21);
-        System.out.println(IngredientDao.loadAll());
+      //  System.out.println(IngredientDao.loadAll());
  //       RecipeIngredientDao.insertRecipeIngredient(25, 22, 300.0, 150.0, 350.0);
    //     RecipeIngredientDao.insertRecipeIngredient(24, 22, 300.0, 150.0, 350.0);
      //   RecipeIngredientDao.insertRecipeIngredient(23, 22, 300.0, 150.0, 350.0);
        // RecipeIngredientDao.insertRecipeIngredient(24, 23, 200.0, 150.0, 350.0);
        // RecipeIngredientDao.insertRecipeIngredient(25, 24, 2.0, 1.0, 2.0);
 
-        System.out.println(RecipeIngredientDao.getRecipeIngredientByRecipeId(25));
-        System.out.println(RecipeIngredientDao.getRecipeIngredientByRecipeId(24));
-        System.out.println(RecipeIngredientDao.getRecipeIngredientByRecipeId(23));
+     //   System.out.println(RecipeIngredientDao.getRecipeIngredientByRecipeId(25));
+      //  System.out.println(RecipeIngredientDao.getRecipeIngredientByRecipeId(24));
+      //  System.out.println(RecipeIngredientDao.getRecipeIngredientByRecipeId(23));
         List<RecipeIngredientDto> recipeIngredients = RecipeIngredientDao.loadAll();
-        System.out.println(recipeIngredients);
+      //  System.out.println(recipeIngredients);
         List<RecipeDto> recipes = RecipeDao.loadAll();
-
-        System.out.println(recipes);
+        List<Integer> listOfIDs= new ArrayList<>();
+        listOfIDs.add(25);
+       listOfIDs.add(24);
+        listOfIDs.add(23);
+        System.out.println(listOfIDs);
+        System.out.println(RecipeIngredientDao.extractTotalIngiredientsByRecipeIds(listOfIDs));
 
         /**
         Javalin app = Javalin.create(config -> {

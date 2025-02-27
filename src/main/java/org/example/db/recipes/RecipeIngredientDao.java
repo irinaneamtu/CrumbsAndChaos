@@ -1,15 +1,17 @@
 package org.example.db.recipes;
 
-import org.example.db.ingredients.IngredientDto;
-
-import java.util.Objects;
 import org.example.db.ConnectionManager;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import static org.example.UtilsForSQL.setINParameterValues;
 
 public class RecipeIngredientDao {
+    static StringBuilder sqlCondition = new StringBuilder();
    // Method to fetch all RecipeIngredients
     public static void insertRecipeIngredient(int recipeId, int ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity) {
         String sql = "INSERT INTO RECIPE_INGREDIENTS (RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY) VALUES (?, ?, ?, ?, ?)";
@@ -139,7 +141,50 @@ public class RecipeIngredientDao {
             throw new RuntimeException("Error loading recipe ingredients: " + e.getMessage(), e);
         }
     }
+public static void buildINParametersForUnknownArrayLength(List<Integer> IDs ) {
 
+    sqlCondition.append('(');
+    for (int i = 0; i<IDs.size(); i++){
+        sqlCondition.append("?");
+        if ( i < IDs.size()-1)
+        {sqlCondition.append(',');}
+    }
+    sqlCondition.append(')');
+    sqlCondition.toString();
+
+}
+
+    public static List<RecipeIngredientDto> extractTotalIngiredientsByRecipeIds(List<Integer> recipeIDs) throws SQLException {
+
+        buildINParametersForUnknownArrayLength(recipeIDs);
+
+      String sql = "SELECT RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY FROM RECIPE_INGREDIENTS WHERE RECIPE_ID_FK IN "+ sqlCondition;
+     try( Connection connection = ConnectionManager.getConnection();
+        PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+        ResultSet resultSet=null;
+        setINParameterValues(recipeIDs, preparedStatement);
+        resultSet = preparedStatement.executeQuery();
+
+        List<RecipeIngredientDto> ingredintsTotals = new ArrayList<>();
+            while (resultSet.next()) {
+                ingredintsTotals.add(extractRecipeIngredient(resultSet));
+            }
+
+         double totalOptimalQuantity = ingredintsTotals.stream().mapToDouble(RecipeIngredientDto::getOptimalQuantity).sum();
+       //  ingredintsTotals.forEach(System.out::println);
+      //   System.out.println("Total Optimal Quantity: " + totalOptimalQuantity);
+         Map<Integer, Double> totalOptimalQuantityByIngredientId = ingredintsTotals.stream()
+             .collect(Collectors.groupingBy(RecipeIngredientDto::getIngredientId, Collectors.summingDouble(RecipeIngredientDto::getOptimalQuantity)));
+
+         System.out.println(totalOptimalQuantityByIngredientId);
+
+
+                return ingredintsTotals;
+    } catch (RuntimeException e) {
+        throw new RuntimeException(e);
+    }
+
+    }
     private static RecipeIngredientDto extractRecipeIngredient(ResultSet rs) {
         try {
             return new RecipeIngredientDto(
@@ -154,27 +199,3 @@ public class RecipeIngredientDao {
         }
     }
 }
-
-
- /**
- RECIPE_ID_FK	NUMBER
- INGREDIENT_ID_FK	NUMBER
- OPTIMAL_QUANTITY	NUMBER
- MINIMUM_QUANTITY	NUMBER
- MAXIMUM_QUANTITY	NUMBER
-
- */
-
-
-
-/**
- insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
- values  (11111, 21117, 500);
- insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
- values  (11111, 21118, 1);
- insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
- values  (11111, 21119, 1);
- insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
- values  (11111, 21110, 3);
-  SELECT * FROM INGREDIENT;
- */

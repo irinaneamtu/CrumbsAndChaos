@@ -3,6 +3,7 @@ package org.example.db.recipes;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 import java.util.ArrayList;
+import java.util.List;
 
 
 public class RecipeDto {
@@ -19,6 +20,8 @@ public class RecipeDto {
     private String creationDate;
     private ArrayList<RecipeIngredientDto> ingredients;
     private String userIdFk;
+
+    public static List<RecipeDto> selectedRecipes;
 
     public RecipeDto(String name) {
         this.name = name;
@@ -148,6 +151,12 @@ public class RecipeDto {
 
     public void setUserIdFk(String userIdFk) {
         this.userIdFk = userIdFk;
+    }
+    public List<RecipeDto> createListOfSelectedRecipes(RecipeDto recipeDto) {
+
+        selectedRecipes.add(recipeDto);
+
+        return selectedRecipes;
     }
 
     @Override

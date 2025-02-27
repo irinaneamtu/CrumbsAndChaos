@@ -1,6 +1,9 @@
 package org.example.db.recipes;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import org.example.db.recipes.IngredientListDto;
 
 public class RecipeIngredientDto {
     Integer recipeId;
@@ -8,6 +11,8 @@ public class RecipeIngredientDto {
     Double minQuantity;
     Double maxQuantity;
     Double optimalQuantity;
+
+    List<RecipeIngredientDto> ingredientListOfSelectedRecipes;
 
     public RecipeIngredientDto(Integer recipeId, Integer ingredientId, Double minQuantity, Double maxQuantity, Double optimalQuantity) {
         this.recipeId = recipeId;
@@ -17,6 +22,14 @@ public class RecipeIngredientDto {
         this.optimalQuantity = optimalQuantity;
     }
 
+    public List<RecipeIngredientDto> createIngredientList (List<RecipeDto> selectedRecipes) {
+
+        for (int i =0; i< selectedRecipes.size(); i++)
+        {
+        //    ingredientListOfSelectedRecipes.add(selectedRecipes)
+        }
+        return ingredientListOfSelectedRecipes;
+    }
     public Integer getRecipeId() {
         return recipeId;
     }
