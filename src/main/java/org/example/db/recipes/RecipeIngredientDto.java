@@ -11,6 +11,18 @@ public class RecipeIngredientDto {
     Double minQuantity;
     Double maxQuantity;
     Double optimalQuantity;
+    public RecipeIngredientDto(Integer recipeId, Integer ingredientId, Double optimalQuantity) {
+        this.recipeId = recipeId;
+        this.ingredientId = ingredientId;
+        this.optimalQuantity = optimalQuantity;
+    }
+
+    public RecipeIngredientDto(Integer ingredientId, Double optimalQuantity) {
+        this.ingredientId = ingredientId;
+        this.optimalQuantity = optimalQuantity;
+    }
+
+
 
     List<RecipeIngredientDto> ingredientListOfSelectedRecipes;
 
@@ -21,6 +33,8 @@ public class RecipeIngredientDto {
         this.maxQuantity = maxQuantity;
         this.optimalQuantity = optimalQuantity;
     }
+
+
 
     public List<RecipeIngredientDto> createIngredientList (List<RecipeDto> selectedRecipes) {
 

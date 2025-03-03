@@ -4,13 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="progress with queries.">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/UtilsForSQL.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/IngredientListDto.java" afterDir="false" />
+    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="Recipe ingredient">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/IngredientListDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/ConnectionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/ConnectionManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/IngredientListDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/IngredientListDto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDto.java" afterDir="false" />
     </list>
@@ -459,7 +458,15 @@
       <option name="project" value="LOCAL" />
       <updated>1739211792297</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="Recipe ingredient">
+      <option name="closed" value="true" />
+      <created>1740642894063</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1740642894063</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -509,7 +516,8 @@
     <MESSAGE value="added TNS_ADMIN path for linux" />
     <MESSAGE value="changed port to 8080" />
     <MESSAGE value="progress with queries." />
-    <option name="LAST_COMMIT_MESSAGE" value="progress with queries." />
+    <MESSAGE value="Recipe ingredient" />
+    <option name="LAST_COMMIT_MESSAGE" value="Recipe ingredient" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

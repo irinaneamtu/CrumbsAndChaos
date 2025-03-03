@@ -17,6 +17,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static org.example.db.recipes.RecipeIngredientDao.createTotalList;
+import static org.example.db.recipes.RecipeIngredientDao.extractByIngredientIDRecipeIngredientDtoAndTotalOptimal_Quantity;
+
 public class Main {
     public static final String HOME_PAGE = "/secure/home";
     public static final String LOGIN_PAGE = "/login";
@@ -52,8 +55,8 @@ public static final String SECURE_PREFIX = "/secure";
        listOfIDs.add(24);
         listOfIDs.add(23);
         System.out.println(listOfIDs);
-        System.out.println(RecipeIngredientDao.extractTotalIngiredientsByRecipeIds(listOfIDs));
-
+      //  System.out.println(RecipeIngredientDao.extractTotalIngiredientsByRecipeIdsSQL(listOfIDs));
+        System.out.println(extractByIngredientIDRecipeIngredientDtoAndTotalOptimal_Quantity(listOfIDs));
         /**
         Javalin app = Javalin.create(config -> {
             config.staticFiles.add("/public");

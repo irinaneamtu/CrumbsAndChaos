@@ -169,21 +169,91 @@ public static void buildINParametersForUnknownArrayLength(List<Integer> IDs ) {
             while (resultSet.next()) {
                 ingredintsTotals.add(extractRecipeIngredient(resultSet));
             }
-
-         double totalOptimalQuantity = ingredintsTotals.stream().mapToDouble(RecipeIngredientDto::getOptimalQuantity).sum();
-       //  ingredintsTotals.forEach(System.out::println);
-      //   System.out.println("Total Optimal Quantity: " + totalOptimalQuantity);
-         Map<Integer, Double> totalOptimalQuantityByIngredientId = ingredintsTotals.stream()
-             .collect(Collectors.groupingBy(RecipeIngredientDto::getIngredientId, Collectors.summingDouble(RecipeIngredientDto::getOptimalQuantity)));
-
-         System.out.println(totalOptimalQuantityByIngredientId);
-
-
+            createTotalList(ingredintsTotals);
                 return ingredintsTotals;
     } catch (RuntimeException e) {
         throw new RuntimeException(e);
     }
 
+    }
+
+ public static List<IngredientListDto> extractByIngredientIDRecipeIngredientDtoAndTotalOptimal_Quantity(List<Integer> recipeIDs) throws SQLException {
+     buildINParametersForUnknownArrayLength(recipeIDs);
+
+   String sql="WITH TOTALS AS  (SELECT  INGREDIENT_ID_FK, SUM(OPTIMAL_QUANTITY) AS OPTIMAL_QUANTITY, SUM(MINIMUM_QUANTITY) AS MINIMUM_QUANTITY, SUM(MAXIMUM_QUANTITY) AS MAXIMUM_QUANTITY FROM RECIPE_INGREDIENTS WHERE RECIPE_ID_FK IN \n" +
+           sqlCondition +
+           " GROUP     BY  INGREDIENT_ID_FK order by INGREDIENT_ID_FK) \n" +
+           "SELECT TOTALS.INGREDIENT_ID_FK, INGREDIENT.INGREDIENT_NAME,  TOTALS.MINIMUM_QUANTITY, TOTALS.MAXIMUM_QUANTITY, TOTALS.OPTIMAL_QUANTITY\n" +
+           "FROM INGREDIENT\n" +
+           "INNER JOIN TOTALS ON TOTALS.INGREDIENT_ID_FK= INGREDIENT.INGREDIENT_ID_UQ\n";
+
+     //  String sql = "SELECT RECIPE_ID_FK, INGREDIENT_ID_FK, SUM(OPTIMAL_QUANTITY) AS OPTIMAL_QUANTITY, SUM(MINIMUM_QUANTITY) AS MINIMUM_QUANTITY, SUM(MAXIMUM_QUANTITY) AS MAXIMUM_QUANTITY FROM RECIPE_INGREDIENTS WHERE RECIPE_ID_FK IN " + sqlCondition + " GROUP BY RECIPE_ID_FK, INGREDIENT_ID_FK";
+     try (Connection connection = ConnectionManager.getConnection();
+          PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+         ResultSet resultSet = null;
+         setINParameterValues(recipeIDs, preparedStatement);
+         resultSet = preparedStatement.executeQuery();
+
+         List<IngredientListDto> ingredintsTotals = new ArrayList<>();
+         while (resultSet.next()) {
+             ingredintsTotals.add(new IngredientListDto(
+
+                 resultSet.getInt("INGREDIENT_ID_FK"),
+                 resultSet.getString("INGREDIENT_NAME"),
+                 resultSet.getDouble("MINIMUM_QUANTITY"),
+                 resultSet.getDouble("MAXIMUM_QUANTITY"),
+                 resultSet.getDouble("OPTIMAL_QUANTITY")
+             ));
+         }
+         return ingredintsTotals;
+     } catch (RuntimeException e) {
+         throw new RuntimeException(e);
+     }
+ }
+        public static List<RecipeIngredientDto> extractTotalIngiredientsByRecipeIdsSQL(List<Integer> recipeIDs) throws SQLException {
+
+        buildINParametersForUnknownArrayLength(recipeIDs);
+
+        String sql = "SELECT INGREDIENT_ID_FK, SUM(OPTIMAL_QUANTITY) AS OPTIMAL_QUANTITY FROM RECIPE_INGREDIENTS WHERE RECIPE_ID_FK IN "+ sqlCondition + " GROUP BY INGREDIENT_ID_FK";
+        try( Connection connection = ConnectionManager.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+            ResultSet resultSet=null;
+            setINParameterValues(recipeIDs, preparedStatement);
+            resultSet = preparedStatement.executeQuery();
+
+            List<RecipeIngredientDto> ingredintsTotals = new ArrayList<>();
+            while (resultSet.next()) {
+                ingredintsTotals.add(extractRecipeIngredientSmall(resultSet));
+            }
+            return ingredintsTotals;
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    public static void createTotalList(List<RecipeIngredientDto> ingredintsTotals) {
+
+        Map<Integer, Double> totalOptimalQuantityByIngredientId = ingredintsTotals.stream()
+                .collect(Collectors.groupingBy(RecipeIngredientDto::getIngredientId, Collectors.summingDouble(RecipeIngredientDto::getOptimalQuantity)));
+
+        System.out.println(totalOptimalQuantityByIngredientId);
+
+
+    }
+
+    private static RecipeIngredientDto extractRecipeIngredientSmall(ResultSet rs) {
+        try {
+            return new RecipeIngredientDto(
+              //     rs.getInt("RECIPE_ID_FK"),
+                    rs.getInt("INGREDIENT_ID_FK"),
+                  //  rs.getDouble("MINIMUM_QUANTITY"),
+                  //  rs.getDouble("MAXIMUM_QUANTITY"),
+                    rs.getDouble("OPTIMAL_QUANTITY")
+            );
+        } catch (SQLException e) {
+            throw new RuntimeException("Error extracting recipe ingredient: " + e.getMessage(), e);
+        }
     }
     private static RecipeIngredientDto extractRecipeIngredient(ResultSet rs) {
         try {
