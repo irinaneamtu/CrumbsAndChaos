@@ -9,14 +9,14 @@ import java.util.List;
 
 public class RecipeDao {
 
-    public static RecipeDto loadById(String id) {
+    public static RecipeDto loadById(int id) {
 
         String sql = "SELECT RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE WHERE RECIPE_ID_UQ = ?";
 
         try (Connection conn = ConnectionManager.getConnection();
               PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, id);
+            ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                 return extractRecipes(rs);
@@ -30,7 +30,7 @@ public class RecipeDao {
     }
    public static List<RecipeDto> loadAll() {
 
-      String sql = "SELECT RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE";
+      String sql = "SELECT RECIPE_ID_UQ, RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE order by RECIPE_ID_UQ desc";
 
       try (Connection conn = ConnectionManager.getConnection();
            PreparedStatement ps = conn.prepareStatement(sql);
@@ -49,6 +49,7 @@ public class RecipeDao {
 
    private static RecipeDto extractRecipes(ResultSet rs) throws SQLException {
       return new RecipeDto(
+             rs.getInt("RECIPE_ID_UQ"),
               rs.getString("RECIPE_NAME"),
       rs.getString("RECIPE_TYPE"),
         rs.getDouble("SERVINGS"),
@@ -56,10 +57,10 @@ public class RecipeDao {
         rs.getInt("TOTALDURATION"),
         rs.getString("OTHERINSTRUCTIONS"),
         rs.getBoolean("NEEDSPREPARATION"),
-        rs.getDate("CREATIONDATE").toLocalDate(),
+        rs.getString("CREATIONDATE"),
         rs.getString("USER_ID_FK")        );
    }
-   public static long insert(RecipeDto recipe) {
+   public static void insert(RecipeDto recipe) {
 
       String sql = "INSERT INTO RECIPE (RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK)"
                + "VALUES (?,?,?,?,?,?,?,?,?)";
@@ -67,34 +68,31 @@ public class RecipeDao {
       try (Connection conn = ConnectionManager.getConnection();
            PreparedStatement ps = conn.prepareStatement(sql)) {
 
-         ps.setString(1, recipe.getName());
-         ps.setString(2, recipe.getType());
-         ps.setDouble(3,recipe.getServings());
-         ps.setInt(4,recipe.getActiveDuration());
-         ps.setInt(5,recipe.getTotalTime());
-         ps.setString(6,recipe.getInstructions());
-         ps.setBoolean(7, recipe.isPreparationRequired());
-         ps.setDate(8, Date.valueOf(recipe.getCreationDate()));
-            ps.setString(9, recipe.getUserIdFk());
+          ps.setString(1, recipe.getName());
+          ps.setString(2, recipe.getType());
+          ps.setDouble(3, recipe.getServings());
+          ps.setInt(4, recipe.getActiveDuration());
+          ps.setInt(5, recipe.getTotalTime());
+          ps.setString(6, recipe.getInstructions());
+          ps.setBoolean(7, recipe.isPreparationRequired());
+          ps.setDate(8, Date.valueOf(recipe.getCreationDate()));
+          ps.setString(9, recipe.getUserIdFk());
 
-         int affectedRows = ps.executeUpdate();
-            if (affectedRows == 0) {
-                throw new RuntimeException("Error saving recipe: no rows affected");
-            }  else if (affectedRows > 1) {
-                throw new RuntimeException("Error saving recipe: more than one row affected");
-            }
-         throw new RuntimeException("Error saving recipe: failed to get the id of the new recipe");
+          int affectedRows = ps.executeUpdate();
+          if (affectedRows == 0) {
+              throw new RuntimeException("Error saving recipe: no rows affected");
+          } else if (affectedRows > 1) {
+              throw new RuntimeException("Error saving recipe: more than one row affected");
+          }
 
-      } catch (SQLException e) {
-         //translate some expected errors to user-friendly messages
-         String details = e.getMessage().contains("UNIQUE constraint failed: RECIPE.ID") ?
-                 "a recipe with same ID already exists" :
-                 e.getMessage();
-         throw new RuntimeException("Error saving new recipe: " + details, e);
+        } catch (SQLException e) {
+         throw new RuntimeException("Error saving recipe: " + e.getMessage(), e);
       }
-   }
+    }
 
-   //create update method
+
+
+       //create update method
     public static void update(RecipeDto recipe) {
         String sql = "UPDATE RECIPE SET RECIPE_NAME = ?, RECIPE_TYPE = ?, SERVINGS = ?, ACTIVEDURATION = ?, TOTALDURATION = ?, OTHERINSTRUCTIONS = ?, NEEDSPREPARATION = ?, CREATIONDATE = ?, USER_ID_FK = ? WHERE RECIPE_ID_UQ = ?";
 
@@ -110,7 +108,7 @@ public class RecipeDao {
             ps.setBoolean(7, recipe.isPreparationRequired());
             ps.setDate(8, Date.valueOf(recipe.getCreationDate()));
             ps.setString(9, recipe.getUserIdFk());
-            ps.setString(10, recipe.getId());
+            ps.setInt(10, recipe.getId());
 
             int affectedRows = ps.executeUpdate();
             if (affectedRows == 0) {
@@ -124,13 +122,14 @@ public class RecipeDao {
         }
     }
     //create delete method
-    public static void delete(String id) {
+    public static void delete(int id) {
         String sql = "DELETE FROM RECIPE WHERE RECIPE_ID_UQ = ?";
+
 
         try (Connection conn = ConnectionManager.getConnection();
               PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, id);
+            ps.setInt(1, id);
 
             int affectedRows = ps.executeUpdate();
             if (affectedRows == 0) {

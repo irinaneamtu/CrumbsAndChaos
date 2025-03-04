@@ -19,7 +19,7 @@ public class IngredientDao {
     public static List<IngredientDto> loadAll() {
 
         String sql = "SELECT * FROM INGREDIENT"+
-                " ORDER BY INGREDIENT_NAME ASC;";
+                " ORDER BY INGREDIENT_NAME ASC";
 
         try (Connection conn = ConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
@@ -32,12 +32,25 @@ public class IngredientDao {
             return ingredients;
 
         } catch (SQLException e) {
-            throw new RuntimeException("Error loading transactions: " + e.getMessage(), e);
+            throw new RuntimeException("Error loading INGREDIENT: " + e.getMessage(), e);
+        }
+    }
+    public static void deleteIngredient(int ingredientId) {
+        String sql = "DELETE FROM INGREDIENT WHERE INGREDIENT_ID_UQ = ?";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, ingredientId);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e.getMessage(), e);
         }
     }
     public static boolean isIngredientAlreadyUsed(String ingredientName) {
         boolean checkIngredient = false;
-        String sql = "SELECT * FROM INGREDIENT WHERE INGREDIENT_NAME =?;";
+        String sql = "SELECT * FROM INGREDIENT WHERE INGREDIENT_NAME =?";
 
         try (Connection conn = ConnectionManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -56,7 +69,7 @@ public class IngredientDao {
 
 
     public static void insertNewIngredient(String ingredientName) {
-        String sql = "INSERT INTO INGREDIENT(INGREDIENT_NAME) VALUES (?);";
+        String sql = "INSERT INTO INGREDIENT(INGREDIENT_NAME) VALUES (?)";
         try (
                 Connection conn = ConnectionManager.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {

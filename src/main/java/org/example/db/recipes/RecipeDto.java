@@ -2,12 +2,12 @@ package org.example.db.recipes;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 
 public class RecipeDto {
-    private String recipeId;
+    private Integer recipeId;
     private String name;
     private String type;
     private Double servings;
@@ -17,15 +17,17 @@ public class RecipeDto {
 
     private boolean preparationRequired;
     @JsonSerialize(using = DurationSerializer.class)
-    private LocalDate creationDate;
+    private String creationDate;
     private ArrayList<RecipeIngredientDto> ingredients;
     private String userIdFk;
+
+    public static List<RecipeDto> selectedRecipes;
 
     public RecipeDto(String name) {
         this.name = name;
     }
 
-    public RecipeDto(String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, LocalDate creationDate, String userIdFk) {
+    public RecipeDto(String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, String creationDate, String userIdFk) {
         this.name = name;
         this.type = type;
         this.servings = servings;
@@ -37,7 +39,7 @@ public class RecipeDto {
         this.userIdFk = userIdFk;
     }
 
-    public RecipeDto(String recipeId, String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, LocalDate creationDate, ArrayList<RecipeIngredientDto> ingredients, String userIdFk) {
+    public RecipeDto(Integer recipeId, String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, String creationDate, ArrayList<RecipeIngredientDto> ingredients, String userIdFk) {
         this.recipeId = recipeId;
         this.name = name;
         this.type = type;
@@ -50,12 +52,24 @@ public class RecipeDto {
         this.ingredients = ingredients;
         this.userIdFk = userIdFk;
     }
+    public RecipeDto(Integer recipeId, String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, String creationDate, String userIdFk) {
+        this.recipeId = recipeId;
+        this.name = name;
+        this.type = type;
+        this.servings = servings;
+        this.activeDuration = activeDuration;
+        this.totalTime = totalTime;
+        this.instructions = instructions;
+        this.preparationRequired = preparationRequired;
+        this.creationDate = creationDate;
 
-    public String getRecipeId() {
+        this.userIdFk = userIdFk;
+    }
+    public Integer getRecipeId() {
         return recipeId;
     }
 
-    public void setRecipeId(String recipeId) {
+    public void setRecipeId(Integer recipeId) {
         this.recipeId = recipeId;
     }
 
@@ -115,11 +129,11 @@ public class RecipeDto {
         this.preparationRequired = preparationRequired;
     }
 
-    public LocalDate getCreationDate() {
+    public String getCreationDate() {
         return creationDate;
     }
 
-    public void setCreationDate(LocalDate creationDate) {
+    public void setCreationDate(String creationDate) {
         this.creationDate = creationDate;
     }
 
@@ -138,6 +152,12 @@ public class RecipeDto {
     public void setUserIdFk(String userIdFk) {
         this.userIdFk = userIdFk;
     }
+    public List<RecipeDto> createListOfSelectedRecipes(RecipeDto recipeDto) {
+
+        selectedRecipes.add(recipeDto);
+
+        return selectedRecipes;
+    }
 
     @Override
     public String toString() {
@@ -153,10 +173,11 @@ public class RecipeDto {
                 ", creationDate=" + creationDate +
                 ", ingredients=" + ingredients +
                 ", userIdFk='" + userIdFk + '\'' +
-                '}';
+                "}";
+
     }
 
-    public String getId() {
+    public Integer getId() {
         return recipeId;
     }
 }

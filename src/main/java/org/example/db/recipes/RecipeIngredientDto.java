@@ -1,26 +1,63 @@
 package org.example.db.recipes;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import org.example.db.recipes.IngredientListDto;
 
 public class RecipeIngredientDto {
-    Long ingredientId;
+    Integer recipeId;
+    Integer ingredientId;
     Double minQuantity;
     Double maxQuantity;
     Double optimalQuantity;
+    public RecipeIngredientDto(Integer recipeId, Integer ingredientId, Double optimalQuantity) {
+        this.recipeId = recipeId;
+        this.ingredientId = ingredientId;
+        this.optimalQuantity = optimalQuantity;
+    }
 
-    public RecipeIngredientDto(Long ingredientId, Double minQuantity, Double maxQuantity, Double optimalQuantity) {
+    public RecipeIngredientDto(Integer ingredientId, Double optimalQuantity) {
+        this.ingredientId = ingredientId;
+        this.optimalQuantity = optimalQuantity;
+    }
+
+
+
+    List<RecipeIngredientDto> ingredientListOfSelectedRecipes;
+
+    public RecipeIngredientDto(Integer recipeId, Integer ingredientId, Double minQuantity, Double maxQuantity, Double optimalQuantity) {
+        this.recipeId = recipeId;
         this.ingredientId = ingredientId;
         this.minQuantity = minQuantity;
         this.maxQuantity = maxQuantity;
         this.optimalQuantity = optimalQuantity;
     }
 
-    public Long getIngredient() {
+
+
+    public List<RecipeIngredientDto> createIngredientList (List<RecipeDto> selectedRecipes) {
+
+        for (int i =0; i< selectedRecipes.size(); i++)
+        {
+        //    ingredientListOfSelectedRecipes.add(selectedRecipes)
+        }
+        return ingredientListOfSelectedRecipes;
+    }
+    public Integer getRecipeId() {
+        return recipeId;
+    }
+
+    public void setRecipeId(Integer recipeId) {
+        this.recipeId = recipeId;
+    }
+
+    public Integer getIngredientId() {
         return ingredientId;
     }
 
-    public void setIngredient(Long ingredientDto) {
-        this.ingredientId = ingredientDto;
+    public void setIngredientId(Integer ingredientId) {
+        this.ingredientId = ingredientId;
     }
 
     public Double getMinQuantity() {
@@ -48,37 +85,13 @@ public class RecipeIngredientDto {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof RecipeIngredientDto)) return false;
-        RecipeIngredientDto that = (RecipeIngredientDto) o;
-        return Objects.equals(ingredientId, that.ingredientId) && Objects.equals(minQuantity, that.minQuantity) && Objects.equals(maxQuantity, that.maxQuantity) && Objects.equals(optimalQuantity, that.optimalQuantity);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(ingredientId, minQuantity, maxQuantity, optimalQuantity);
-    }
-
-    @Override
     public String toString() {
-        return "RecipeIngredient{" +
-                "ingredient=" + ingredientId +
+        return "RecipeIngredientDto{" +
+                "recipeId=" + recipeId +
+                ", ingredientId=" + ingredientId +
                 ", minQuantity=" + minQuantity +
                 ", maxQuantity=" + maxQuantity +
                 ", optimalQuantity=" + optimalQuantity +
                 '}';
     }
 }
-
-/**
- insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
- values  (11111, 21117, 500);
- insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
- values  (11111, 21118, 1);
- insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
- values  (11111, 21119, 1);
- insert into RECIPE_INGREDIENTS (RECIPE,INGREDIENT, QUANTITY)
- values  (11111, 21110, 3);
-  SELECT * FROM INGREDIENT;
- */
