@@ -10,7 +10,7 @@ Integer listId;
 Double availableQuantity;
 Double requiredQuantity;
 boolean isIngredientAvailable;
-
+    public IngredientListDto(){}
     public IngredientListDto(Integer listId, Integer ingredientId, String ingredientName, Double minQuantity, Double maxQuantity, Double optimalQuantity, Double availableQuantity, Double requiredQuantity, boolean isIngredientAvailable) {
         this.listId = listId;
         this.ingredientId = ingredientId;
