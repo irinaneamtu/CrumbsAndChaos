@@ -9,12 +9,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.example.db.recipes.IngredientListDao.extractIngredientListDtoLastUsedID;
+
 public class IngredientListDao {
 
     public static IngredientListDto extractIngredientListDto(ResultSet rs) throws SQLException {
         return new IngredientListDto(
-rs.getInt("LIST_ID"),
-rs.getInt("INGREDIENT_ID_FK"),
+                rs.getInt("LIST_ID"),
+                rs.getInt("INGREDIENT_ID_FK"),
                 rs.getString("INGREDIENT_NAME"),
                 rs.getDouble("MINIMUM_QUANTITY"),
                 rs.getDouble("MAXIMUM_QUANTITY"),
@@ -25,43 +27,83 @@ rs.getInt("INGREDIENT_ID_FK"),
         );
     }
 
+    public static int extractIngredientListDtoLastUsedID() throws SQLException {
+        String sql = "SELECT MAX(LIST_ID) from INGREDIENT_LIST";
+        int lastUsedIdForIngredientListDto = 0;
+        try (Connection connection = ConnectionManager.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)
+             ;
+             ResultSet rs = preparedStatement.executeQuery()) {
+            while (rs.next()) {
+                lastUsedIdForIngredientListDto= rs.getInt(1);
+
+
+            }
+            //  System.out.println(ingredientListDtoList.add(extractIngredientListDto(rs)));
+
+        }
+
+        return lastUsedIdForIngredientListDto;
+    }
     public static List<IngredientListDto> extractIngredientListDto() throws SQLException {
-      String   sql="SELECT * from INGREDIENT_LIST";
-      List<IngredientListDto> ingredientListDtoList = new ArrayList<>();
-        try( Connection connection = ConnectionManager.getConnection();
-      PreparedStatement preparedStatement = connection.prepareStatement(sql)
-     ;
-      ResultSet rs = preparedStatement.executeQuery())
-
-     {
-         while (rs.next()) {
-             ingredientListDtoList.add(extractIngredientListDto(rs));
+        String sql = "SELECT * from INGREDIENT_LIST";
+        List<IngredientListDto> ingredientListDtoList = new ArrayList<>();
+        try (Connection connection = ConnectionManager.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)
+             ;
+             ResultSet rs = preparedStatement.executeQuery()) {
+            while (rs.next()) {
+                ingredientListDtoList.add(extractIngredientListDto(rs));
 
 
-     }
-       //  System.out.println(ingredientListDtoList.add(extractIngredientListDto(rs)));
+            }
+            //  System.out.println(ingredientListDtoList.add(extractIngredientListDto(rs)));
 
-     }
+        }
 
-  return ingredientListDtoList;
+        return ingredientListDtoList;
     }
 
-  public static void insertIngredientList(List<IngredientListDto> ingredientListDtoList) throws SQLException {
-      String sql = "INSERT INTO  Ingredient_LIST VALUES(1,22,'Piept de pui', 450.0,1050.0,900.0,0.00,0.00, '')";
-     try( Connection connection = ConnectionManager.getConnection();
-      PreparedStatement preparedStatement = connection.prepareStatement(sql))
-     {int result = preparedStatement.executeUpdate();
-         System.out.println(result);
-     }
-         catch (RuntimeException e){
-         throw new RuntimeException(e);
-      }
+    public static void insertIngredientList(List<IngredientListDto> ingredientListDtoList) throws SQLException {
 
-
-  }
-
+        int generatedNewID =  extractIngredientListDtoLastUsedID()+1;
+for (int i=0; i<ingredientListDtoList.size(); i++){
+    String sql = "INSERT INTO  Ingredient_LIST VALUES("+generatedNewID+", "+ ingredientListDtoList.get(i).getIngredientId()+", '"+ ingredientListDtoList.get(i).getIngredientName()+"', "+ingredientListDtoList.get(i).getMinQuantity()+", "+ ingredientListDtoList.get(i).getMaxQuantity()+", "+ingredientListDtoList.get(i).getOptimalQuantity()+", "+ingredientListDtoList.get(i).getAvailableQuantity()+", "+ ingredientListDtoList.get(i).getRequiredQuantity()+",'"+ingredientListDtoList.get(i).isIngredientAvailable()+"')" ;
+    try (Connection connection = ConnectionManager.getConnection();
+         PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        int result = preparedStatement.executeUpdate();
+        System.out.println(result);
+    } catch (RuntimeException e) {
+        throw new RuntimeException(e);
+    }
 }
 
+      //  String sql = "INSERT INTO  Ingredient_LIST VALUES(1,22,'Piept de pui', 450.0,1050.0,900.0,0.00,0.00, '')";
+
+
+
+    }
+
+//TODO to add insertIngredientListLine into insertIngredientList
+    public static void insertIngredientListLine(int listId, int ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity, Double availableQuantity, Double neededQuantity, Boolean availability) {
+        String sql = "INSERT INTO INGREDIENT_LIST (LIST_ID, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY, AVAILABLE_QUANTITY,NEEDED_QUANTITY, AVALABILITY ) VALUES (?, ?, ?, ?, ?)";
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, listId);
+            ps.setInt(2, ingredientId);
+            ps.setDouble(3, optimalQuantity);
+            ps.setDouble(4, minQuantity);
+            ps.setDouble(5, maxQuantity);
+            ps.setDouble(6, availableQuantity);
+            ps.setDouble(7, neededQuantity);
+            ps.setBoolean(8, availability);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error inserting recipe ingredient: " + e.getMessage(), e);
+        }
+
+    }
+}
 //MAKE SURE THERE IS ONE LINE INSERTED
 
 /**

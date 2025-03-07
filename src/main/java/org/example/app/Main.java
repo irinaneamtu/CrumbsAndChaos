@@ -17,8 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.example.db.recipes.IngredientListDao.extractIngredientListDto;
-import static org.example.db.recipes.IngredientListDao.insertIngredientList;
+import static org.example.db.recipes.IngredientListDao.*;
 import static org.example.db.recipes.RecipeIngredientDao.createTotalList;
 import static org.example.db.recipes.RecipeIngredientDao.extractByIngredientIDRecipeIngredientDtoAndTotalOptimal_Quantity;
 
@@ -53,14 +52,17 @@ public static final String SECURE_PREFIX = "/secure";
       //  System.out.println(recipeIngredients);
         List<RecipeDto> recipes = RecipeDao.loadAll();
         List<Integer> listOfIDs= new ArrayList<>();
-        listOfIDs.add(25);
-       listOfIDs.add(24);
-        listOfIDs.add(23);
+      //  listOfIDs.add(25);
+       //listOfIDs.add(24);
+     //   listOfIDs.add(23);
      //   System.out.println(listOfIDs);
       //  System.out.println(RecipeIngredientDao.extractTotalIngiredientsByRecipeIdsSQL(listOfIDs));
-   //     System.out.println(extractByIngredientIDRecipeIngredientDtoAndTotalOptimal_Quantity(listOfIDs));
+   //    System.out.println(extractByIngredientIDRecipeIngredientDtoAndTotalOptimal_Quantity(listOfIDs));
        // insertIngredientList(null);
-        System.out.println(extractIngredientListDto());
+      // System.out.println(extractIngredientListDto());
+     //   insertIngredientList(extractIngredientListDto());
+
+        System.out.println( extractIngredientListDtoLastUsedID());
         /**
 
         Javalin app = Javalin.create(config -> {
