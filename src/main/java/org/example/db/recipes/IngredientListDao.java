@@ -78,7 +78,7 @@ for (int i=0; i<ingredientListDtoList.size(); i++){
     }
 }
 
-      //  String sql = "INSERT INTO  Ingredient_LIST VALUES(1,22,'Piept de pui', 450.0,1050.0,900.0,0.00,0.00, '')";
+
 
 
 

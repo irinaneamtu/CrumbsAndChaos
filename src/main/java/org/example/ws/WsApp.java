@@ -18,8 +18,8 @@ public class WsApp {
    //         javalinConfig.bundledPlugins.enableDevLogging();
       //      javalinConfig.bundledPlugins.enableRouteOverview("/");  //creates a default page with summary of all defined urls
             javalinConfig.showJavalinBanner =true;})
-                .get("ws/recipes",RecipeWsController::getAllRecipes)
-                .get("ws/users",UserWsController::getAllUsers)
+                .get("/ws/recipes",RecipeWsController::getAllRecipes)
+                .get("/ws/users",UserWsController::getAllUsers)
                         .start(8083);
 
 

@@ -11,7 +11,7 @@ public class HomeController {
     public static void showHomePage(Context ctx) {
         Map<String, Object> model = new HashMap<>();
         UsersController.addUserInfoToModel(ctx, model);
-        ctx.render("secure/home.vm", model);
+        ctx.render("/home.vm", model);
     }
 
     public static void showErrorPage(@NotNull Exception e, @NotNull Context context) {
