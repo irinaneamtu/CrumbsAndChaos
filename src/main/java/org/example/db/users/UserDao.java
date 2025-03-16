@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
-//import wantsome.iCredit.db.service.ConnectionManager;
+
 
 public class UserDao {
     public static boolean isUserAlreadyUsed(String USER_ID_UQ) {
@@ -56,7 +56,7 @@ public class UserDao {
         }
     }
 
-    public static boolean isUSER_ID_UQAndPassCorrect(String USER_ID_UQ, String pass) {
+    public static boolean isUsernameAndPassCorrect(String USER_ID_UQ, String pass) {
         boolean checkUser = false;
         String sql = "SELECT * FROM APPL_USER WHERE USER_ID_UQ =? AND password=?;";
         try (

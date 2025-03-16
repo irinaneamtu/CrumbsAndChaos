@@ -6,9 +6,9 @@ import io.javalin.http.Context;
 import java.sql.*;
 import java.util.HashMap;
 import java.util.Map;
-
+import org.example.db.users.UserDao.*;
 import static org.example.app.Main.*;
-
+import static org.example.db.users.UserDao.isUsernameAndPassCorrect;
 
 
 /**
