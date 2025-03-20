@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Transactions</title>
+    <title>Transactions List</title>
     <link rel="stylesheet" href="/common.css">
     <link rel="stylesheet" href="/table.css">
     <link rel="stylesheet" href="/fontawesome/css/all.min.css">
+
 </head>
 
 <body>
-#set($page="transactions")
+#set($page="transactions/list")
 #parse("secure/header.vm")
 
 <div class="panel">
@@ -18,6 +19,8 @@
 
     <!-- filter and sort options -->
     <form method="get" action="/secure/transactions/list" style="margin-bottom: 15px;">
+
+
         <!-- configure the inputs to auto-submit form on change -->
        <td><label for="clientID"> Client ID </label></td>
                           <td>
@@ -41,6 +44,7 @@
  <br>
  <th> <b>Account balance: $balanceAccount RON</b></th>
  </br>
+
     <!-- transactions table -->
     <table>
 
@@ -96,7 +100,22 @@
             <td style="width: 10%; text-align: center;">
                 $transaction.transactionDate
             </td>
+
             <!-- extra columns with buttons for actions on transaction level (Edit,Delete) -->
+            <td style="text-align: center;">
+                #if($transaction.type=="DEPOSIT")
+                <button type="button" title="Change to Completed" class="btn-safe"
+                        onclick="location.href='/secure/transactions/change_type?id=$transaction.id'">
+                    <i class="fa-solid fa-check"></i>
+                </button>
+                #else
+                <button type="button" title="Change to Active" class="btn-warn"
+                        onclick="location.href='/secure/transactions/change_type?id=$transaction.id'">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                #end
+            </td>
+            <td></td>
             <td style="text-align: center;">
                 <button type="button" title="Edit" class="btn-safe"
                         onclick="location.href='/secure/transactions/add_edit?id=$transaction.id'">
@@ -117,5 +136,16 @@
         </tbody>
 
     </table>
+
+</div>
+
+<!-- charts area (content set dynamically by javascript code from page head) -->
+<div style="width: 50%; float: left;">
+    <div id="chart_div2" class="panel" style="margin: 0 7px 0 15px;"></div>
+</div>
+<div style="margin-left: 50%;">
+    <div id="chart_div1" class="panel" style="margin-left: 8px;"></div>
+</div>
+
 </body>
 </html>

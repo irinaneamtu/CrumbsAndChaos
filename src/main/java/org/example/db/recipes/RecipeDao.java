@@ -5,11 +5,12 @@ import org.example.db.ConnectionManager;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 
 public class RecipeDao {
 
-    public static RecipeDto loadById(int id) {
+    public static Optional<RecipeDto> loadById(int id) throws SQLException {
 
         String sql = "SELECT RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE WHERE RECIPE_ID_UQ = ?";
 
@@ -18,15 +19,15 @@ public class RecipeDao {
 
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                return extractRecipes(rs);
-                }
+                return rs.next() ? Optional.of(extractRecipes(rs)) : Optional.empty();
+                } catch (SQLException ex) {
+                throw new RuntimeException(ex);
             }
+        }
 
-        } catch (SQLException e) {
+         catch (SQLException e) {
             throw new RuntimeException("Error loading recipe with id: " + id, e);
         }
-        return null;
     }
    public static List<RecipeDto> loadAll() {
 

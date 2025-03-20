@@ -58,7 +58,7 @@ public class UserDao {
 
     public static boolean isUsernameAndPassCorrect(String USER_ID_UQ, String pass) {
         boolean checkUser = false;
-        String sql = "SELECT * FROM APPL_USER WHERE USER_ID_UQ =? AND password=?;";
+        String sql = "SELECT * FROM APPL_USER WHERE USER_ID_UQ =? AND password=?";
         try (
                 Connection conn = ConnectionManager.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -96,7 +96,7 @@ public class UserDao {
 public static void checkAndCreateNewUser (String USER_ID_UQ, String pass){
         if (isUserAlreadyUsed(USER_ID_UQ))
             insertNewUserAndPass(USER_ID_UQ,pass);
-                    else System.out.println("Invalid user.");;
+                    else System.out.println("Invalid user.");
 }
 }
 

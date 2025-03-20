@@ -2,109 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Recipes</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
- </head>
-<body>
-    <h1>Welcome to the Re Page</h1>
-    <p>Hello, $name!</p>
-    <h2>Recipes:</h2>
-  <ul>
-        #foreach ($recipe in $recipes)
-            <li>$recipe.recipeId</li>
-            <li>$recipe.name</li>
-            <li>$recipe.description</li>
-             <li>$recipe.instructions</li>
-        #end
-    </ul>
+    <title>Home</title>
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/fontawesome/css/all.min.css">
+    <!-- using a cursive web font, see: https://fonts.google.com/specimen/Dancing+Script?category=Handwriting -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&amp;display=swap" rel="stylesheet"/>
+</head>
 
+<body style="padding: 0;">
 
-<div class="panel">
-    <div class="title" style="margin-bottom:10px;">RECIPES</div>
+<div style="width: 100%;">
+    #set($page="home")
+    #parse("secure/header.vm")
 
-    <!-- display the error message (if set on model) -->
-    #if ($errorMsg)
-    <p class="error"> $errorMsg </p>
-    #end
-
-    <!-- recipes table -->
-    <table>
-        <!-- table header first -->
-        <thead>
-        <tr>
-            <th>Recipe ID</th>
-            <th>Recipe  Name</th>
-            <th>Type</th>
-            <th>Instructions</th>
-            <th>Ingredients</th>
-             <th></th>
-            <th>
-                <button type="button" title="Add" class="btn-safe"
-                        onclick="location.href='/secure/recipes/add_edit'">
-                    <i class="fa-solid fa-plus"></i>
-                </button>
-            </th>
-        </tr>
-        </thead>
-
-        <!-- table body (rest of rows) -->
-        <tbody>
-
-        #foreach($recipe in $recipes)
-
-        <tr>
-            <td style="width: 10%; text-align: center;">
-                $recipe.recipeId
-            </td>
-            <td style="width: 10%; text-align: center;"">
-                $recipe.name
-            </td>
-            <td style="width: 10%; text-align: center;">
-                $recipe.type
-            </td>
-            <td style="width: 10%; text-align: center;">
-                $recipe.instructions
-            </td>
-
-            <td style="text-align: center;">
-                <button type="button" title="Ingredient list" class="btn-safe"
-                        onclick="location.href='/secure/recipes/list?recipeId=$recipe.recipeId';">
-                    <i class="fa-solid fa-list"></i>
-                </button>
-            </td>
-            <td style="text-align: center;">
-                <button type="button" title="Edit" class="btn-safe"
-                        onclick="location.href='/secure/recipes/add_edit?id=$clt.clientID';">
-                    <i class="fa-solid fa-pen"></i>
-                </button>
-            </td>
-            <td style="text-align: center;">
-                <button type="button" title="Delete" class="btn-danger"
-                        onclick="if (confirm('Are you sure you want to delete client \'$clt.clientID\' ?'))
-                                 location.href='/secure/recipes/delete?id=$clt.clientID';">
-                    <i class="fa-solid fa-trash"></i>
-                </button>
-            </td>
-                <!-- extra columns with buttons for actions on transaction level (Edit,Delete) -->
-                <td style="text-align: center;">
-                    <button type="button" title="Edit" class="btn-safe"
-                            onclick="location.href='/secure/transactions/add_edit?id=$transaction.id'">
-                        <i class="fa-solid fa-pen"></i>
-                    </button>
-                </td>
-                <td style="text-align: center;">
-                    <button type="button" title="Delete" class="btn-danger"
-                            onclick="if (confirm('Are you sure you want to delete transaction with id $transaction.id ?'))
-                                     location.href='/secure/transactions/delete?id=$transaction.id';">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-                </td>
-        </tr>
-        #end
-        </tbody>
-
-    </table>
+    <div class="panel"
+         style="display: grid; justify-items: center; align-items: center; margin: 15px; padding: 0; height: 500px;">
+        <h2 style="font-family: 'Dancing Script', cursive; font-size: 6vw; color: #1c80cf;">Replacer</h2>
+    </div>
 </div>
 
 </body>

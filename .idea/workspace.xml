@@ -5,9 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="select for IngredientListDto">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/web/recipes/AddEditRecipeController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/web/recipes/RecipeListController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/web/util/ErrorPageController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/error.vm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/register.vm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/secure/add_edit_recipe.vm" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/users/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/users/UserDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/web/home/HomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/web/home/HomeController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/web/users/UsersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/web/users/UsersController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/secure/header.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/secure/header.vm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/secure/home.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/secure/home.vm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/secure/recipes.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/secure/recipes.vm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/secure/transactions.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/secure/transactionsList.vm" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,7 +123,7 @@
     "project.structure.proportion": "0.17",
     "project.structure.side.proportion": "0.2",
     "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+    "settings.editor.selected.configurable": "com.github.copilot.settings.ApplicationConfigurable"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -119,6 +132,8 @@
     </key>
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\resources\secure" />
+      <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\resources" />
+      <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\java\org\example\web" />
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\resources\templates\secure" />
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\resources\static" />
     </key>
@@ -496,7 +511,15 @@
       <option name="project" value="LOCAL" />
       <updated>1742128383482</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="select for IngredientListDto">
+      <option name="closed" value="true" />
+      <created>1742129208339</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1742129208339</updated>
+    </task>
+    <option name="localTasksCounter" value="38" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">

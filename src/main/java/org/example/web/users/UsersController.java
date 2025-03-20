@@ -1,4 +1,4 @@
-package org.example.web.home;
+package org.example.web.users;
 
 import io.javalin.http.Context;
 
@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.example.db.users.UserDao.*;
 import static org.example.app.Main.*;
-import static org.example.db.users.UserDao.isUsernameAndPassCorrect;
+import static org.example.db.users.UserDao.*;
 
 
 /**

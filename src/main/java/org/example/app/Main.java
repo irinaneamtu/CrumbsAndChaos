@@ -7,12 +7,14 @@ import org.example.db.ConnectionManager;
 import org.example.db.recipes.RecipeDao;
 import org.example.db.recipes.RecipeDto;
 import org.example.db.recipes.RecipeIngredientDao;
+import org.example.web.recipes.AddEditRecipeController;
+import org.example.web.recipes.RecipeListController;
 import org.example.web.users.UsersController;
+import org.example.web.home.HomeController;
+import org.example.web.util.ErrorPageController;
 
 import java.sql.SQLException;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class Main {
     // unsecure pages (can be accesses before login)
@@ -27,9 +29,9 @@ public class Main {
     public static final String TRANSACTIONS_CLIENT_LIST = TRANSACTIONS_PAGE + "/list";
     public static final String TRANSACTIONS_PAGE_DELETE_ACTION = TRANSACTIONS_PAGE + "/delete";
     public static final String TRANSACTIONS_PAGE_ADD_EDIT_ACTION = TRANSACTIONS_PAGE + "/add_edit";
-    public static final String CLIENTS_PAGE = SECURE_PREFIX + "/clients";
-    public static final String CLIENTS_PAGE_DELETE_ACTION = CLIENTS_PAGE + "/delete";
-    public static final String CLIENTS_PAGE_ADD_EDIT_ACTION = CLIENTS_PAGE + "/add_edit";
+    public static final String RECIPES_PAGE = SECURE_PREFIX + "/recipes";
+    public static final String CLIENTS_PAGE_DELETE_ACTION = RECIPES_PAGE + "/delete";
+    public static final String CLIENTS_PAGE_ADD_EDIT_ACTION = RECIPES_PAGE + "/add_edit";
     public static final String DEFAULT_PAGE = HOME_PAGE;
 
     public static void main(String[] args) throws SQLException {
@@ -37,24 +39,45 @@ public class Main {
         System.out.println(RecipeIngredientDao.loadAll());
         List<RecipeDto> recipes = RecipeDao.loadAll();
 
-        Javalin app = Javalin.create(config -> {
-            config.staticFiles.add("/static");
-        }).start(8081);
-
+        // enable also  the optional Velocity rendering engine (to recognize .vm files)
         JavalinVelocity.init(null);
 
-        app.get("/", ctx -> {
-            Map<String, Object> model = new HashMap<>();
-            model.put("name", "User");
-            model.put("recipes", recipes);
-            ctx.render("home.vm", model);
+        // configure and start web server
+        Javalin app = Javalin.create(config -> {
+            config.staticFiles.add("/static");
+              config.plugins.enableDevLogging();
+        }).start(8081)
 
-
-        })
                 //--- COMMON ---//
-                .before(UsersController::checkUserIsLoggedIn) // check, run before all requests
-        ;
+          .before(UsersController::checkUserIsLoggedIn) // check, run before all requests
+          .exception(Exception.class, ErrorPageController::showErrorPage) // generic error handling
+          .get("/", ctx -> ctx.redirect(DEFAULT_PAGE)) // set default page
+                //--- HOME ---//
+          .get(HOME_PAGE, HomeController::showHomePage)
 
+                //--- USER ---//
+          .get(LOGIN_PAGE, UsersController::showLoginPage)
+          .post(LOGIN_PAGE, UsersController::handleLoginRequest)
+          .get(LOGOUT_PAGE, UsersController::handleLogoutRequest)
+          .get(REGISTER_PAGE,UsersController::showRegisterPage)
+          .post(REGISTER_PAGE,UsersController::handleRegisterRequest)
+
+                //--- CLIENTS ---//
+          .get(RECIPES_PAGE, RecipeListController::showRecipesPage)
+          .get(CLIENTS_PAGE_DELETE_ACTION, RecipeListController::handleDeleteRequest)
+          .get(CLIENTS_PAGE_ADD_EDIT_ACTION, AddEditRecipeController::showAddEditPage)
+          .post(CLIENTS_PAGE_ADD_EDIT_ACTION, AddEditRecipeController::handleAddEditRequest)
+
+/*
+                //--- TRANSACTIONS ---//
+          .get(TRANSACTIONS_PAGE, TransactionsListController::showTransactionsPage)
+          .get(TRANSACTIONS_PAGE_CHANGE_TYPE_ACTION, TransactionsListController::handleChangeTypeRequest)
+          .get(TRANSACTIONS_PAGE_DELETE_ACTION, TransactionsListController::handleDeleteRequest)
+          .get(TRANSACTIONS_PAGE_ADD_EDIT_ACTION, AddEditTransactionController::showAddEditPage)
+          .get(TRANSACTIONS_CLIENT_LIST, TransactionsListController::showTransactionsPageByClient)
+           .post(TRANSACTIONS_PAGE_ADD_EDIT_ACTION, AddEditTransactionController::handleAddEditRequest)
+*/
+;
     }
 }
 
@@ -110,7 +133,7 @@ public class Main {
             Map<String, Object> model = new HashMap<>();
             model.put("name", "User");
             model.put("recipes", recipes);
-            ctx.render("secure/home.vm", model);
+            ctx.render("secure/homeOld.vm", model);
         });
 
         app.get("/login", ctx -> {
@@ -130,7 +153,7 @@ public class Main {
 
         app.get(HOME_PAGE, ctx -> {
             if (ctx.sessionAttribute("user") != null) {
-                ctx.render("secure/home.vm");
+                ctx.render("secure/homeOld.vm");
             } else {
                 ctx.redirect(LOGIN_PAGE);
             }
@@ -141,7 +164,7 @@ public class Main {
             model.put("name", );
             model.put("recipes", recipes);
             if (ctx.sessionAttribute("user") != null) {
-                ctx.render("secure/recipes.vm");
+                ctx.render("secure/recipesOld.vm");
             } else {
                 ctx.redirect(LOGIN_PAGE);
             }

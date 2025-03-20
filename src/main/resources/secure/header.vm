@@ -7,9 +7,9 @@
         <i class="fa-solid fa-house"> </i> HOME
     </button>
 
-    <button type="button" class="menu-item #if($page=='clients') menu-item-selected #end"
-            style="margin-right: auto;" onclick="location.href='/secure/clients'">
-        <i class="fa-solid fa-person"> </i> CLIENTS
+    <button type="button" class="menu-item #if($page=='recipes') menu-item-selected #end"
+            style="margin-right: auto;" onclick="location.href='/secure/recipes'">
+        <i class="fa-solid fa-person"> </i> RECIPES
     </button>
 
     #if($currentUser)
