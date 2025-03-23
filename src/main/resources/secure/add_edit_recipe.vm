@@ -17,7 +17,7 @@
          <form method="post" action="/secure/recipe/add_edit">
 
             <!-- hidden field, needs to be sent back to server, to know id for update case-->
-      <!--input type="hidden" name="id" value="$!prevId"-->
+      <!--input type="hidden" name="recipeId" value="$!prevRecipeId"-->
 
 
             <!-- use a html table (without borders) just for visual alignment of labels/inputs;
@@ -27,7 +27,7 @@
                   <!-- using colspan to make a "merged" table cell, here one taking 2 columns, for the title -->
                   <td colspan="2">
                      <div class="title">
-                        #if($isEdit) Edit Recipe #else Add Recipe #end
+                        #if($isEdit) Edit page Recipe #else Add Recipe #end
                      </div>
                   </td>
                </tr>

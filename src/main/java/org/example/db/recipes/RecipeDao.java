@@ -12,7 +12,7 @@ public class RecipeDao {
 
     public static Optional<RecipeDto> loadById(int id) throws SQLException {
 
-        String sql = "SELECT RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE WHERE RECIPE_ID_UQ = ?";
+        String sql = "SELECT RECIPE_ID_UQ, RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE WHERE RECIPE_ID_UQ = ?";
 
         try (Connection conn = ConnectionManager.getConnection();
               PreparedStatement ps = conn.prepareStatement(sql)) {

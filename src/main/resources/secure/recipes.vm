@@ -90,14 +90,14 @@
             </td>
             <td style="text-align: center;">
                 <button type="button" title="Edit" class="btn-safe"
-                        onclick="location.href='/secure/recipe/add_edit?id=$recipe.recipeId';">
+                        onclick="location.href='/secure/recipe/add_edit?recipeId=$recipe.recipeId';">
                     <i class="fa-solid fa-pen"></i>
                 </button>
             </td>
             <td style="text-align: center;">
                 <button type="button" title="Delete" class="btn-danger"
                         onclick="if (confirm('Are you sure you want to delete client \'$recipe.recipeId\' ?'))
-                                 location.href='/secure/recipe/delete?id=$recipe.recipeId';">
+                                 location.href='/secure/recipe/delete?recipeId=$recipe.recipeId';">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             </td>

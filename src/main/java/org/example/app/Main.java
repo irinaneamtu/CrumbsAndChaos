@@ -16,6 +16,8 @@ import org.example.web.util.ErrorPageController;
 import java.sql.SQLException;
 import java.util.List;
 
+import static org.example.db.recipes.RecipeDao.loadById;
+
 public class Main {
     // unsecure pages (can be accesses before login)
     public static final String LOGIN_PAGE = "/login";
@@ -36,9 +38,10 @@ public class Main {
 
     public static void main(String[] args) throws SQLException {
         ConnectionManager.setPds();
-        System.out.println(RecipeIngredientDao.loadAll());
+     //   System.out.println(RecipeIngredientDao.loadAll());
         List<RecipeDto> recipes = RecipeDao.loadAll();
-
+        loadById(25);
+        System.out.println(loadById(25));
         // enable also  the optional Velocity rendering engine (to recognize .vm files)
         JavalinVelocity.init(null);
 
@@ -46,7 +49,7 @@ public class Main {
         Javalin app = Javalin.create(config -> {
             config.staticFiles.add("/static");
               config.plugins.enableDevLogging();
-        }).start(8081)
+        })
 
                 //--- COMMON ---//
           .before(UsersController::checkUserIsLoggedIn) // check, run before all requests
@@ -77,6 +80,7 @@ public class Main {
           .get(TRANSACTIONS_CLIENT_LIST, TransactionsListController::showTransactionsPageByClient)
            .post(TRANSACTIONS_PAGE_ADD_EDIT_ACTION, AddEditTransactionController::handleAddEditRequest)
 */
+                .start(8081)
 ;
     }
 }

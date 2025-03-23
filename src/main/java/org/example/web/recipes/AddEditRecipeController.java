@@ -12,50 +12,57 @@ import java.util.Map;
 import static org.example.app.Main.RECIPES_PAGE;
 
 /**
- * Handles the user interaction for adding or updating a client.
+ * Handles the user interaction for adding or updating a recipe.
  */
 public class AddEditRecipeController {
 
 
         public static void showAddEditPage(Context ctx) throws SQLException {
 
-            //read id from url
-            int recipeId = ctx.queryParamAsClass("id", Integer.class).getOrDefault(-1);
+            //read recipeId from url
+            Integer recipeId = ctx.formParamAsClass("recipeId", Integer.class).getOrDefault(-1);   //
+            String errorMsg = null;
+
 
             if (recipeId < 0) { //Add
-                renderAddEditForm(ctx, -1, "", null); //empty form
+                renderAddEditForm(ctx, -1, "test name", "", 0.0, 0, 0, "", false, "", null,  errorMsg); //empty form
+
             } else { //Edit
                 RecipeDto recipe = RecipeDao.loadById(recipeId)
                         .orElseThrow(() -> new RuntimeException("Recipe with id " + recipeId + " not found!"));
 
                 //show the page with the form pre-filled with Recipe details
                 renderAddEditForm(ctx,
+
                         recipe.getRecipeId(),
                         recipe.getName(),
-                  //      recipe.getType(),
-                   //     recipe.getInstructions(),
-                  //      recipe.getServings(),
-                  //      recipe.getActiveDuration(),
-                  //      recipe.getTotalTime(),
-                  //      recipe.getUserIdFk(),
-                   //     recipe.isPreparationRequired(),
-                   //     recipe.getCreationDate(),
-                        null); //no error the first time
+                        recipe.getType(), recipe.getServings(), recipe.getActiveDuration(), recipe.getTotalTime(), recipe.getInstructions(), recipe.isPreparationRequired(), recipe.getCreationDate(), recipe.getUserIdFk(), null);
+ //no error the first time
             }
         }
 
         /**
          * Render the add or edit form. If id>=0, we are on 'edit' case (else on 'add')
          */
-        private static void renderAddEditForm(Context ctx, Integer id, String description, String errorMsg) {
+        private static void renderAddEditForm(Context ctx,Integer recipeId, String name, String type, Double servings, Integer activeDuration, Integer totalTime, String instructions, boolean preparationRequired, String creationDate, String userIdFk, String errorMsg) {
             Map<String, Object> model = new HashMap<>();
 
             //need to know, in .vm, if we are on Add or Edit case
-            model.put("isEdit", id >= 0);
+            model.put("isEdit", recipeId >= 0);
 
             //set default values for all visible inputs (relevant for edit case)
-            model.put("prevId", id);
-            model.put("prevDescription", description);
+            model.put("prevRecipeId", recipeId);
+            ctx.attribute("prevRecipeId", recipeId);
+            model.put("prevName", name);
+            model.put("prevType", type);
+            model.put("prevServings", servings);
+            model.put("prevActiveDuration", activeDuration);
+            model.put("prevTotalTime", totalTime);
+            model.put("prevInstructions", instructions);
+            model.put("prevPreparationRequired", preparationRequired);
+            model.put("prevCreationDate", creationDate);
+            model.put("prevUserIdFk", userIdFk);
+
 
             //relevant for error cases (show validations errors)
             model.put("errorMsg", errorMsg);
@@ -68,7 +75,8 @@ public class AddEditRecipeController {
 
         public static void handleAddEditRequest(Context ctx) {
             //read form values (posted as params)
-            Integer recipeId = ctx.formParamAsClass("recipeId", Integer.class).getOrDefault(-1);
+            Integer recipeId = ctx.formParamAsClass("recipeId", Integer.class).getOrDefault(0);
+          //  ctx.attribute("recipeId", recipeId);
             String name = ctx.formParam("name");
             String type = ctx.formParam("type");
              Double servings=  ctx.formParamAsClass("servings", Double.class).getOrDefault(0.0);
@@ -92,7 +100,7 @@ public class AddEditRecipeController {
                 ctx.redirect(RECIPES_PAGE); //go back to parent page
             } catch (Exception e) {
                 //remain on same page, reload form including also the error message
-                renderAddEditForm(ctx, recipeId, name, e.getMessage());
+                renderAddEditForm(ctx, recipeId, name, type, servings, activeDuration, totalTime, instructions, preparationRequired, creationDate, userIdFk, e.getMessage());
             }
         }
 
