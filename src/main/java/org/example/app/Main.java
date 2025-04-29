@@ -9,6 +9,7 @@ import org.example.db.recipes.RecipeDto;
 import org.example.db.recipes.RecipeIngredientDao;
 import org.example.web.ingredients.AddEditIngredientController;
 import org.example.web.ingredients.IngredientsListController;
+import org.example.web.recipeIngredients.AddEditRecipeIngredientsController;
 import org.example.web.recipeIngredients.RecipeIngredientsListController;
 import org.example.web.recipes.AddEditRecipeController;
 import org.example.web.recipes.RecipesListController;
@@ -87,7 +88,9 @@ public class Main {
 
                 //--- TRANSACTIONS ---//
           .get("secure/recipeIngredients/list", RecipeIngredientsListController::showTransactionsPage)
-         // .get(INGREDIENTS_PAGE_CHANGE_TYPE_ACTION, RecipeIngredientsListController::handleChangeTypeRequest)
+                .post("secure/recipeIngredients/add_edit", AddEditRecipeIngredientsController::handleAddEditRequest)
+
+                // .get(INGREDIENTS_PAGE_CHANGE_TYPE_ACTION, RecipeIngredientsListController::handleChangeTypeRequest)
          // .get(INGREDIENTS_RECIPES_PAGE_DELETE_ACTION, RecipeIngredientsListController::handleDeleteRequest)
          // .get(INGREDIENTS_RECIPES_PAGE_ADD_EDIT_ACTION, AddEditRecipeIngredientsController::showAddEditPage)
          // .get(INGREDIENTS_RECIPES_LIST, RecipeIngredientsListController::showIngredientsPageByRecipe)
@@ -100,4 +103,15 @@ public class Main {
 
 //TODO another type of login to ORacle  / one time 516517736963
 //TODO check the aws machine - add tomcat
+//TODO 3 Recipes page  - Edit button - default creation date
+//TODO 4 Recipes page  - Add button - longer instructions field
+//TODO 4 Recipes page  - Add button - Type field
+//TODO 4 Recipes page  - Add button -  default creation date
+//TODO 2 Recipes page  - selection fields for the recepies
+//TODO 1 Recipes page  - recipeIngredients - add button
+//TODO 2 Ingredients page  - recipe Ingredients button list
+//TODO 3 Exception occurred while getting connection: oracle.ucp.UniversalConnectionPoolException: All connections in the Universal Connection Pool are in use
+//TODO 3 Ingredients page - Delete button - not working
+
+
 
