@@ -23,6 +23,18 @@ public class RecipeDto {
 
     public static List<RecipeDto> selectedRecipes;
 
+    public RecipeDto(Integer recipeId, String name, String type) {
+        this.recipeId = recipeId;
+        this.name = name;
+        this.type = type;
+    }
+    public RecipeDto(Integer recipeId, String name) {
+        this.recipeId = recipeId;
+        this.name = name;
+
+    }
+
+
     public RecipeDto(String name) {
         this.name = name;
     }

@@ -8,11 +8,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class IngredientDao {
     private static IngredientDto extractIngredient(ResultSet rs) throws SQLException {
         return new IngredientDto(
-                rs.getLong("INGREDIENT_ID_UQ"),
+                rs.getInt("INGREDIENT_ID_UQ"),
                 rs.getString("INGREDIENT_NAME"));
 
     }
@@ -35,18 +36,9 @@ public class IngredientDao {
             throw new RuntimeException("Error loading INGREDIENT: " + e.getMessage(), e);
         }
     }
+
     public static void deleteIngredient(int ingredientId) {
-        String sql = "DELETE FROM INGREDIENT WHERE INGREDIENT_ID_UQ = ?";
 
-        try (Connection conn = ConnectionManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setInt(1, ingredientId);
-            ps.executeUpdate();
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e.getMessage(), e);
-        }
     }
     public static boolean isIngredientAlreadyUsed(String ingredientName) {
         boolean checkIngredient = false;
@@ -68,13 +60,30 @@ public class IngredientDao {
     }
 
 
-    public static void insertNewIngredient(String ingredientName) {
-        String sql = "INSERT INTO INGREDIENT(INGREDIENT_NAME) VALUES (?)";
-        try (
-                Connection conn = ConnectionManager.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, ingredientName);
+    public static Optional<IngredientDto> loadById(Integer ingredientIdUq) {
+        String sql = "SELECT * FROM INGREDIENT WHERE INGREDIENT_ID_UQ =?";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, ingredientIdUq);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(extractIngredient(rs)) : Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading ingredient " + ingredientIdUq + ": " + e.getMessage(), e);
+        }
+    }
+    public static void updateIngredient(IngredientDto ingredient) {
+        String sql = "UPDATE INGREDIENT SET INGREDIENT_NAME = ? WHERE INGREDIENT_ID_UQ = ?";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, ingredient.getIngredient_name());
+            ps.setLong(2, ingredient.getIngredient_id_uq());
             ps.executeUpdate();
 
         } catch (SQLException e) {
@@ -82,7 +91,26 @@ public class IngredientDao {
         }
     }
 
+
+    public static void insertNewIngredient(IngredientDto ingredientForInsert) {
+        String sql = "INSERT INTO INGREDIENT (INGREDIENT_NAME) VALUES (?)";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, ingredientForInsert.getIngredient_name());
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
+    }
+
+    public static void delete(Integer ingredientIdUq) {
+    }
 }
+
+    
 /**
  *
  *

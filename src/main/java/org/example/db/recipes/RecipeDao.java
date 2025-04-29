@@ -5,6 +5,7 @@ import org.example.db.ConnectionManager;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 
@@ -29,6 +30,7 @@ public class RecipeDao {
             throw new RuntimeException("Error loading recipe with id: " + id, e);
         }
     }
+
    public static List<RecipeDto> loadAll() {
 
       String sql = "SELECT RECIPE_ID_UQ, RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK FROM RECIPE order by RECIPE_ID_UQ desc";
@@ -47,7 +49,66 @@ public class RecipeDao {
          throw new RuntimeException("Error loading recipes: " + e.getMessage(), e);
       }
    }
+    public static List<Integer> loadAllRecipeIDs() {
 
+        String sql = "SELECT RECIPE_ID_UQ FROM RECIPE order by RECIPE_ID_UQ desc";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            List<Integer> recipes = new ArrayList<>();
+            while (rs.next()) {
+                recipes.add(rs.getInt("RECIPE_ID_UQ"));
+            }
+            return recipes;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading recipes: " + e.getMessage(), e);
+        }
+    }
+
+
+    public static List<Map<Integer, String>> loadAllRecipeIDsAndNames() {
+
+        String sql = "SELECT RECIPE_ID_UQ, RECIPE_NAME FROM RECIPE order by RECIPE_NAME asc";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            List<Map<Integer, String>> recipesIDsAndNames = new ArrayList<>();
+            while (rs.next()) {
+              recipesIDsAndNames.add(Map.of(
+                      rs.getInt("RECIPE_ID_UQ"),
+                      rs.getString("RECIPE_NAME")
+              ));
+            }
+            return recipesIDsAndNames;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading recipes: " + e.getMessage(), e);
+        }
+    }
+
+    public static List<RecipeDto> loadAllRecipeIDsAndNamesDto() {
+
+        String sql = "SELECT RECIPE_ID_UQ, RECIPE_NAME FROM RECIPE order by RECIPE_NAME asc";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            List<RecipeDto> recipesIDsAndNames = new ArrayList<>();
+            while (rs.next()) {
+                recipesIDsAndNames.add(extractRecipesIDsAndName(rs));
+            }
+            return recipesIDsAndNames;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading recipes: " + e.getMessage(), e);
+        }
+    }
    private static RecipeDto extractRecipes(ResultSet rs) throws SQLException {
       return new RecipeDto(
              rs.getInt("RECIPE_ID_UQ"),
@@ -61,6 +122,26 @@ public class RecipeDao {
         rs.getString("CREATIONDATE"),
         rs.getString("USER_ID_FK")        );
    }
+    private static RecipeDto extractRecipesID(ResultSet rs) throws SQLException {
+        return new RecipeDto(
+                rs.getInt("RECIPE_ID_UQ"),
+                rs.getString("RECIPE_NAME"),
+                rs.getString("RECIPE_TYPE"),
+                rs.getDouble("SERVINGS"),
+                rs.getInt("ACTIVEDURATION"),
+                rs.getInt("TOTALDURATION"),
+                rs.getString("OTHERINSTRUCTIONS"),
+                rs.getBoolean("NEEDSPREPARATION"),
+                rs.getString("CREATIONDATE"),
+                rs.getString("USER_ID_FK")        );
+
+    }
+    private static RecipeDto extractRecipesIDsAndName(ResultSet rs) throws SQLException {
+        return new RecipeDto(
+                rs.getInt("RECIPE_ID_UQ"),
+                rs.getString("RECIPE_NAME"));
+
+    }
    public static void insert(RecipeDto recipe) {
 
       String sql = "INSERT INTO RECIPE (RECIPE_NAME, RECIPE_TYPE, SERVINGS, ACTIVEDURATION, TOTALDURATION, OTHERINSTRUCTIONS, NEEDSPREPARATION, CREATIONDATE, USER_ID_FK)"
@@ -145,8 +226,20 @@ public class RecipeDao {
     }
 
 
+    public static String loadRecipeNameById(Integer recipeId) {
+        String sql = "SELECT RECIPE_NAME FROM RECIPE WHERE RECIPE_ID_UQ = ?";
 
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
 
+            ps.setInt(1, recipeId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getString("RECIPE_NAME") : null;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading recipe name by id: " + e.getMessage(), e);
+        }
+    }
 }
 
 

@@ -9,9 +9,12 @@
 
     <button type="button" class="menu-item #if($page=='recipes') menu-item-selected #end"
             style="margin-right: auto;" onclick="location.href='/secure/recipes'">
-        <i class="fa-solid fa-person"> </i> RECIPES
+        <i class="fa-solid fa-turkey"> </i> RECIPES
     </button>
-
+    <button type="button" class="menu-item #if($page=='ingredients') menu-item-selected #end"
+            style="margin-right: auto;" onclick="location.href='/secure/ingredients'">
+        <i class="fa-solid fa-tomato"> </i> INGREDIENTS
+    </button>
     #if($currentUser)
         <b style="color: gray; margin-left: 15px;" title="Current userDto">$currentUser</b>
         <button type="button" class="menu-item btn-danger" style="margin-right: 15px;"

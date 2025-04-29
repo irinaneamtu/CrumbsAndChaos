@@ -14,7 +14,7 @@
       <!-- div container, with style to center the content (the visible form) -->
       <div style="display: flex; justify-content: center; align-items: center;">
 
-         <form method="post" action="/secure/recipe/add_edit">
+         <form method="post" action="/secure/recipes/add_edit">
 
             <!-- hidden field, needs to be sent back to server, to know id for update case-->
       <!--input type="hidden" name="recipeId" value="$!prevRecipeId"-->
@@ -42,7 +42,7 @@
                #end
 
                <tr>
-                  <td><label for="recipeId"> Client ID </label></td>
+                  <td><label for="recipeId"> Recipe ID </label></td>
                   <td><input type="text" id="recipeId" name="recipeId" value="$prevRecipeId"
                      minlength="1" maxlength="12" required autofocus readonly></td>
                </tr>
@@ -59,7 +59,7 @@
                <tr>
                   <td><label for="instructions">Instructions</label></td>
                   <td><input type="text" id="instructions" name="instructions" value="$prevInstructions"
-                     minlength="3" maxlength="30" required autofocus></td>
+                     minlength="3" maxlength="100" required autofocus></td>
                </tr>
                <tr>
                   <td><label for="servings">Servings</label></td>
@@ -86,7 +86,11 @@
                   <td><input type="date" id="creationDate" name="creationDate" value="$prevCreationDate"
                      minlength="3" maxlength="30" required autofocus></td>
                </tr>
-
+      <tr>
+                  <td><label for="preparationRequired">Current user </label></td>
+                  <td><input type="text" id="currentUser" name="currentUser" value="$currentUser"
+                     minlength="3" maxlength="30" required autofocus></td>
+               </tr>
                <tr>
                   <td colspan="2" style="padding-top:15px; text-align: center;">
                      <button type="button" id="btnCancel" style="margin-right: 10px;"

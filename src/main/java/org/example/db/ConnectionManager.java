@@ -34,11 +34,11 @@ public class ConnectionManager {
 
         // Default is 0. Set the initial number of connections to be created
         // when UCP is started.
-        pds.setInitialPoolSize(5);
+        pds.setInitialPoolSize(20);
 
         // Default is 0. Set the minimum number of connections
         // that is maintained by UCP at runtime.
-        pds.setMinPoolSize(5);
+        pds.setMinPoolSize(20);
 
         // Default is Integer.MAX_VALUE (2147483647). Set the maximum number of
         // connections allowed on the connection pool.

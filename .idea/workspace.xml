@@ -5,12 +5,30 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="ui part - recipes list working &#10;recipes add edit - not filling prev info">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/web/ingredients/AddEditIngredientController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/web/ingredients/IngredientsListController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/web/recipeIngredients/AddEditRecipeIngredientsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/web/recipeIngredients/RecipeIngredientsListController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/secure/add_edit_ingredients.vm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/secure/add_edit_transaction.vm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/secure/ingredients.vm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/secure/recipeIngredientsList.vm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/secure/recipeIngredientsListOLD.vm" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/ConnectionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/ConnectionManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/ingredients/IngredientDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/ingredients/IngredientDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/ingredients/IngredientDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/ingredients/IngredientDto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/web/recipes/AddEditRecipeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/web/recipes/AddEditRecipeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/web/recipes/RecipeListController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/web/recipes/RecipesListController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/secure/add_edit_recipe.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/secure/add_edit_recipe.vm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/secure/header.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/secure/header.vm" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/secure/recipes.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/secure/recipes.vm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/secure/transactionsList.vm" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/secure/recipeIngredients.vm" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -118,12 +136,13 @@
 }</component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
+      <recent name="org.example.web" />
       <recent name="org.example.db.recipes" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\resources\secure" />
-      <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\resources" />
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\java\org\example\web" />
+      <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\resources" />
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\resources\templates\secure" />
       <recent name="C:\Users\irina\IdeaProjects\Replacer\src\main\resources\static" />
     </key>
@@ -138,6 +157,7 @@
       <recent name="org.example.db.recipes" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="org.example.web.ingredients" />
       <recent name="org.example.db.recipes" />
       <recent name="org.example.shoppingList" />
     </key>
@@ -517,7 +537,15 @@
       <option name="project" value="LOCAL" />
       <updated>1742466970262</updated>
     </task>
-    <option name="localTasksCounter" value="39" />
+    <task id="LOCAL-00039" summary="ui part - recipes list working &#10;recipes add edit - not filling prev info">
+      <option name="closed" value="true" />
+      <created>1742726175495</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1742726175495</updated>
+    </task>
+    <option name="localTasksCounter" value="40" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -576,20 +604,25 @@
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="java-field">
+        <line-breakpoint type="java-field">
           <url>file://$PROJECT_DIR$/src/main/java/org/example/db/ConnectionManager.java</url>
           <line>16</line>
           <properties field="DB_URL" class="org.example.db.ConnectionManager" />
           <option name="timeStamp" value="7" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="java-line">
+        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/org/example/app/Main.java</url>
-          <line>42</line>
-          <option name="timeStamp" value="12" />
+          <line>76</line>
+          <option name="timeStamp" value="13" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-method">
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/org/example/web/recipes/AddEditRecipeController.java</url>
+          <line>26</line>
+          <option name="timeStamp" value="16" />
+        </line-breakpoint>
+        <line-breakpoint type="java-method">
           <url>file://$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeDao.java</url>
-          <line>12</line>
+          <line>13</line>
           <properties class="org.example.db.recipes.RecipeDao" method="loadById">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />

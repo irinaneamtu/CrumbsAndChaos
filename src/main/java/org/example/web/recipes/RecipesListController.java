@@ -11,11 +11,11 @@ import org.example.web.users.UsersController;
 
 
 /**
- * Controller for the Clients page - displaying the list of clients
+ * Controller for the Recipes page - displaying the list of recipes
  * <p>
- * Note that the small pages for add/edit a client have a separate controller: {@link AddEditRecipeController}
+ * Note that the small pages for add/edit a recipe have a separate controller: {@link AddEditRecipeController}
  */
-public class RecipeListController {
+public class RecipesListController {
 
     public static void showRecipesPage(Context ctx) {
         renderRecipesPage(ctx, null); //no error message the first time
@@ -33,12 +33,12 @@ public class RecipeListController {
     public static void handleDeleteRequest(Context ctx) {
         String errorMsg = null;
         try {
-            int id = ctx.queryParamAsClass("id", Integer.class).get();
-            RecipeDao.delete(id);
+            int recipeId = ctx.queryParamAsClass("recipeId", Integer.class).get();
+            RecipeDao.delete(recipeId);
         } catch (Exception e) {
             errorMsg = e.getMessage();
         }
-        renderRecipesPage(ctx, errorMsg); //clients page, possibly with error message (if error occurred)
+        renderRecipesPage(ctx, errorMsg); //recipes page, possibly with error message (if error occurred)
     }
 
 }
