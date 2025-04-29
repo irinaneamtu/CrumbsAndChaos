@@ -93,21 +93,6 @@ public class AddEditIngredientController {
                 renderAddEditForm(ctx, ingredient_id_uq, ingredient_name,e.getMessage());
             }
         }
-    public static void handleDeleteRequest(Context context) {
-        Integer ingredient_id_uq = context.queryParamAsClass("ingredient_id_uq", Integer.class).getOrDefault(-1);
-        String errorMsg = null;
 
-        if (ingredient_id_uq < 0) {
-            errorMsg = "Invalid ingredient ID";
-        } else {
-            try {
-                IngredientDao.deleteIngredient(ingredient_id_uq);
-            } catch (Exception e) {
-                errorMsg = "Error deleting ingredient: " + e.getMessage();
-            }
-        }
-
-        renderIngredientsPage(context, errorMsg);
-    }
 
     }

@@ -50,9 +50,9 @@
                   $ingredient.ingredient_name
               </td>
             <td style="text-align: center;">
-                <button type="button" title="Recipe list" class="btn-safe"
+                <button type="button" title="Ingredients list" class="btn-safe"
 
-                        onclick="location.href='/secure/recipes/list?ingredient_id_uq=$ingredient.ingredient_id_uq';">
+                        onclick="location.href='/secure/ingredients/list?ingredient_id_uq=$ingredient.ingredient_id_uq';">
                     <i class="fa-solid fa-list"></i>
                 </button>
             <td style="text-align: center;">
@@ -71,7 +71,7 @@
             <td style="text-align: center;">
                 <button type="button" title="Delete" class="btn-danger"
                         onclick="if (confirm('Are you sure you want to delete ingredient \'$ingredient.ingredient_id_uq\' ?'))
-                                 location.href='/secure/recipes/delete?ingredient_id_uq=$ingredient.ingredient_id_uq';">
+                                 location.href='/secure/ingredients/delete?ingredient_id_uq=$ingredient.ingredient_id_uq';">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             </td>

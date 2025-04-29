@@ -16,7 +16,7 @@
     <p class="error"> $errorMsg </p>
 
     <br>
-    <a href="/secure/transactions"> Go to transaction page </a>
+    <a href="/secure/home"> Go to home page </a>
 </div>
 </body>
 </html>

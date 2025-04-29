@@ -90,15 +90,15 @@
                 <td></td>
                 <td style="text-align: center;">
                     <button type="button" title="Edit" class="btn-safe"
-                            onclick="location.href='/secure/transactions/add_edit?id=$transaction.id'">
+                            onclick="location.href='/secure/recipeIngredients/add_edit?recipeId=$recipeIngredient.recipeId&$recipeIngredient.ingredientId'">
                         <i class="fa-solid fa-pen"></i>
                     </button>
                      #end
                 </td>
                 <td style="text-align: center;">
                     <button type="button" title="Delete" class="btn-danger"
-                            onclick="if (confirm('Are you sure you want to delete transaction with id $transaction.id ?'))
-                                     location.href='/secure/transactions/delete?id=$transaction.id';">
+                            onclick="if (confirm('Are you sure you want to delete ingredients with id $transaction.id ?'))
+                                     location.href='/secure/recipeIngredients/delete?recipeId=$recipeIngredient.recipeId&$recipeIngredient.ingredientId';">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </td>

@@ -23,6 +23,16 @@ public class IngredientsListController {
         ctx.render("secure/ingredients.vm", model);
 
     }
+    public static void handleDeleteRequest(Context ctx) {
+        String errorMsg = null;
+        try {
+            int ingredientId = ctx.queryParamAsClass("ingredient_id_uq", Integer.class).get();
+            IngredientDao.delete(ingredientId);
+        } catch (Exception e) {
+            errorMsg = e.getMessage();
+        }
+        renderIngredientsPage(ctx, errorMsg); //recipes page, possibly with error message (if error occurred)
+    }
 
 
 }

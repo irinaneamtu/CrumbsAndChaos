@@ -78,9 +78,12 @@ public class Main {
           .post(RECIPES_PAGE_ADD_EDIT_ACTION, AddEditRecipeController::handleAddEditRequest)
                 //--- INGREDIENTS ---//
           .get(INGREDIENTS_PAGE, IngredientsListController::showIngredientsPage)
-          .post(INGREDIENTS_PAGE, AddEditIngredientController::handleAddEditRequest)
-            .post(INGREDIENTS_PAGE + "/delete", AddEditIngredientController::handleDeleteRequest)
-            .post("/secure/ingredients/add_edit", AddEditIngredientController::handleAddEditRequest)
+        //  .post(INGREDIENTS_PAGE, AddEditIngredientController::handleAddEditRequest)
+           // .post("/secure/ingredients/delete", IngredientsListController::handleDeleteRequest)
+                .get("/secure/ingredients/delete", IngredientsListController::handleDeleteRequest)
+
+                .post("/secure/ingredients/add_edit", AddEditIngredientController::handleAddEditRequest)
+            .get("/secure/ingredients/add_edit", AddEditIngredientController::showAddEditPage)
 
                 //--- TRANSACTIONS ---//
           .get("secure/recipeIngredients/list", RecipeIngredientsListController::showTransactionsPage)
