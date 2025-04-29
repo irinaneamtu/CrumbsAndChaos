@@ -1,5 +1,7 @@
 package org.example.db.recipes;
 
+import java.util.Optional;
+
 public class IngredientListDto {
 Integer listId;
     Integer ingredientId;
@@ -9,6 +11,8 @@ Integer listId;
     Double optimalQuantity;
 Double availableQuantity;
 Double requiredQuantity;
+
+
 
     public boolean isIngredientAvailable() {
         return isIngredientAvailable;

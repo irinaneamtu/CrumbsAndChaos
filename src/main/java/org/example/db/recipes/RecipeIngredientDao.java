@@ -6,26 +6,17 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static org.example.UtilsForSQL.setINParameterValues;
 
 public class RecipeIngredientDao {
     static StringBuilder sqlCondition = new StringBuilder();
-   // Method to fetch all RecipeIngredients
-    public static void insertRecipeIngredient(int recipeId, int ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity) {
-        String sql = "INSERT INTO RECIPE_INGREDIENTS (RECIPE_ID_FK, INGREDIENT_ID_FK, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY) VALUES (?, ?, ?, ?, ?)";
-        try (Connection conn = ConnectionManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, recipeId);
-            ps.setInt(2, ingredientId);
-            ps.setDouble(3, optimalQuantity);
-            ps.setDouble(4, minQuantity);
-            ps.setDouble(5, maxQuantity);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException("Error inserting recipe ingredient: " + e.getMessage(), e);
-        }
+
+    // Method to fetch all RecipeIngredients
+    public static void insertRecipeIngredient(Integer recipeId, Integer ingredientId, Double optimalQuantity, Double minQuantity, Double maxQuantity) {
+
     }
 
     // Method to update an existing RecipeIngredient
@@ -200,6 +191,37 @@ public class RecipeIngredientDao {
         }
     }
 
+    public static List<RecipeIngredientDto> loadAllInfoByIDs(Integer recipeId, Integer ingredientId) { // Method to fetch all RecipeIngredients
+        String sql = "SELECT RECIPE_ID_FK, INGREDIENT_ID_FK, INGREDIENT.INGREDIENT_NAME, OPTIMAL_QUANTITY, MINIMUM_QUANTITY, MAXIMUM_QUANTITY"+
+                " FROM RECIPE_INGREDIENTS "+
+                " INNER JOIN INGREDIENT ON RECIPE_INGREDIENTS.INGREDIENT_ID_FK = INGREDIENT.INGREDIENT_ID_UQ" +
+                " WHERE RECIPE_INGREDIENTS.RECIPE_ID_FK = ?" +
+                " AND RECIPE_INGREDIENTS.INGREDIENT_ID_FK = ?";
+
+        try (Connection conn = ConnectionManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)){
+
+            ps.setInt(1, recipeId);
+            ps.setInt(2, ingredientId);
+            try (
+
+                    ResultSet rs = ps.executeQuery()) {
+
+                List<RecipeIngredientDto> recipeIngredients = new ArrayList<>();
+                while (rs.next()) {
+                    recipeIngredients.add(extractRecipeIngredientAndName(rs));
+                }
+                return recipeIngredients;
+            }
+
+            catch (SQLException e) {
+                throw new RuntimeException("Error loading recipe ingredients: " + e.getMessage(), e);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 public static void buildINParametersForUnknownArrayLength(List<Integer> IDs ) {
 
     sqlCondition.append('(');
@@ -322,6 +344,11 @@ public static void buildINParametersForUnknownArrayLength(List<Integer> IDs ) {
         } catch (SQLException e) {
             throw new RuntimeException("Error extracting recipe ingredient: " + e.getMessage(), e);
         }
+    }
+
+
+
+    public static void insert(RecipeIngredientDto recipeIngredientDto) {
     }
 
     /*

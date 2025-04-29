@@ -4,10 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="ui working for ingredients without delete">
+    <list default="true" id="af3b75d1-ea83-4629-be2f-5fc17f12beec" name="Changes" comment="working on AddEditRecipeIngredientsController">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/secure/add_edit_recipeIngredients.vm" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/app/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/web/recipes/AddEditRecipeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/web/recipes/AddEditRecipeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/IngredientListDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/IngredientListDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/IngredientListDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/IngredientListDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/db/recipes/RecipeIngredientDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/web/recipeIngredients/AddEditRecipeIngredientsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/web/recipeIngredients/AddEditRecipeIngredientsController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -540,7 +543,15 @@
       <option name="project" value="LOCAL" />
       <updated>1745931495575</updated>
     </task>
-    <option name="localTasksCounter" value="42" />
+    <task id="LOCAL-00042" summary="working on AddEditRecipeIngredientsController">
+      <option name="closed" value="true" />
+      <created>1745934211100</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1745934211100</updated>
+    </task>
+    <option name="localTasksCounter" value="43" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -596,7 +607,8 @@
     <MESSAGE value="ui part - recipes list working &#10;recipes add edit - not filling prev info" />
     <MESSAGE value="ui working for recipe, ingredients and lists, except for some buttons" />
     <MESSAGE value="ui working for ingredients without delete" />
-    <option name="LAST_COMMIT_MESSAGE" value="ui working for ingredients without delete" />
+    <MESSAGE value="working on AddEditRecipeIngredientsController" />
+    <option name="LAST_COMMIT_MESSAGE" value="working on AddEditRecipeIngredientsController" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

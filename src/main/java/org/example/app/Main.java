@@ -89,6 +89,9 @@ public class Main {
                 //--- TRANSACTIONS ---//
           .get("secure/recipeIngredients/list", RecipeIngredientsListController::showTransactionsPage)
                 .post("secure/recipeIngredients/add_edit", AddEditRecipeIngredientsController::handleAddEditRequest)
+            .get("secure/recipeIngredients/add_edit", AddEditRecipeIngredientsController::showAddEditPage)
+            //.get("secure/recipeIngredients/delete", RecipeIngredientsListController::handleDeleteRequest)
+
 
                 // .get(INGREDIENTS_PAGE_CHANGE_TYPE_ACTION, RecipeIngredientsListController::handleChangeTypeRequest)
          // .get(INGREDIENTS_RECIPES_PAGE_DELETE_ACTION, RecipeIngredientsListController::handleDeleteRequest)
