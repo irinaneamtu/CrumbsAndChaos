@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <title>Recipe</title>
+      <link rel="stylesheet" href="/common.css">
+      <link rel="stylesheet" href="/add_edit.css">
+      <link rel="stylesheet" href="/fontawesome/css/all.min.css">
+      <script>document.onkeyup=function(e){ if(e.key==='Escape') document.getElementById('btnCancel').click(); }</script>
+   </head>
+
+   <body>
+   #parse("secure/header.vm")
+      <!-- div container, with style to center the content (the visible form) -->
+      <div style="display: flex; justify-content: center; align-items: center;">
+
+         <form method="post" action="/secure/recipes/add_edit">
+
+            <!-- hidden field, needs to be sent back to server, to know id for update case-->
+      <!--input type="hidden" name="recipeId" value="$!prevRecipeId"-->
+
+
+            <!-- use a html table (without borders) just for visual alignment of labels/inputs;
+               (there may be better ways to do this, using divs, etc., but this is a simple one) -->
+            <table class="panel" style="padding: 20px;">
+               <tr>
+                  <!-- using colspan to make a "merged" table cell, here one taking 2 columns, for the title -->
+                  <td colspan="2">
+                     <div class="title">
+                        #if($isEdit) Edit page Recipe #else Add Recipe #end
+                     </div>
+                  </td>
+               </tr>
+
+               <!-- display the section for error message (but only if set on model) -->
+               #if ($errorMsg)
+               <tr>
+                  <td colspan="2">
+                     <p class="error"> $errorMsg </p>
+                  </td>
+               </tr>
+               #end
+
+               <tr>
+                  <td><label for="recipeId"> Recipe ID </label></td>
+                  <td><input type="text" id="recipeId" name="recipeId" value="$prevRecipeId"
+                     minlength="1" maxlength="12" required autofocus readonly></td>
+               </tr>
+               <tr>
+                  <td><label for="name"> Name </label></td>
+                  <td><input type="text" id="name" name="name" value="$prevName"
+                     minlength="3" maxlength="30" required autofocus ></td>
+               </tr>
+               <tr>
+                  <td><label for="type"> Type </label></td>
+                  <td><input type="text" id="type" name="type" value="$prevType"
+                     minlength="3" maxlength="30" required autofocus></td>
+               </tr>
+               <tr>
+                  <td><label for="instructions">Instructions</label></td>
+                  <td><input type="text" id="instructions" name="instructions" value="$prevInstructions"
+                     minlength="3" maxlength="100" required autofocus></td>
+               </tr>
+               <tr>
+                  <td><label for="servings">Servings</label></td>
+                  <td><input type="text" id="servings" name="servings" value="$prevServings"
+                     minlength="3" maxlength="30" required autofocus></td>
+               </tr>
+               <tr>
+                  <td><label for="activeDuration">Active duration</label></td>
+                  <td><input type="text" id="activeDuration" name="activeDuration" value="$prevActiveDuration"
+                     minlength="3" maxlength="30" required autofocus></td>
+               </tr>
+               <tr>
+                  <td><label for="totalTime">Total time</label></td>
+                  <td><input type="text" id="totalTime" name="totalTime" value="$prevTotalTime"
+                     minlength="3" maxlength="30" required autofocus></td>
+               </tr>
+               <tr>
+                  <td><label for="preparationRequired">Is preparation required </label></td>
+                  <td><input type="text" id="preparationRequired" name="preparationRequired" value="$prevPreparationRequired"
+                     minlength="3" maxlength="30" required autofocus></td>
+               </tr>
+               <tr>
+                  <td><label for="creationDate">Creation date</label></td>
+                  <td><input type="date" id="creationDate" name="creationDate" value="$prevCreationDate"
+                     minlength="3" maxlength="30" required autofocus></td>
+               </tr>
+      <tr>
+                  <td><label for="preparationRequired">Current user </label></td>
+                  <td><input type="text" id="currentUser" name="currentUser" value="$currentUser"
+                     minlength="3" maxlength="30" required autofocus></td>
+               </tr>
+               <tr>
+                  <td colspan="2" style="padding-top:15px; text-align: center;">
+                     <button type="button" id="btnCancel" style="margin-right: 10px;"
+                        onclick="location.href='/secure/recipes'">
+                     <i class="fa-solid fa-xmark"></i> Cancel
+                     </button>
+                     <button type="submit" id="btnSubmit" style="margin-left: 10px;">
+                     <i class="fa-solid fa-check"></i> #if($isEdit) Update #{else} Add #end
+                     </button>
+                  </td>
+               </tr>
+            </table>
+         </form>
+      </div>
+   </body>
+</html>

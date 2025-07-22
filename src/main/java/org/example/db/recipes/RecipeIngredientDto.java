@@ -8,9 +8,11 @@ import org.example.db.recipes.IngredientListDto;
 public class RecipeIngredientDto {
     Integer recipeId;
     Integer ingredientId;
+    String ingredientName;
     Double minQuantity;
     Double maxQuantity;
     Double optimalQuantity;
+    // IngredientListDto ingredientListDto;
     public RecipeIngredientDto(Integer recipeId, Integer ingredientId, Double optimalQuantity) {
         this.recipeId = recipeId;
         this.ingredientId = ingredientId;
@@ -34,6 +36,14 @@ public class RecipeIngredientDto {
         this.optimalQuantity = optimalQuantity;
     }
 
+    public RecipeIngredientDto(Integer recipeId, Integer ingredientId, String ingredientName, Double minQuantity, Double maxQuantity, Double optimalQuantity) {
+        this.recipeId = recipeId;
+        this.ingredientId = ingredientId;
+        this.ingredientName = ingredientName;
+        this.minQuantity = minQuantity;
+        this.maxQuantity = maxQuantity;
+        this.optimalQuantity = optimalQuantity;
+    }
 
 
     public List<RecipeIngredientDto> createIngredientList (List<RecipeDto> selectedRecipes) {
@@ -83,12 +93,19 @@ public class RecipeIngredientDto {
     public void setOptimalQuantity(Double optimalQuantity) {
         this.optimalQuantity = optimalQuantity;
     }
+    public String getIngredientName() {
+        return ingredientName;
+    }
 
+    public void setIngredientName(String ingredientName) {
+        this.ingredientName = ingredientName;
+    }
     @Override
     public String toString() {
         return "RecipeIngredientDto{" +
                 "recipeId=" + recipeId +
                 ", ingredientId=" + ingredientId +
+                ", ingredientName='" + ingredientName + '\'' +
                 ", minQuantity=" + minQuantity +
                 ", maxQuantity=" + maxQuantity +
                 ", optimalQuantity=" + optimalQuantity +

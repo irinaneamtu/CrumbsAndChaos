@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipes</title>
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/table.css">
+    <link rel="stylesheet" href="/fontawesome/css/all.min.css">
+</head>
+
+<body>
+#set($page="recipes")
+#parse("secure/header.vm")
+
+<div class="panel">
+    <div class="title" style="margin-bottom:10px;">RECIPES</div>
+
+    <!-- display the error message (if set on model) -->
+    #if ($errorMsg)
+    <p class="error"> $errorMsg </p>
+    #end
+
+    <!-- recipes table -->
+    <table>
+        <!-- table header first -->
+        <thead>
+        <tr>
+            <th>Recipe ID</th>
+            <th>Recipe  Name</th>
+            <th>Type</th>
+            <th>Instructions</th>
+            <th>No. of servings</th>
+            <th>Active time</th>
+            <th>Total time</th>
+            <th>Needs preparation in advance</th>
+            <th>Creation Date</th>
+            <th>User ID</th>
+            <th></th>
+             <th></th>
+            <th>
+                <button type="button" title="Add" class="btn-safe"
+                        onclick="location.href='/secure/recipes/add_edit'">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </th>
+        </tr>
+        </thead>
+
+        <!-- table body (rest of rows) -->
+        <tbody>
+             #foreach($recipe in $recipes)
+        <tr>
+              <td style="width: 10%; text-align: center;">
+                  $recipe.recipeId
+              </td>
+              <td style="width: 10%; text-align: center;"">
+                  $recipe.name
+              </td>
+              <td style="width: 10%; text-align: center;">
+                  $recipe.type
+              </td>
+              <td style="width: 10%; text-align: center;">
+                  $recipe.instructions
+              </td>
+
+            <td style="width: 10%; text-align: center;">
+                 $recipe.servings
+            </td>
+            <td style="width: 10%; text-align: center;">
+                 $recipe.activeDuration
+            </td>
+            <td style="width: 10%; text-align: center;">
+                $recipe.totalTime
+            </td>
+            <td style="width: 90%;">
+                 $recipe.preparationRequired
+            </td>
+            <td style="width: 10%; text-align: center;">
+                 $recipe.creationDate
+            </td>
+            <td style="width: 90%;">
+                $recipe.userIdFk
+            </td>
+
+            <td style="text-align: center;">
+                <button type="button" title="Transactions list" class="btn-safe"
+                        onclick="location.href='/secure/recipeIngredients/list?recipeId=$recipe.recipeId';">
+                    <i class="fa-solid fa-list"></i>
+                </button>
+            </td>
+            <td style="text-align: center;">
+                <button type="button" title="Edit" class="btn-safe"
+                        onclick="location.href='/secure/recipes/add_edit?recipeId=$recipe.recipeId';">
+                    <i class="fa-solid fa-pen"></i>
+                </button>
+            </td>
+            <td style="text-align: center;">
+                <button type="button" title="Delete" class="btn-danger"
+                        onclick="if (confirm('Are you sure you want to delete recipe \'$recipe.recipeId\' ?'))
+                                 location.href='/secure/recipes/delete?recipeId=$recipe.recipeId';">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </td>
+        </tr>
+        #end
+        </tbody>
+
+    </table>
+</div>
+
+</body>
+</html>

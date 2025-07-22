@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <title>Recipe</title>
+      <link rel="stylesheet" href="/common.css">
+      <link rel="stylesheet" href="/add_edit.css">
+      <link rel="stylesheet" href="/fontawesome/css/all.min.css">
+      <script>document.onkeyup=function(e){ if(e.key==='Escape') document.getElementById('btnCancel').click(); }</script>
+   </head>
+
+   <body>
+   #parse("secure/header.vm")
+      <!-- div container, with style to center the content (the visible form) -->
+      <div style="display: flex; justify-content: center; align-items: center;">
+
+         <form method="post" action="/secure/recipesIngredients/add_edit">
+            <!-- hidden field, needs to be sent back to server, to know id for update case-->
+         <!--input type="hidden" name="recipeId" value="$!prevRecipeId"-->
+            <!-- hidden field, sent to server on Due date change, to refresh the page; set by a JavaScript action, see onchange() for dueDate field below -->
+            <!--    <input type="hidden" id="serverAction" name="serverAction" value=""> -->
+            <table class="panel" style="padding: 20px;">
+               <tr>
+                  <!-- using colspan to make a "merged" table cell, here one taking 2 columns, for the title -->
+                  <td colspan="2">
+                     <div class="title">
+                        #if($isEdit) Edit page Recipe Ingredients #else Add Recipe Ingredients #end
+                     </div>
+                  </td>
+               </tr>
+
+               <!-- display the section for error message (but only if set on model) -->
+               #if ($errorMsg)
+               <tr>
+                  <td colspan="2">
+                     <p class="error"> $errorMsg </p>
+                  </td>
+               </tr>
+               #end
+                <tr>
+                    <td><label for="recipeId"> Recipe ID </label></td>
+                    <td><input type="text" id="recipeId" name="recipeId" value="$prevRecipeId"
+                        minlength="1" maxlength="12" required autofocus readonly></td>
+                </tr>
+                <tr>
+                    <td><label for="ingredientId"> Ingredient ID </label></td>
+                    <td><input type="text" id="ingredientId" name="ingredientId" value="$prevIngredientId"
+                        minlength="1" maxlength="12" required autofocus readonly></td>
+                </tr>
+                <tr>
+                    <td><label for="ingredientName"> Ingredient Name </label></td>
+                    <td><input type="text" id="ingredientName" name="ingredientName" value="$prevIngredientName"
+                        minlength="3" maxlength="30" required autofocus readonly></td>
+                </tr>
+                <tr>
+                    <td><label for="minQuantity"> Minimum Quantity </label></td>
+                    <td><input type="text" id="minQuantity" name="minQuantity" value="$prevMinQuantity"
+                        minlength="1" maxlength="12" required autofocus ></td>
+                </tr>
+                <tr>
+                    <td><label for="maxQuantity"> Maximum Quantity </label></td>
+                    <td><input type="text" id="maxQuantity" name="maxQuantity" value="$prevMaxQuantity"
+                        minlength="1" maxlength="12" required autofocus ></td>
+
+                </tr>
+                <tr>
+                    <td><label for="optimalQuantity"> Optimal Quantity </label></td>
+                    <td><input type="text" id="optimalQuantity" name="optimalQuantity" value="$prevOptimalQuantity"
+                        minlength="1" maxlength="12" required autofocus ></td>
+                </tr>
+                <tr>
+                   <td colspan="2">
+                      <!-- buttons for submit and cancel -->
+                      <button type="submit" id="btnSubmit" class="btn-safe">Save</button>
+                      <button type="button" id="btnCancel" class="btn-danger"
+                              onclick="location.href='/secure/recipeIngredients/list'">Cancel</button>
+                   </td>
+                </tr>
+            </table>
+            </form>
+            </div>
+            <!-- end of div container -->
+            <script src="/common.js"></script>
+            <script src="/add_edit.js"></script>
+            <script src="/fontawesome/js/all.min.js"></script>
+            <script src="/jquery-3.6.0.min.js"></script>
+            <script src="/jquery-ui-1.12.1/jquery-ui.min.js"></script>
+            <script src="/jquery-ui-1.12.1/jquery-ui.css"></script>
+            <script src="/jquery-ui-1.12.1/jquery-ui.theme.css"></script>
+            <script src="/jquery-ui-1.12.1/jquery-ui.theme.min.css"></script>
+            <script src="/jquery-ui-1.12.1/jquery-ui.structure.css"></script>
+            <script src="/jquery-ui-1.12.1/jquery-ui.structure.min.css"></script>
+            <script src="/jquery-ui-1.12.1/jquery-ui.js"></script>
+           </body>
+        </html>
+//                     </button>
+//                 </td>
+//             </tr>
+
+

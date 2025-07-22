@@ -1,14 +1,14 @@
 package org.example.web.users;
 
-
 import io.javalin.http.Context;
 
+
+import java.sql.*;
 import java.util.HashMap;
 import java.util.Map;
-
+import org.example.db.users.UserDao.*;
 import static org.example.app.Main.*;
 import static org.example.db.users.UserDao.*;
-//import static org.example.app.Replacer.*;
 
 
 /**
@@ -40,27 +40,27 @@ public class UsersController {
 
 
     public static void handleLoginRequest(Context ctx) {
-        String USER_ID_UQ = ctx.formParam("USER_ID_UQ");
+        String username = ctx.formParam("username");
         String password = ctx.formParam("password");
 
-        if (isUSER_ID_UQAndPassCorrect(USER_ID_UQ, password)) { //login ok
-            ctx.sessionAttribute("currentUser", USER_ID_UQ); //save user on session
+        if (isUsernameAndPassCorrect(username, password)) { //login ok
+            ctx.sessionAttribute("currentUser", username); //save user on session
             ctx.redirect(DEFAULT_PAGE); //go to default page
         } else { //login failed
-            renderLoginPage(ctx, USER_ID_UQ, "Invalid USER_ID_UQ or password");
+            renderLoginPage(ctx, username, "Invalid username or password");
         }
     }
 
     public static void handleRegisterRequest(Context ctx) {
-        String USER_ID_UQ = ctx.formParam("USER_ID_UQ");
+        String username = ctx.formParam("username");
         String password = ctx.formParam("password");
 
-        if (!isUserAlreadyUsed(USER_ID_UQ)) { //register ok
-            ctx.sessionAttribute("currentUser", USER_ID_UQ); //save user on session
+        if (!isUserAlreadyUsed(username)) { //register ok
+            ctx.sessionAttribute("currentUser", username); //save user on session
             ctx.redirect(DEFAULT_PAGE); //go to default page
-            insertNewUserAndPass(USER_ID_UQ,password);
+            insertNewUserAndPass(username,password);
         } else { //login failed
-            renderLoginPage(ctx, USER_ID_UQ, "Invalid USER_ID_UQ or password");
+            renderLoginPage(ctx, username, "Invalid username or password");
         }
     }
 
@@ -70,16 +70,16 @@ public class UsersController {
         ctx.redirect(LOGIN_PAGE);
     }
 
-    private static void renderLoginPage(Context ctx, String USER_ID_UQ, String error) {
+    private static void renderLoginPage(Context ctx, String username, String error) {
         Map<String, Object> model = new HashMap<>();
-        model.put("USER_ID_UQ", USER_ID_UQ);
+        model.put("username", username);
         model.put("error", error);
-        ctx.render("templates/login.vm", model);
+        ctx.render("login.vm", model);
     }
 
-    private static void renderRegisterPage(Context ctx, String USER_ID_UQ, String error) {
+    private static void renderRegisterPage(Context ctx, String username, String error) {
         Map<String, Object> model = new HashMap<>();
-        model.put("USER_ID_UQ", USER_ID_UQ);
+        model.put("username", username);
         model.put("error", error);
         ctx.render("register.vm", model);
     }
