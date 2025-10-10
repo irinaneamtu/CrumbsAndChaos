@@ -14,7 +14,7 @@ public class ConnectionManager {
 
  //    static final String DB_URL = "jdbc:oracle:thin:@wc5thpiejdov5wxq_high?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
 // linux url
-  static final String DB_URL = "jdbc:oracle:thin:@gc23653da01dbbe_uubylihmpuszpv22_medium?TNS_ADMIN=/home/irina_neamtu/WhatDoICook/Wallet_UUBYLIHMPUSZPV22";
+  static final String DB_URL = "jdbc:oracle:thin:@gc23653da01dbbe_uubylihmpuszpv22_medium?TNS_ADMIN=/home/irina_neamtu/Wallet_UUBYLIHMPUSZPV22";
 //windows url
   //  static final String DB_URL = "jdbc:oracle:thin:@WC5THPIEJDOV5WXQ_medium?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
 
