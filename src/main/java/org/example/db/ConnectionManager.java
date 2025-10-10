@@ -10,13 +10,21 @@ import java.sql.SQLException;
 
 public class ConnectionManager {
     static final String DB_USER = "ADMIN"; //"JAVAUSER";
-    static final String DB_PASSWORD = "Hpy*Java2023";//"vHvaYhKnRcyd6Bd";
+    static final String DB_PASSWORD = "UUBYLIHMPUSZPV22p";//"vHvaYhKnRcyd6Bd";
 
  //    static final String DB_URL = "jdbc:oracle:thin:@wc5thpiejdov5wxq_high?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
 // linux url
- // static final String DB_URL = "jdbc:oracle:thin:@WC5THPIEJDOV5WXQ_medium?TNS_ADMIN=/opt/WhatDoICook/Wallet_WC5THPIEJDOV5WXQ";
+  static final String DB_URL = "jdbc:oracle:thin:@gc23653da01dbbe_uubylihmpuszpv22_medium?TNS_ADMIN=/opt/WhatDoICook/Wallet_UUBYLIHMPUSZPV22";
+//windows url
+  //  static final String DB_URL = "jdbc:oracle:thin:@WC5THPIEJDOV5WXQ_medium?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
 
-    static final String DB_URL = "jdbc:oracle:thin:@WC5THPIEJDOV5WXQ_medium?TNS_ADMIN=C:/irina/JAVA/Wallet_WC5THPIEJDOV5WXQ";
+
+// (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.uk-london-1.oraclecloud.com))(connect_data=(service_name=gc23653da01dbbe_uubylihmpuszpv22_medium.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+
+
+
+    
     static final String CONN_FACTORY_CLASS_NAME = "oracle.jdbc.pool.OracleDataSource";
     static PoolDataSource pds = PoolDataSourceFactory.getPoolDataSource();
 
