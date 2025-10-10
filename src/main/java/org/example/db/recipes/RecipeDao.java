@@ -284,6 +284,10 @@ create table RECIPE (
 	FIELD8 number
 );
 
+"CREATE SEQUENCE ADMIN.recipe_sequence 
+    START WITH 1000 
+    INCREMENT BY 1"
+	
 create or replace trigger ADMIN.biu_recipe
 before insert or update on RECIPE
 for each row
