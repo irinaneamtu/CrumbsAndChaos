@@ -42,12 +42,12 @@ public class Main {
     public static final String DEFAULT_PAGE = HOME_PAGE;
 
     public static void main(String[] args) throws SQLException {
-        ConnectionManager.setPds();
+   //1     ConnectionManager.setPds();
      //   System.out.println(RecipeIngredientDao.loadAll());
       // List<RecipeDto> recipes = RecipeDao.loadAll();
       //  System.out.println(recipes);
 
-        System.out.println(RecipeIngredientDao.loadAllInfoByID(42));
+   //1     System.out.println(RecipeIngredientDao.loadAllInfoByID(42));
      //   System.out.println(loadById(25));
         // enable also  the optional Velocity rendering engine (to recognize .vm files)
         JavalinVelocity.init(null);
@@ -63,33 +63,33 @@ public class Main {
           .exception(Exception.class, ErrorPageController::showErrorPage) // generic error handling
           .get("/", ctx -> ctx.redirect(DEFAULT_PAGE)) // set default page
                 //--- HOME ---//
-          .get(HOME_PAGE, HomeController::showHomePage)
+       //1   .get(HOME_PAGE, HomeController::showHomePage)
 
                 //--- USER ---//
-          .get(LOGIN_PAGE, UsersController::showLoginPage)
-          .post(LOGIN_PAGE, UsersController::handleLoginRequest)
-          .get(LOGOUT_PAGE, UsersController::handleLogoutRequest)
-          .get(REGISTER_PAGE,UsersController::showRegisterPage)
-          .post(REGISTER_PAGE,UsersController::handleRegisterRequest)
+       //1   .get(LOGIN_PAGE, UsersController::showLoginPage)
+        //1  .post(LOGIN_PAGE, UsersController::handleLoginRequest)
+        //1  .get(LOGOUT_PAGE, UsersController::handleLogoutRequest)
+        //1  .get(REGISTER_PAGE,UsersController::showRegisterPage)
+        //1  .post(REGISTER_PAGE,UsersController::handleRegisterRequest)
 
                 //--- CLIENTS ---//
-          .get(RECIPES_PAGE, RecipesListController::showRecipesPage)
-          .get(RECIPES_PAGE_DELETE_ACTION, RecipesListController::handleDeleteRequest)
-          .get(RECIPES_PAGE_ADD_EDIT_ACTION, AddEditRecipeController::showAddEditPage)
-          .post(RECIPES_PAGE_ADD_EDIT_ACTION, AddEditRecipeController::handleAddEditRequest)
+        //1  .get(RECIPES_PAGE, RecipesListController::showRecipesPage)
+       //1   .get(RECIPES_PAGE_DELETE_ACTION, RecipesListController::handleDeleteRequest)
+       //1   .get(RECIPES_PAGE_ADD_EDIT_ACTION, AddEditRecipeController::showAddEditPage)
+      //1    .post(RECIPES_PAGE_ADD_EDIT_ACTION, AddEditRecipeController::handleAddEditRequest)
                 //--- INGREDIENTS ---//
-          .get(INGREDIENTS_PAGE, IngredientsListController::showIngredientsPage)
+       //1   .get(INGREDIENTS_PAGE, IngredientsListController::showIngredientsPage)
         //  .post(INGREDIENTS_PAGE, AddEditIngredientController::handleAddEditRequest)
            // .post("/secure/ingredients/delete", IngredientsListController::handleDeleteRequest)
-                .get("/secure/ingredients/delete", IngredientsListController::handleDeleteRequest)
+           //1     .get("/secure/ingredients/delete", IngredientsListController::handleDeleteRequest)
 
-                .post("/secure/ingredients/add_edit", AddEditIngredientController::handleAddEditRequest)
-            .get("/secure/ingredients/add_edit", AddEditIngredientController::showAddEditPage)
+           //1     .post("/secure/ingredients/add_edit", AddEditIngredientController::handleAddEditRequest)
+        //1    .get("/secure/ingredients/add_edit", AddEditIngredientController::showAddEditPage)
 
                 //--- TRANSACTIONS ---//
-          .get("secure/recipeIngredients/list", RecipeIngredientsListController::showTransactionsPage)
-                .post("secure/recipeIngredients/add_edit", AddEditRecipeIngredientsController::handleAddEditRequest)
-            .get("secure/recipeIngredients/add_edit", AddEditRecipeIngredientsController::showAddEditPage)
+     //1     .get("secure/recipeIngredients/list", RecipeIngredientsListController::showTransactionsPage)
+    //1            .post("secure/recipeIngredients/add_edit", AddEditRecipeIngredientsController::handleAddEditRequest)
+   //1         .get("secure/recipeIngredients/add_edit", AddEditRecipeIngredientsController::showAddEditPage)
             //.get("secure/recipeIngredients/delete", RecipeIngredientsListController::handleDeleteRequest)
 
 
@@ -99,7 +99,7 @@ public class Main {
          // .get(INGREDIENTS_RECIPES_LIST, RecipeIngredientsListController::showIngredientsPageByRecipe)
          // .post(INGREDIENTS_RECIPES_PAGE_ADD_EDIT_ACTION, AddEditRecipeIngredientsController::handleAddEditRequest)
 
-          .start(8081);
+          .start(80);
 
     }
 }
