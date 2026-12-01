@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head(${recipeId == null} ? 'Add recipe' : 'Edit recipe')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('recipes')}"></header>
+<main class="container">
+    <p><a th:href="${recipeId == null} ? @{/recipes} : @{/recipes/{id}(id=${recipeId})}">← Back</a></p>
+    <h1 th:text="${recipeId == null} ? 'Add recipe' : 'Edit recipe'">Add recipe</h1>
+
+    <form class="stack" method="post" novalidate th:object="${form}"
+          th:action="${recipeId == null} ? @{/recipes} : @{/recipes/{id}(id=${recipeId})}">
+        <section class="card stack">
+            <div class="grid-2">
+                <label>Name *
+                    <input type="text" th:field="*{name}" required maxlength="150">
+                    <span class="field-error" th:errors="*{name}"></span>
+                </label>
+                <label>Category *
+                    <select th:field="*{category}" required>
+                        <option value="">Choose…</option>
+                        <option th:each="c : ${categories}" th:value="${c}" th:text="${c.label}">Lunch</option>
+                    </select>
+                    <span class="field-error" th:errors="*{category}"></span>
+                </label>
+            </div>
+            <label>Short description
+                <input type="text" th:field="*{description}" maxlength="500">
+                <span class="field-error" th:errors="*{description}"></span>
+            </label>
+            <div class="grid-3">
+                <label>Servings (adult portions) *
+                    <input type="number" min="1" max="100" th:field="*{servings}" required>
+                    <span class="field-error" th:errors="*{servings}"></span>
+                </label>
+                <label>Active time (minutes)
+                    <input type="number" min="0" th:field="*{activeMinutes}">
+                    <span class="field-error" th:errors="*{activeMinutes}"></span>
+                </label>
+                <label>Total time (minutes)
+                    <input type="number" min="0" th:field="*{totalMinutes}">
+                    <span class="field-error" th:errors="*{totalMinutes}"></span>
+                </label>
+            </div>
+            <label class="check"><input type="checkbox" th:field="*{needsPrep}" data-toggle="#prep-notes"> Needs preparation in advance</label>
+            <label id="prep-notes">What needs to be prepared?
+                <input type="text" th:field="*{prepNotes}" maxlength="500" placeholder="e.g. soak the beans overnight">
+                <span class="field-error" th:errors="*{prepNotes}"></span>
+            </label>
+            <label>Utensils needed
+                <input type="text" th:field="*{utensils}" maxlength="500" placeholder="e.g. large pot, hand blender">
+                <span class="field-error" th:errors="*{utensils}"></span>
+            </label>
+        </section>
+
+        <section class="card">
+            <h2>Ingredients</h2>
+            <p class="small muted">Quantities are for all the servings above, in each ingredient's unit.
+                Missing an ingredient? <a th:href="@{/ingredients/new}" target="_blank">Add it</a>, then reload this page.</p>
+            <div class="table-wrap">
+                <table class="table compact" id="ingredient-rows">
+                    <thead><tr><th>Ingredient</th><th class="num">Quantity</th><th>Unit</th><th>Note</th><th></th></tr></thead>
+                    <tbody>
+                    <tr th:each="row, st : *{ingredients}" class="ingredient-row">
+                        <td>
+                            <select th:field="*{ingredients[__${st.index}__].ingredientId}" class="ingredient-select" aria-label="Ingredient">
+                                <option value="">—</option>
+                                <option th:each="i : ${allIngredients}" th:value="${i.id}" th:text="${i.name} + (${i.brand} != null ? ' (' + ${i.brand} + ')' : '')"
+                                        th:attr="data-unit=${i.unit.label}">Oats</option>
+                            </select>
+                            <span class="field-error" th:errors="*{ingredients[__${st.index}__].ingredientId}"></span>
+                        </td>
+                        <td class="num">
+                            <input type="number" step="0.01" min="0" th:field="*{ingredients[__${st.index}__].quantity}" class="qty-input" aria-label="Quantity">
+                            <span class="field-error" th:errors="*{ingredients[__${st.index}__].quantity}"></span>
+                        </td>
+                        <td class="unit-cell muted">—</td>
+                        <td><input type="text" maxlength="150" th:field="*{ingredients[__${st.index}__].note}" placeholder="e.g. chopped" aria-label="Note"></td>
+                        <td><button type="button" class="btn btn-small btn-danger-ghost remove-row" aria-label="Clear row">✕</button></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button type="button" class="btn btn-ghost" id="add-row">+ Add another ingredient</button>
+        </section>
+
+        <section class="card">
+            <h2>Steps</h2>
+            <label>Steps to follow
+                <textarea th:field="*{steps}" rows="10" placeholder="1. ...&#10;2. ..."></textarea>
+                <span class="field-error" th:errors="*{steps}"></span>
+            </label>
+        </section>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Save recipe</button>
+            <a class="btn btn-ghost" th:href="${recipeId == null} ? @{/recipes} : @{/recipes/{id}(id=${recipeId})}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

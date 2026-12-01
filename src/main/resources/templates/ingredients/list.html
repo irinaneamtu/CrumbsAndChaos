@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Ingredients')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('ingredients')}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-head">
+        <h1>Ingredients</h1>
+        <div class="actions">
+            <a class="btn btn-ghost" th:href="@{/stores}">Manage stores</a>
+            <a class="btn btn-primary" th:href="@{/ingredients/new}">+ Add ingredient</a>
+        </div>
+    </div>
+
+    <form class="filters" th:action="@{/ingredients}" method="get">
+        <input type="search" name="q" th:value="${q}" placeholder="Search name or brand" aria-label="Search">
+        <select name="category" aria-label="Category" onchange="this.form.submit()">
+            <option value="">All categories</option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="${c.label}" th:selected="${c == category}">Protein</option>
+        </select>
+        <button type="submit" class="btn btn-ghost">Search</button>
+    </form>
+
+    <p class="empty" th:if="${#lists.isEmpty(ingredients)}">No ingredients yet. <a th:href="@{/ingredients/new}">Add the first one</a>.</p>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(ingredients)}">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Name</th><th>Category</th><th>Brand</th><th class="num">Package</th>
+                <th class="num">Price</th><th>Stores</th><th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="i : ${ingredients}">
+                <td>
+                    <strong th:text="${i.name}">Chicken breast</strong>
+                    <div class="small muted" th:if="${i.notes}" th:text="${i.notes}">notes</div>
+                </td>
+                <td><span class="badge" th:classappend="${'cat-' + i.category.name().toLowerCase()}" th:text="${i.category.label}">Protein</span></td>
+                <td th:text="${i.brand} ?: '—'">—</td>
+                <td class="num" th:text="${@fmt.qty(i.packageSize)} + ' ' + ${i.unit.label}">500 g</td>
+                <td class="num" th:text="${i.price != null} ? ${@fmt.money(i.price)} + ' ' + ${currency} : '—'">5.99 RON</td>
+                <td>
+                    <span class="chip" th:each="s : ${i.sortedStores}" th:text="${s.name}">Lidl</span>
+                    <span class="muted" th:if="${#lists.isEmpty(i.sortedStores)}">—</span>
+                </td>
+                <td class="row-actions">
+                    <a class="btn btn-small" th:href="@{/ingredients/{id}/edit(id=${i.id})}">Edit</a>
+                    <form th:action="@{/ingredients/{id}/delete(id=${i.id})}" method="post" class="inline"
+                          data-confirm="Delete this ingredient?">
+                        <button type="submit" class="btn btn-small btn-danger-ghost">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

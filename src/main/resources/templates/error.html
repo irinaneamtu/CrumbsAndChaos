@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Oops')}"></head>
+<body class="landing">
+<main class="landing-grid single">
+    <section class="card login-card center">
+        <p class="big-emoji" aria-hidden="true">🍳</p>
+        <h1 class="h2" th:text="${status == 404} ? 'Page not found' : 'Something went wrong'">Something went wrong</h1>
+        <p class="muted" th:text="${status == 404} ? 'This page does not exist, or it belongs to someone else.' : 'Please try again. If it keeps happening, check the application logs.'">
+            Please try again.
+        </p>
+        <a class="btn btn-primary" th:href="@{/dashboard}">Back to the dashboard</a>
+    </section>
+</main>
+</body>
+</html>

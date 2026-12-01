@@ -1,0 +1,6 @@
+target/
+infra/
+.git/
+.github/
+.idea/
+*.md

@@ -1,8 +1,0 @@
-wc5thpiejdov5wxq_high = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.uk-london-1.oraclecloud.com))(connect_data=(service_name=gc23653da01dbbe_wc5thpiejdov5wxq_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
-
-wc5thpiejdov5wxq_low = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.uk-london-1.oraclecloud.com))(connect_data=(service_name=gc23653da01dbbe_wc5thpiejdov5wxq_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
-
-wc5thpiejdov5wxq_medium = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.uk-london-1.oraclecloud.com))(connect_data=(service_name=gc23653da01dbbe_wc5thpiejdov5wxq_medium.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
-
-
-

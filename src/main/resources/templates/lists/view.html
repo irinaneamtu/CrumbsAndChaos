@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head(${list.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('lists')}"></header>
+<main class="container narrow">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <p class="no-print"><a th:href="@{/lists}">← Shopping lists</a></p>
+    <div class="page-head">
+        <div>
+            <h1 th:text="${list.name}">Groceries</h1>
+            <p class="muted">
+                🏪 <strong th:text="${list.store != null} ? ${list.store.name} : 'No store'">Lidl</strong> ·
+                meals from <span th:text="${#temporals.format(list.startDate, 'd MMM')} + ' to ' + ${#temporals.format(list.endDate, 'd MMM yyyy')}">1 to 7 Dec</span>
+            </p>
+            <p class="small muted" th:if="${list.notes}" th:text="${list.notes}">notes</p>
+        </div>
+        <div class="actions no-print">
+            <button type="button" class="btn btn-ghost" onclick="window.print()">Print</button>
+            <form th:action="@{/lists/{id}/delete(id=${list.id})}" method="post" class="inline" data-confirm="Delete this list?">
+                <button type="submit" class="btn btn-danger-ghost">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <dl class="facts">
+        <div><dt>Items</dt><dd th:text="${#lists.size(list.items)}">12</dd></div>
+        <div><dt>Bought</dt><dd th:text="${list.checkedCount}">0</dd></div>
+        <div><dt>Estimated total</dt><dd th:text="'≈ ' + ${@fmt.money(list.estimatedTotal)} + ' ' + ${currency}">120 RON</dd></div>
+    </dl>
+
+    <p class="empty" th:if="${#lists.isEmpty(list.items)}">This list is empty. Nothing was planned in the calendar for those days.</p>
+
+    <section class="card" th:each="group : ${list.itemsByCategory}">
+        <h2 class="h3" th:text="${group.key}">Protein</h2>
+        <ul class="shopping-items">
+            <li th:each="item : ${group.value}" th:id="'item-' + ${item.id}" th:classappend="${item.checked} ? 'done'">
+                <form th:action="@{/lists/{id}/items/{itemId}/toggle(id=${list.id},itemId=${item.id})}" method="post" class="inline">
+                    <button type="submit" class="tick" th:aria-pressed="${item.checked}"
+                            th:aria-label="${item.checked} ? 'Mark as not bought' : 'Mark as bought'"
+                            th:text="${item.checked} ? '✓' : ''"></button>
+                </form>
+                <span class="item-name">
+                    <strong th:text="${item.name}">Chicken breast</strong>
+                    <span class="warn-chip" th:unless="${item.availableInStore}"
+                          th:title="'Not marked as sold at ' + ${list.store != null ? list.store.name : 'this store'}">not at this store</span>
+                </span>
+                <span class="item-qty">
+                    <span th:text="${@fmt.qty(item.quantity)} + ' ' + ${item.unit.label}">600 g</span>
+                    <small class="muted" th:if="${item.packages != null}" th:text="'(' + ${item.packages} + (${item.packages == 1} ? ' package' : ' packages') + ')'">(1 package)</small>
+                </span>
+                <span class="item-cost muted" th:text="${item.estimatedCost != null} ? ${@fmt.money(item.estimatedCost)} + ' ' + ${currency} : ''">32.99 RON</span>
+            </li>
+        </ul>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

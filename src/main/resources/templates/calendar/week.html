@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Calendar')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('calendar')}"></header>
+<main class="container wide">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-head">
+        <h1>Calendar</h1>
+        <div class="actions">
+            <a class="btn btn-ghost" th:href="@{/calendar(date=${prevWeek})}">‹ Previous week</a>
+            <a class="btn btn-ghost" th:href="@{/calendar}">This week</a>
+            <a class="btn btn-ghost" th:href="@{/calendar(date=${nextWeek})}">Next week ›</a>
+        </div>
+    </div>
+    <p class="muted">
+        Week of <strong th:text="${#temporals.format(days[0], 'd MMMM')} + ' – ' + ${#temporals.format(days[6], 'd MMMM yyyy')}">1 – 7 December</strong>.
+        Click a day to plan who eats what.
+    </p>
+
+    <div class="table-wrap">
+        <table class="table week">
+            <thead>
+            <tr>
+                <th></th>
+                <th th:each="d : ${days}" th:classappend="${d == today} ? 'today'">
+                    <a th:href="@{/calendar/day/{date}(date=${d})}">
+                        <span th:text="${#temporals.format(d, 'EEE')}">Mon</span>
+                        <span class="day-num" th:text="${#temporals.format(d, 'd MMM')}">1 Dec</span>
+                    </a>
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${rows}">
+                <th scope="row"><span class="slot-dot" th:classappend="${'slot-' + row.slot.name().toLowerCase()}"></span> <span th:text="${row.slot.label}">Breakfast</span></th>
+                <td th:each="cell, st : ${row.cells}" th:classappend="${days[st.index] == today} ? 'today'">
+                    <a class="cell-link" th:href="@{/calendar/day/{date}(date=${days[st.index]})} + '#' + ${row.slot.name()}">
+                        <span class="plan-item" th:each="g : ${cell}">
+                            <strong th:text="${g.recipeName}">Soup</strong>
+                            <small class="muted" th:text="${g.membersText}">Ana, Mihai</small>
+                        </span>
+                        <span class="add-hint" th:if="${#lists.isEmpty(cell)}">+</span>
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

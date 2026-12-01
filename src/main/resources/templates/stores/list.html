@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Stores')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('ingredients')}"></header>
+<main class="container narrow">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <p><a th:href="@{/ingredients}">← Ingredients</a></p>
+    <h1>Stores</h1>
+    <p class="muted">The shops you buy from. Mark on each ingredient where it's available, and pick a store for every shopping list.</p>
+
+    <form class="card inline-form" th:action="@{/stores}" method="post">
+        <input type="text" name="name" placeholder="Store name, e.g. Lidl" required maxlength="100" aria-label="Store name">
+        <input type="text" name="notes" placeholder="Notes (optional)" maxlength="255" aria-label="Notes">
+        <button type="submit" class="btn btn-primary">Add store</button>
+    </form>
+
+    <p class="empty" th:if="${#lists.isEmpty(stores)}">No stores yet.</p>
+    <ul class="plain-list card" th:unless="${#lists.isEmpty(stores)}">
+        <li th:each="s : ${stores}">
+            <span><strong th:text="${s.name}">Lidl</strong> <span class="muted small" th:if="${s.notes}" th:text="'· ' + ${s.notes}"></span></span>
+            <form th:action="@{/stores/{id}/delete(id=${s.id})}" method="post" class="inline"
+                  data-confirm="Delete this store? Ingredients stay, they are just no longer marked as sold there.">
+                <button type="submit" class="btn btn-small btn-danger-ghost">Delete</button>
+            </form>
+        </li>
+    </ul>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head(${#temporals.format(date, 'EEEE d MMMM')})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('calendar')}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <p><a th:href="@{/calendar(date=${date})}">← Week view</a></p>
+    <div class="page-head">
+        <h1>
+            <span th:text="${#temporals.format(date, 'EEEE, d MMMM yyyy')}">Monday, 1 December 2026</span>
+            <span class="badge" th:if="${date == today}">Today</span>
+        </h1>
+        <div class="actions">
+            <a class="btn btn-ghost" th:href="@{/calendar/day/{d}(d=${date.minusDays(1)})}">‹ Previous day</a>
+            <a class="btn btn-ghost" th:href="@{/calendar/day/{d}(d=${date.plusDays(1)})}">Next day ›</a>
+        </div>
+    </div>
+
+    <div class="flash flash-warn" th:if="${#lists.isEmpty(members)}">
+        Add your <a th:href="@{/family}">family members</a> first, then plan their meals here.
+    </div>
+    <div class="flash flash-warn" th:unless="${hasRecipes}">
+        You have no recipes yet. <a th:href="@{/recipes/new}">Add a recipe</a> first.
+    </div>
+
+    <section class="card slot-card" th:each="slot : ${slots}" th:id="${slot.name()}">
+        <h2><span class="slot-dot" th:classappend="${'slot-' + slot.name().toLowerCase()}"></span> <span th:text="${slot.label}">Breakfast</span></h2>
+
+        <ul class="plain-list" th:unless="${#lists.isEmpty(entriesBySlot.get(slot))}">
+            <li th:each="e : ${entriesBySlot.get(slot)}">
+                <span>
+                    <span class="avatar" th:classappend="${e.member.memberType.name() == 'CHILD'} ? 'avatar-child'" th:text="${#strings.substring(e.member.name, 0, 1)}">A</span>
+                    <strong th:text="${e.member.name}">Ana</strong>:
+                    <a th:href="@{/recipes/{id}(id=${e.recipe.id})}" th:text="${e.recipe.name}">Soup</a>
+                    <span class="prep-flag" th:if="${e.recipe.needsPrep}" th:title="${e.recipe.prepNotes}">Needs prep</span>
+                    <span class="small muted" th:if="${e.notes}" th:text="'· ' + ${e.notes}"></span>
+                </span>
+                <form th:action="@{/calendar/entries/{id}/delete(id=${e.id})}" method="post" class="inline">
+                    <button type="submit" class="btn btn-small btn-danger-ghost" aria-label="Remove">Remove</button>
+                </form>
+            </li>
+        </ul>
+        <p class="small muted" th:if="${#lists.isEmpty(entriesBySlot.get(slot))}">Nothing planned yet.</p>
+
+        <form class="add-meal" th:action="@{/calendar/day/{d}/entries(d=${date})}" method="post"
+              th:if="${!#lists.isEmpty(members)}">
+            <input type="hidden" name="slot" th:value="${slot}">
+            <select name="recipeId" required aria-label="Recipe">
+                <option value="">Choose a recipe…</option>
+                <optgroup th:label="'Suggested: ' + ${slot.suggestedCategory.label}">
+                    <option th:each="r : ${recipesByCategory.get(slot.suggestedCategory)}" th:value="${r.id}" th:text="${r.name}">Oats</option>
+                </optgroup>
+                <th:block th:each="c : ${recipesByCategory.keySet()}">
+                    <optgroup th:if="${c != slot.suggestedCategory and !#lists.isEmpty(recipesByCategory.get(c))}" th:label="${c.label}">
+                        <option th:each="r : ${recipesByCategory.get(c)}" th:value="${r.id}" th:text="${r.name}">Soup</option>
+                    </optgroup>
+                </th:block>
+            </select>
+            <div class="checks">
+                <label class="check" th:each="m : ${members}">
+                    <input type="checkbox" name="memberIds" th:value="${m.id}" checked> <span th:text="${m.name}">Ana</span>
+                </label>
+            </div>
+            <input type="text" name="notes" maxlength="255" placeholder="Note (optional)" aria-label="Note">
+            <button type="submit" class="btn btn-primary btn-small">Add</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Copy this day</h2>
+        <form class="inline-form" th:action="@{/calendar/day/{d}/copy(d=${date})}" method="post">
+            <label>Copy all meals of this day to
+                <input type="date" name="targetDate" th:value="${date.plusDays(1)}" required>
+            </label>
+            <button type="submit" class="btn btn-ghost">Copy</button>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

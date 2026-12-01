@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Family')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('family')}"></header>
+<main class="container narrow">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-head">
+        <h1>Family</h1>
+        <div class="actions"><a class="btn btn-primary" th:href="@{/family/new}">+ Add family member</a></div>
+    </div>
+    <p class="muted">Adults eat one portion, children half a portion. Shopping lists use this to work out quantities.</p>
+
+    <p class="empty" th:if="${#lists.isEmpty(members)}">No family members yet. <a th:href="@{/family/new}">Add the first one</a>.</p>
+    <ul class="plain-list card" th:unless="${#lists.isEmpty(members)}">
+        <li th:each="m : ${members}">
+            <span>
+                <span class="avatar" th:classappend="${m.memberType.name() == 'CHILD'} ? 'avatar-child'" th:text="${#strings.substring(m.name, 0, 1)}">A</span>
+                <strong th:text="${m.name}">Ana</strong>
+                <span class="badge" th:text="${m.memberType.label} + ' · ' + ${@fmt.qty(m.portionFactor)} + ' portion'">Adult · 1 portion</span>
+                <span class="small muted" th:if="${m.age != null}" th:text="${m.age} + ' years'">7 years</span>
+                <div class="small muted" th:if="${m.notes}" th:text="${m.notes}">notes</div>
+            </span>
+            <span class="row-actions">
+                <a class="btn btn-small" th:href="@{/family/{id}/edit(id=${m.id})}">Edit</a>
+                <form th:action="@{/family/{id}/delete(id=${m.id})}" method="post" class="inline"
+                      data-confirm="Remove this family member? Their calendar entries are removed too.">
+                    <button type="submit" class="btn btn-small btn-danger-ghost">Remove</button>
+                </form>
+            </span>
+        </li>
+    </ul>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

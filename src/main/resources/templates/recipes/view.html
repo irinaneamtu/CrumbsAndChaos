@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head(${recipe.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('recipes')}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <p><a th:href="@{/recipes}">← Recipes</a></p>
+    <div class="page-head">
+        <div>
+            <span class="badge" th:classappend="${'rcat-' + recipe.category.name().toLowerCase()}" th:text="${recipe.category.label}">Lunch</span>
+            <h1 th:text="${recipe.name}">Red lentil soup</h1>
+            <p class="lead" th:if="${recipe.description}" th:text="${recipe.description}">desc</p>
+        </div>
+        <div class="actions">
+            <a class="btn btn-ghost" th:href="@{/recipes/{id}/edit(id=${recipe.id})}">Edit</a>
+            <form th:action="@{/recipes/{id}/delete(id=${recipe.id})}" method="post" class="inline"
+                  data-confirm="Delete this recipe? It will also be removed from the calendar.">
+                <button type="submit" class="btn btn-danger-ghost">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <dl class="facts">
+        <div><dt>Servings</dt><dd th:text="${recipe.servings}">4</dd></div>
+        <div><dt>Active time</dt><dd th:text="${recipe.activeMinutes != null} ? ${@fmt.minutes(recipe.activeMinutes)} : '—'">20 min</dd></div>
+        <div><dt>Total time</dt><dd th:text="${recipe.totalMinutes != null} ? ${@fmt.minutes(recipe.totalMinutes)} : '—'">50 min</dd></div>
+        <div><dt>Needs prep</dt><dd th:text="${recipe.needsPrep} ? 'Yes' : 'No'">No</dd></div>
+        <div><dt>Cost per serving</dt><dd th:text="'≈ ' + ${@fmt.money(recipe.estimatedCostPerServing)} + ' ' + ${currency}">5 RON</dd></div>
+    </dl>
+
+    <div class="flash flash-warn" th:if="${recipe.needsPrep}">
+        <strong>Prep ahead:</strong> <span th:text="${recipe.prepNotes} ?: 'This recipe needs some preparation in advance.'">soak beans</span>
+    </div>
+
+    <div class="grid-2 align-start">
+        <section class="card">
+            <h2>Ingredients</h2>
+            <p class="small muted">For <span th:text="${recipe.servings}">4</span> adult servings.</p>
+            <ul class="ingredient-list">
+                <li th:each="ri : ${recipe.ingredients}">
+                    <span class="qty" th:text="${@fmt.qty(ri.quantity)} + ' ' + ${ri.ingredient.unit.label}">400 g</span>
+                    <span th:text="${ri.ingredient.name}">Red lentils</span>
+                    <span class="muted small" th:if="${ri.note}" th:text="'(' + ${ri.note} + ')'"></span>
+                </li>
+            </ul>
+            <p class="muted" th:if="${#lists.isEmpty(recipe.ingredients)}">No ingredients yet.</p>
+            <th:block th:if="${recipe.utensils}">
+                <h3>Utensils</h3>
+                <p th:text="${recipe.utensils}">Pot</p>
+            </th:block>
+        </section>
+        <section class="card">
+            <h2>Steps</h2>
+            <div class="steps" th:text="${recipe.steps} ?: 'No steps written yet.'">1. Cook.</div>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
