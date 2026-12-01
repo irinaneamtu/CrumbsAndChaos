@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('dashboard')}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <h1>Hello, <span th:text="${currentUser.displayName}">there</span>!</h1>
+
+    <nav class="tiles" aria-label="Sections">
+        <a class="tile" th:href="@{/ingredients}"><span class="tile-icon" aria-hidden="true">🥕</span><span><strong>Ingredients</strong><small>Add and edit what you cook with</small></span></a>
+        <a class="tile" th:href="@{/recipes}"><span class="tile-icon" aria-hidden="true">📖</span><span><strong>Recipes</strong><small>Build recipes from your ingredients</small></span></a>
+        <a class="tile" th:href="@{/family}"><span class="tile-icon" aria-hidden="true">👨‍👩‍👧‍👦</span><span><strong>Family</strong><small>Who's eating, adults and kids</small></span></a>
+        <a class="tile" th:href="@{/calendar}"><span class="tile-icon" aria-hidden="true">📅</span><span><strong>Calendar</strong><small>Plan meals per day and person</small></span></a>
+        <a class="tile" th:href="@{/lists}"><span class="tile-icon" aria-hidden="true">🛒</span><span><strong>Lists</strong><small>Shopping lists from your plan</small></span></a>
+    </nav>
+
+    <section class="card">
+        <div class="calendar-head">
+            <a class="btn btn-ghost" th:href="@{/dashboard(month=${prevMonth})}" aria-label="Previous month">‹</a>
+            <h2 th:text="${#temporals.format(month.atDay(1), 'MMMM yyyy')}">December 2026</h2>
+            <a class="btn btn-ghost" th:href="@{/dashboard(month=${nextMonth})}" aria-label="Next month">›</a>
+        </div>
+        <div class="month">
+            <div class="month-dow">Mon</div><div class="month-dow">Tue</div><div class="month-dow">Wed</div>
+            <div class="month-dow">Thu</div><div class="month-dow">Fri</div><div class="month-dow">Sat</div>
+            <div class="month-dow">Sun</div>
+            <th:block th:each="week : ${weeks}">
+                <a th:each="d : ${week}" class="month-day"
+                   th:href="@{/calendar/day/{date}(date=${d})}"
+                   th:classappend="${(d.month != month.month ? 'other-month ' : '') + (d == today ? 'today' : '')}">
+                    <span class="month-num" th:text="${d.dayOfMonth}">1</span>
+                    <th:block th:if="${plan.containsKey(d)}">
+                        <span class="month-meal" th:each="s : ${plan.get(d)}">
+                            <span class="slot-dot" th:classappend="${'slot-' + s.slot.name().toLowerCase()}" th:title="${s.slot.label}"></span>
+                            <span th:text="${s.recipes[0].recipeName} + (${#lists.size(s.recipes) > 1} ? ' +' + (${#lists.size(s.recipes)} - 1) : '')">Soup</span>
+                        </span>
+                    </th:block>
+                </a>
+            </th:block>
+        </div>
+        <p class="legend small muted">
+            <span th:each="s : ${slots}"><span class="slot-dot" th:classappend="${'slot-' + s.name().toLowerCase()}"></span> <span th:text="${s.label}">Breakfast</span></span>
+        </p>
+        <p class="small muted">Click a day to plan its meals.</p>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

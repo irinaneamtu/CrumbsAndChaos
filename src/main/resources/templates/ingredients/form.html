@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head(${ingredientId == null} ? 'Add ingredient' : 'Edit ingredient')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('ingredients')}"></header>
+<main class="container narrow">
+    <p><a th:href="@{/ingredients}">← Ingredients</a></p>
+    <h1 th:text="${ingredientId == null} ? 'Add ingredient' : 'Edit ingredient'">Add ingredient</h1>
+
+    <form class="card stack" method="post" novalidate th:object="${form}"
+          th:action="${ingredientId == null} ? @{/ingredients} : @{/ingredients/{id}(id=${ingredientId})}">
+        <div class="grid-2">
+            <label>Name *
+                <input type="text" th:field="*{name}" required maxlength="100">
+                <span class="field-error" th:errors="*{name}"></span>
+            </label>
+            <label>Category *
+                <select th:field="*{category}" required>
+                    <option value="">Choose…</option>
+                    <option th:each="c : ${categories}" th:value="${c}" th:text="${c.label}">Protein</option>
+                </select>
+                <span class="field-error" th:errors="*{category}"></span>
+            </label>
+        </div>
+        <label>Brand <span class="muted">(optional)</span>
+            <input type="text" th:field="*{brand}" maxlength="100">
+            <span class="field-error" th:errors="*{brand}"></span>
+        </label>
+
+        <fieldset>
+            <legend>Package and price</legend>
+            <p class="small muted">Example: a 500 g bag that costs 5.99 → unit <em>g</em>, package size <em>500</em>, price <em>5.99</em>.
+                Recipes use the same unit.</p>
+            <div class="grid-3">
+                <label>Unit of measure *
+                    <select th:field="*{unit}">
+                        <option th:each="u : ${units}" th:value="${u}" th:text="${u.label}">g</option>
+                    </select>
+                </label>
+                <label>Package size *
+                    <input type="number" step="0.01" min="0.01" th:field="*{packageSize}" required>
+                    <span class="field-error" th:errors="*{packageSize}"></span>
+                </label>
+                <label>Price (<span th:text="${currency}">RON</span>)
+                    <input type="number" step="0.01" min="0" th:field="*{price}">
+                    <span class="field-error" th:errors="*{price}"></span>
+                </label>
+            </div>
+            <label>Calories per 100 g / 100 ml <span class="muted">(optional)</span>
+                <input type="number" step="0.1" min="0" th:field="*{caloriesPer100}">
+                <span class="field-error" th:errors="*{caloriesPer100}"></span>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Available in</legend>
+            <p class="small muted" th:if="${#lists.isEmpty(stores)}">You have no stores yet. <a th:href="@{/stores}">Add stores</a> first.</p>
+            <div class="checks">
+                <label class="check" th:each="s : ${stores}">
+                    <input type="checkbox" th:field="*{storeIds}" th:value="${s.id}"> <span th:text="${s.name}">Lidl</span>
+                </label>
+            </div>
+        </fieldset>
+
+        <label>Notes
+            <textarea th:field="*{notes}" rows="2" maxlength="500"></textarea>
+            <span class="field-error" th:errors="*{notes}"></span>
+        </label>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a class="btn btn-ghost" th:href="@{/ingredients}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

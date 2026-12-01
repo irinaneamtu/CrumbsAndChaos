@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Welcome')}"></head>
+<body class="landing">
+<main class="landing-grid">
+    <section class="landing-text">
+        <p class="eyebrow"><span aria-hidden="true">🥐</span> Crumbs and Chaos</p>
+        <h1>Family meals, planned.<br>Shopping, sorted.</h1>
+        <p class="lead">
+            Crumbs and Chaos keeps your ingredients, recipes and family in one place.
+            Plan breakfast, snacks, lunch and dinner for everyone on a calendar, and turn the plan
+            into a shopping list for the store you're going to, with quantities already worked out.
+        </p>
+        <ul class="feature-list">
+            <li><strong>Ingredients</strong> with categories, brands, stores and prices</li>
+            <li><strong>Recipes</strong> with steps, timings, utensils and servings</li>
+            <li><strong>Family</strong> members, where kids count as half a portion</li>
+            <li><strong>Calendar</strong> for five meals a day, per person</li>
+            <li><strong>Shopping lists</strong> generated from the calendar</li>
+        </ul>
+    </section>
+
+    <section class="card login-card" aria-labelledby="login-title">
+        <h2 id="login-title">Log in</h2>
+        <div class="flash flash-error" th:if="${param.error}" role="alert">Wrong username or password.</div>
+        <div class="flash flash-ok" th:if="${param.logout}" role="status">You have been logged out.</div>
+        <div class="flash flash-ok" th:if="${message}" th:text="${message}" role="status">Account created.</div>
+        <form th:action="@{/login}" method="post" class="stack">
+            <label>Username
+                <input type="text" name="username" autocomplete="username" required autofocus>
+            </label>
+            <label>Password
+                <input type="password" name="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        </form>
+        <p class="muted small" th:if="${registrationEnabled}">
+            New here? <a th:href="@{/register}">Create an account</a>
+        </p>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

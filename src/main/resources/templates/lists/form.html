@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('New shopping list')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('lists')}"></header>
+<main class="container narrow">
+    <p><a th:href="@{/lists}">← Shopping lists</a></p>
+    <h1>New shopping list</h1>
+    <p class="muted">The list adds up the ingredients of every meal planned in the calendar for the days and
+        family members you pick. Children count as half a portion.</p>
+
+    <form class="card stack" th:action="@{/lists}" th:object="${form}" method="post" novalidate>
+        <label>Name *
+            <input type="text" th:field="*{name}" required maxlength="150">
+            <span class="field-error" th:errors="*{name}"></span>
+        </label>
+        <label>Store you want to buy from *
+            <select th:field="*{storeId}" required>
+                <option value="">Choose…</option>
+                <option th:each="s : ${stores}" th:value="${s.id}" th:text="${s.name}">Lidl</option>
+            </select>
+            <span class="field-error" th:errors="*{storeId}"></span>
+            <span class="small muted" th:if="${#lists.isEmpty(stores)}">No stores yet. <a th:href="@{/stores}">Add one</a>.</span>
+        </label>
+        <div class="grid-2">
+            <label>From *
+                <input type="date" th:field="*{startDate}" required>
+                <span class="field-error" th:errors="*{startDate}"></span>
+            </label>
+            <label>To *
+                <input type="date" th:field="*{endDate}" required>
+                <span class="field-error" th:errors="*{endDate}"></span>
+            </label>
+        </div>
+        <fieldset>
+            <legend>Shop for</legend>
+            <div class="checks">
+                <label class="check" th:each="m : ${members}">
+                    <input type="checkbox" th:field="*{memberIds}" th:value="${m.id}"> <span th:text="${m.name}">Ana</span>
+                </label>
+            </div>
+            <span class="field-error" th:errors="*{memberIds}"></span>
+        </fieldset>
+        <label>Notes
+            <textarea th:field="*{notes}" rows="2" maxlength="500"></textarea>
+        </label>
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Create list</button>
+            <a class="btn btn-ghost" th:href="@{/lists}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

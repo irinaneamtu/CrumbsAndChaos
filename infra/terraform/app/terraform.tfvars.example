@@ -1,0 +1,6 @@
+# Copy this file to terraform.tfvars and fill in your values.
+project_id = "your-gcp-project-id"
+region     = "europe-west1"
+
+# Do NOT write the DB password here. Pass it from the crumbsdb outputs instead:
+#   export TF_VAR_db_password="$(terraform -chdir=../crumbsdb output -raw db_password)"

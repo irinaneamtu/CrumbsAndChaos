@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Crumbs and Chaos'">Crumbs and Chaos</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+
+<body>
+<header th:fragment="nav(active)" class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" th:href="@{/dashboard}"><span class="brand-mark" aria-hidden="true">🥐</span> Crumbs and Chaos</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+        <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">☰</label>
+        <nav class="nav">
+            <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+            <a th:href="@{/ingredients}" th:classappend="${active == 'ingredients'} ? 'active'">Ingredients</a>
+            <a th:href="@{/recipes}" th:classappend="${active == 'recipes'} ? 'active'">Recipes</a>
+            <a th:href="@{/family}" th:classappend="${active == 'family'} ? 'active'">Family</a>
+            <a th:href="@{/calendar}" th:classappend="${active == 'calendar'} ? 'active'">Calendar</a>
+            <a th:href="@{/lists}" th:classappend="${active == 'lists'} ? 'active'">Lists</a>
+            <span class="nav-spacer"></span>
+            <a th:href="@{/account}" th:classappend="${active == 'account'} ? 'active'"
+               th:text="${currentUser != null} ? ${currentUser.displayName} : 'Account'">Account</a>
+            <form th:action="@{/logout}" method="post" class="inline">
+                <button type="submit" class="link-button">Log out</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="flash">
+    <div class="flash flash-ok" th:if="${message}" th:text="${message}" role="status">Saved.</div>
+    <div class="flash flash-error" th:if="${error}" th:text="${error}" role="alert">Something went wrong.</div>
+</div>
+
+<footer th:fragment="footer" class="footer">
+    Crumbs and Chaos · plan the meals, shop once, keep the chaos for the kitchen.
+</footer>
+</body>
+</html>

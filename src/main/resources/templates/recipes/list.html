@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Recipes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('recipes')}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-head">
+        <h1>Recipes</h1>
+        <div class="actions"><a class="btn btn-primary" th:href="@{/recipes/new}">+ Add recipe</a></div>
+    </div>
+
+    <form class="filters" th:action="@{/recipes}" method="get">
+        <input type="search" name="q" th:value="${q}" placeholder="Search recipes" aria-label="Search">
+        <select name="category" aria-label="Category" onchange="this.form.submit()">
+            <option value="">All categories</option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="${c.label}" th:selected="${c == category}">Lunch</option>
+        </select>
+        <button type="submit" class="btn btn-ghost">Search</button>
+    </form>
+
+    <p class="empty" th:if="${#lists.isEmpty(recipes)}">No recipes found. <a th:href="@{/recipes/new}">Add a recipe</a>.</p>
+
+    <div class="cards">
+        <a class="card recipe-card" th:each="r : ${recipes}" th:href="@{/recipes/{id}(id=${r.id})}">
+            <span class="badge" th:classappend="${'rcat-' + r.category.name().toLowerCase()}" th:text="${r.category.label}">Lunch</span>
+            <h2 class="h3" th:text="${r.name}">Red lentil soup</h2>
+            <p class="small muted" th:if="${r.description}" th:text="${r.description}">desc</p>
+            <p class="meta small">
+                <span th:if="${r.totalMinutes}">⏱ <span th:text="${@fmt.minutes(r.totalMinutes)}">50 min</span></span>
+                <span>🍽 <span th:text="${r.servings}">4</span> servings</span>
+                <span th:if="${r.needsPrep}" class="prep-flag">Needs prep</span>
+            </p>
+        </a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

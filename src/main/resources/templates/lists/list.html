@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Shopping lists')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('lists')}"></header>
+<main class="container narrow">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-head">
+        <h1>Shopping lists</h1>
+        <div class="actions"><a class="btn btn-primary" th:href="@{/lists/new}">+ New list from calendar</a></div>
+    </div>
+    <p class="muted">Newest first.</p>
+
+    <p class="empty" th:if="${#lists.isEmpty(lists)}">No shopping lists yet. Plan some meals in the <a th:href="@{/calendar}">calendar</a>, then create a list.</p>
+    <ul class="plain-list card" th:unless="${#lists.isEmpty(lists)}">
+        <li th:each="l : ${lists}">
+            <a class="list-link" th:href="@{/lists/{id}(id=${l.id})}">
+                <strong th:text="${l.name}">Groceries</strong>
+                <span class="small muted">
+                    <span th:text="${l.store != null} ? ${l.store.name} : 'No store'">Lidl</span> ·
+                    <span th:text="${#temporals.format(l.startDate, 'd MMM')} + ' – ' + ${#temporals.format(l.endDate, 'd MMM yyyy')}">1 – 7 Dec</span> ·
+                    <span th:text="${l.checkedCount} + '/' + ${#lists.size(l.items)} + ' bought'">0/12 bought</span>
+                </span>
+            </a>
+            <span class="small muted" th:text="'Created ' + ${#temporals.format(l.createdAt, 'd MMM yyyy, HH:mm')}">Created</span>
+        </li>
+    </ul>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

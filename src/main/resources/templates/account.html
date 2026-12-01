@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Account')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('account')}"></header>
+<main class="container narrow">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <h1>Account</h1>
+    <p class="muted">Logged in as <strong th:text="${currentUser.username}">demo</strong>.</p>
+    <section class="card">
+        <h2>Change password</h2>
+        <form th:action="@{/account/password}" th:object="${form}" method="post" class="stack" novalidate>
+            <label>Current password
+                <input type="password" th:field="*{currentPassword}" autocomplete="current-password" required>
+                <span class="field-error" th:errors="*{currentPassword}"></span>
+            </label>
+            <label>New password
+                <input type="password" th:field="*{newPassword}" autocomplete="new-password" required>
+                <span class="field-error" th:errors="*{newPassword}"></span>
+            </label>
+            <label>Repeat new password
+                <input type="password" th:field="*{confirmPassword}" autocomplete="new-password" required>
+                <span class="field-error" th:errors="*{confirmPassword}"></span>
+            </label>
+            <div><button type="submit" class="btn btn-primary">Change password</button></div>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

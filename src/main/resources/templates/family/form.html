@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head(${memberId == null} ? 'Add family member' : 'Edit family member')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('family')}"></header>
+<main class="container narrow">
+    <p><a th:href="@{/family}">← Family</a></p>
+    <h1 th:text="${memberId == null} ? 'Add family member' : 'Edit family member'">Add family member</h1>
+    <form class="card stack" method="post" novalidate th:object="${form}"
+          th:action="${memberId == null} ? @{/family} : @{/family/{id}(id=${memberId})}">
+        <label>Name *
+            <input type="text" th:field="*{name}" required maxlength="100">
+            <span class="field-error" th:errors="*{name}"></span>
+        </label>
+        <fieldset>
+            <legend>Adult or child? *</legend>
+            <div class="checks">
+                <label class="check" th:each="t : ${types}">
+                    <input type="radio" th:field="*{memberType}" th:value="${t}">
+                    <span th:text="${t.label} + ' (' + ${@fmt.qty(t.portionFactor)} + ' portion)'">Adult</span>
+                </label>
+            </div>
+        </fieldset>
+        <label>Birth date <span class="muted">(optional)</span>
+            <input type="date" th:field="*{birthDate}">
+            <span class="field-error" th:errors="*{birthDate}"></span>
+        </label>
+        <label>Notes <span class="muted">(allergies, likes, dislikes)</span>
+            <input type="text" th:field="*{notes}" maxlength="255">
+            <span class="field-error" th:errors="*{notes}"></span>
+        </label>
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a class="btn btn-ghost" th:href="@{/family}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
