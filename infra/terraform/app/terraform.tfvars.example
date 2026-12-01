@@ -2,5 +2,10 @@
 project_id = "your-gcp-project-id"
 region     = "europe-west1"
 
-# Do NOT write the DB password here. Pass it from the crumbsdb outputs instead:
-#   export TF_VAR_db_password="$(terraform -chdir=../crumbsdb output -raw db_password)"
+# Optional
+# public               = true   # false if your organisation forbids public Cloud Run services
+# registration_enabled = true   # false once your family has accounts
+# max_instances        = 2
+
+# Do NOT write the DB password here. Pass it from the crumbsdb folder instead:
+#   export TF_VAR_db_password="$(terraform -chdir=$HOME/crumbsdb output -raw db_password)"

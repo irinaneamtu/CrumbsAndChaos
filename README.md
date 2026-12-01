@@ -42,9 +42,8 @@ src/main/resources/templates/       HTML pages (Thymeleaf)
 src/main/resources/static/          CSS and a little JavaScript
 src/main/resources/db/migration/    Flyway migrations: V1 = tables, V2 = sample data
 infra/terraform/crumbsdb/           Cloud SQL instance, database and user (already created)
-infra/terraform/app/                Service account, secret and permissions for Cloud Run
+infra/terraform/app/                Cloud Run service, image build, secret and permissions (deploys the app)
 scripts/run-cloudshell.sh           Run the app in Cloud Shell against Cloud SQL
-scripts/deploy.sh                   Deploy to Cloud Run
 ```
 
 ## Database changes (Flyway)
@@ -99,63 +98,98 @@ Docker), runs the migrations and opens every page.
 
 ---
 
-## Deploy to Cloud Run
+## Deploy to Cloud Run with Terraform
 
-Cloud Run runs the app in a container and scales to zero when nobody uses it, so you pay almost nothing
-for the app itself (the Cloud SQL instance is the main cost).
+Cloud Run runs the app in a container and scales to zero when nobody uses it, so the app itself costs
+almost nothing (the Cloud SQL instance is the main cost). Everything is in `infra/terraform/app`:
 
-### 1. Create the app's cloud resources with Terraform (once)
+| Resource | What it is for |
+|---|---|
+| APIs | Turns on Cloud Run, Cloud Build, Artifact Registry, Secret Manager, Cloud SQL Admin |
+| Artifact Registry repository `crumbs` | Stores the app's container images (keeps the 5 newest) |
+| Image build | Runs `gcloud builds submit` to build the `Dockerfile` with Cloud Build, only when the code changed |
+| Service account `crumbs-app` | The identity the app runs as, allowed to connect to Cloud SQL |
+| Secret `crumbs-db-password` | The database password, read by the app at start |
+| Cloud Run service `crumbs-and-chaos` | The app itself, connected to `crumbs-mysql` / `crumbsDb` |
+| Public access | Lets anyone open the URL (the app still asks for a login) |
 
-This creates: a service account `crumbs-app` that may connect to Cloud SQL, a Secret Manager secret
-`crumbs-db-password` with the database password, the APIs Cloud Run needs, and build permissions.
+### First deploy (in Cloud Shell)
 
 ```bash
+cd ~/CrumbsAndChaos
+git pull                                     # get the latest code
+gcloud config set project YOUR_PROJECT_ID
+gcloud auth application-default login        # only if you haven't done it in this Cloud Shell yet
+
 cd infra/terraform/app
 cp terraform.tfvars.example terraform.tfvars
-nano terraform.tfvars           # set project_id (and region if not europe-west1)
+nano terraform.tfvars                        # set project_id (and region if not europe-west1), save with Ctrl+O, Enter, Ctrl+X
 
-# Give Terraform the DB password without writing it in a file.
-# Use the folder where you created the database:
+# Give Terraform the database password without writing it in a file.
+# Use the folder where you created the database (here: ~/crumbsdb):
 export TF_VAR_db_password="$(terraform -chdir=$HOME/crumbsdb output -raw db_password)"
 
-terraform init
-terraform plan                  # read what it will create
-terraform apply                 # type: yes
-cd ../../..
+terraform init                               # downloads the Google provider
+terraform plan                               # shows what will be created; read it
+terraform apply                              # type: yes
 ```
+
+The first `apply` takes about 5 to 10 minutes: most of it is Cloud Build compiling the app (you'll see its
+log scroll by), then Cloud Run starting it. At the end Terraform prints:
+
+```
+url = "https://crumbs-and-chaos-xxxxxxxxxx-ew.a.run.app"
+```
+
+Open that URL and log in with `demo` / `crumbs-demo`, then change the password. Show the URL again any time
+with `terraform output url`.
 
 Keep `terraform.tfstate` in that folder: it's how Terraform remembers what it created. It's in
 `.gitignore`, so it is never committed.
 
-### 2. Deploy
+### Deploy a new version
+
+After you change the code (or `git pull` new code):
 
 ```bash
-./scripts/deploy.sh
+cd ~/CrumbsAndChaos/infra/terraform/app
+export TF_VAR_db_password="$(terraform -chdir=$HOME/crumbsdb output -raw db_password)"
+terraform apply
 ```
 
-The first deploy asks to create an Artifact Registry repository called `cloud-run-source-deploy`; answer
-**Y**. It takes about 5 minutes and prints the app's URL at the end. Run the same command again to deploy a
-new version.
+Terraform notices the code changed, builds a new image and switches Cloud Run to it. If nothing changed,
+it says `No changes`.
 
-### 3. Lock it down (optional)
+### Change settings
 
-Stop new sign-ups once your family has accounts:
+Edit `terraform.tfvars` and run `terraform apply` again, for example:
+
+```hcl
+registration_enabled = false   # stop new sign-ups once your family has accounts
+max_instances        = 3
+```
+
+### Remove the app
 
 ```bash
-gcloud run services update crumbs-and-chaos --region europe-west1 \
-  --update-env-vars APP_REGISTRATION_ENABLED=false
+terraform destroy
 ```
+
+This deletes the Cloud Run service, image repository, secret and service account. The database is not
+touched (it's managed in the crumbsdb folder and has deletion protection).
 
 ### Troubleshooting
 
-- **`PERMISSION_DENIED` during the build**: wait two minutes after `terraform apply` (permissions take a
-  moment) and run `./scripts/deploy.sh` again.
-- **`allow-unauthenticated` refused** (organisation policy): your organisation blocks public services.
-  Deploy without public access by removing `--allow-unauthenticated` from `scripts/deploy.sh`, and open
-  the app with `gcloud run services proxy crumbs-and-chaos --region europe-west1`.
-- **App doesn't start, logs say `Access denied for user 'crumbs_app'`**: the secret has an old password.
-  Re-run `terraform apply` in `infra/terraform/app` with the right `TF_VAR_db_password`, then deploy again.
-- **See the logs**: `gcloud run services logs read crumbs-and-chaos --region europe-west1 --limit 50`.
+- **The build fails with `PERMISSION_DENIED` on the first apply**: new permissions can take a minute or
+  two to reach Cloud Build. Wait, then run `terraform apply` again.
+- **`allUsers` / public access refused** (organisation policy): your organisation blocks public services.
+  Set `public = false` in `terraform.tfvars`, apply, and open the app through
+  `gcloud run services proxy crumbs-and-chaos --region europe-west1` (then http://localhost:8080 in Web Preview).
+- **Cloud Run says the container failed to start**: read the logs with
+  `gcloud run services logs read crumbs-and-chaos --region europe-west1 --limit 50`.
+  `Access denied for user 'crumbs_app'` means the password in `TF_VAR_db_password` is wrong.
+- **`No value for required variable db_password`**: you opened a new Cloud Shell tab; run the
+  `export TF_VAR_db_password=...` line again.
 
 ## Run with a local MySQL (optional)
 
