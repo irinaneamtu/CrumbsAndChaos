@@ -18,12 +18,14 @@ public class AuthController {
 
     private final AppUserRepository users;
     private final PasswordEncoder passwordEncoder;
+    private final RegistrationService registration;
     private final boolean registrationEnabled;
 
-    public AuthController(AppUserRepository users, PasswordEncoder passwordEncoder,
+    public AuthController(AppUserRepository users, PasswordEncoder passwordEncoder, RegistrationService registration,
                           @Value("${app.registration-enabled:true}") boolean registrationEnabled) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
+        this.registration = registration;
         this.registrationEnabled = registrationEnabled;
     }
 
@@ -60,11 +62,7 @@ public class AuthController {
         if (result.hasErrors()) {
             return "register";
         }
-        AppUser user = new AppUser();
-        user.setUsername(form.getUsername().trim());
-        user.setDisplayName(form.getDisplayName().trim());
-        user.setPasswordHash(passwordEncoder.encode(form.getPassword()));
-        users.save(user);
+        registration.register(form.getUsername(), form.getDisplayName(), form.getPassword());
         redirect.addFlashAttribute("message", "Account created. You can log in now.");
         return "redirect:/";
     }
