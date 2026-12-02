@@ -1,5 +1,5 @@
 # Copy this file to terraform.tfvars and fill in your values.
-project_id = "your-gcp-project-id"
+project_id = "crumbsandchaos"
 region     = "europe-west1"
 tier       = "db-f1-micro"
 
@@ -8,4 +8,4 @@ tier       = "db-f1-micro"
 
 # Optional: set your own password instead of a generated one.
 # Better: export TF_VAR_db_password="..." in your shell instead of writing it here.
-# db_password = ""
+ db_password = "8mXEwe!KCjY8%zVPZ7AmOi-o"
