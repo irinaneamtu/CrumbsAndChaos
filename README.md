@@ -23,16 +23,6 @@ want to buy from.
 **How quantities are worked out:** recipe quantity ÷ recipe servings × portion (1 adult, 0.5 child), added
 up over every planned meal. Packages are rounded up and cost = packages × package price.
 
-### Sample data
-
-The second migration adds a demo account with 4 stores, 27 ingredients, 8 recipes, a family of 4 (2 adults,
-2 children), meals for the day the migration runs and the day after, and 2 example shopping lists.
-
-- Username: `demo`
-- Password: `crumbs-demo`
-
-**Change that password after your first login** (click your name at the top right, then *Change password*),
-because the app is public on the internet once deployed.
 
 ## Project layout
 
